@@ -109,12 +109,12 @@ function useGrandEcran(requete = "(min-width: 1024px)") {
 
 const CLASSE_FONCTION = "rounded-[24px] border border-[#E2E8F0] bg-white p-7";
 
-function ContenuFonction({ f }: { f: (typeof FONCTIONS)[number] }) {
+function ContenuFonction({ f, compact = false }: { f: (typeof FONCTIONS)[number]; compact?: boolean }) {
   return (
     <>
-      <span className="grid h-12 w-12 place-items-center rounded-2xl" style={{ background: `${f.couleur}22`, color: f.couleur === C.moutarde ? "#9C7700" : f.couleur }}><f.icon size={21} /></span>
-      <h3 className="mt-5 text-lg font-bold text-[#0F172A]">{f.titre}</h3>
-      <p className="mt-1.5 leading-relaxed text-[#475569]">{f.texte}</p>
+      <span className={`grid place-items-center rounded-2xl ${compact ? "h-10 w-10" : "h-12 w-12"}`} style={{ background: `${f.couleur}22`, color: f.couleur === C.moutarde ? "#9C7700" : f.couleur }}><f.icon size={compact ? 18 : 21} /></span>
+      <h3 className={`font-bold text-[#0F172A] ${compact ? "mt-3" : "mt-5 text-lg"}`}>{f.titre}</h3>
+      <p className={`leading-relaxed text-[#475569] ${compact ? "mt-1 text-sm" : "mt-1.5"}`}>{f.texte}</p>
     </>
   );
 }
@@ -122,7 +122,7 @@ function ContenuFonction({ f }: { f: (typeof FONCTIONS)[number] }) {
 /** Carte de fonctionnalité qui sort du fil d'approvisionnement (grand écran) : la rangée du haut glisse
  *  de la ligne vers le haut, celle du bas de la ligne vers le bas. Les cartes vont par paires (même colonne)
  *  et les trois paires sortent l'une après l'autre au fil du défilement. */
-function CarteSortante({ f, i, progression }: { f: (typeof FONCTIONS)[number]; i: number; progression: MotionValue<number> }) {
+function CarteSortante({ f, i, progression, compact }: { f: (typeof FONCTIONS)[number]; i: number; progression: MotionValue<number>; compact: boolean }) {
   const paire = i % 3, enHaut = i < 3;
   // fenêtres de défilement : 0-0,3 · 0,27-0,57 · 0,54-0,84, puis tout reste affiché jusqu'à la fin du blocage
   const debut = paire * 0.27;
@@ -131,8 +131,8 @@ function CarteSortante({ f, i, progression }: { f: (typeof FONCTIONS)[number]; i
   const y = useTransform(reste, (r) => `${(enHaut ? r : -r) * 100}%`);
   const clipPath = useTransform(reste, (r) => (enHaut ? `inset(0 0 ${r * 100}% 0 round 24px)` : `inset(${r * 100}% 0 0 0 round 24px)`));
   return (
-    <motion.div style={{ y, clipPath }} className={CLASSE_FONCTION}>
-      <ContenuFonction f={f} />
+    <motion.div style={{ y, clipPath }} className={compact ? CLASSE_FONCTION.replace("p-7", "p-5") : CLASSE_FONCTION}>
+      <ContenuFonction f={f} compact={compact} />
     </motion.div>
   );
 }
@@ -194,7 +194,9 @@ export default function Landing() {
   const defilante = useGrandEcran() && !reduit;
   // Fonctionnalités figées (comme la démonstration) : la section reste à l'écran et le défilement sert à faire
   // sortir les cartes du fil ; la page reprend quand les six sont affichées. Écran assez haut seulement.
-  const figee = useGrandEcran("(min-width: 1024px) and (min-height: 760px)") && !reduit;
+  // Écran moins haut (portable, zoom Windows à 125 %, fenêtre réduite) : version compacte pour que tout tienne
+  const figee = useGrandEcran("(min-width: 1024px) and (min-height: 600px)") && !reduit;
+  const compact = useGrandEcran("(max-height: 879px)");
   const sectionFonctions = useRef<HTMLElement>(null);
   const grilleFonctions = useRef<HTMLDivElement>(null);
   const { scrollYProgress: sortieFonctions } = useScroll({ target: sectionFonctions, offset: ["start 64px", "end end"] });
@@ -362,12 +364,12 @@ export default function Landing() {
         <section id="fonctionnalites" ref={sectionFonctions} data-fil={figee ? "fonctions-figee" : undefined}
           className={`scroll-mt-20 bg-white ${figee ? "h-[calc(260vh-4rem+16rem)] pb-64" : ""}`}>
           <div className={figee ? "sticky top-16 flex h-[calc(100vh-4rem)] items-center" : ""}>
-          <div className={`relative mx-auto w-full max-w-6xl px-4 sm:px-6 ${figee ? "py-6" : "py-44 lg:py-64"}`}>
+          <div className={`relative mx-auto w-full max-w-6xl px-4 sm:px-6 ${figee ? (compact ? "py-3 [&_h2]:text-[2.4rem] [&_h2]:leading-[1.05]" : "py-6") : "py-44 lg:py-64"}`}>
             <Titre sur="Fonctionnalités">Tout ce qu'il faut <It color={C.canard}>pour voir venir.</It></Titre>
             {figee && <LigneFigee grille={grilleFonctions} />}
-            <div ref={grilleFonctions} data-fil="fonctions" className={`${figee ? "mt-10" : "mt-14"} grid gap-5 sm:grid-cols-2 lg:grid-cols-3`}>
+            <div ref={grilleFonctions} data-fil="fonctions" className={`${figee ? (compact ? "mt-6" : "mt-10") : "mt-14"} grid gap-5 sm:grid-cols-2 lg:grid-cols-3`}>
               {FONCTIONS.map((f, i) => figee ? (
-                <CarteSortante key={f.titre} f={f} i={i} progression={sortieFonctions} />
+                <CarteSortante key={f.titre} f={f} i={i} progression={sortieFonctions} compact={compact} />
               ) : (
                 <motion.div key={f.titre} {...apparition} transition={{ duration: 0.45, delay: (i % 3) * 0.06 }}
                   className={`${CLASSE_FONCTION} transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(15,23,42,0.08)]`}>
@@ -375,7 +377,7 @@ export default function Landing() {
                 </motion.div>
               ))}
             </div>
-            <div className={`${figee ? "mt-6" : "mt-8"} flex flex-wrap gap-2`}><AgentBadge agent="media" /><AgentBadge agent="weather" /><AgentBadge agent="finance" /></div>
+            <div className={`${figee ? "mt-6" : "mt-8"} flex flex-wrap gap-2 ${figee && compact ? "hidden" : ""}`}><AgentBadge agent="media" /><AgentBadge agent="weather" /><AgentBadge agent="finance" /></div>
           </div>
           </div>
         </section>
