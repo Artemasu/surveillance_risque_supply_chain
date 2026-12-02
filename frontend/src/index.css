@@ -111,3 +111,16 @@ input[type="range"].range::-moz-range-thumb {
   border: 2px solid var(--thumb, #017f8d);
   cursor: pointer;
 }
+
+/* Vitrine : lignes équilibrées (pas de mot seul en dernière ligne) et focus clavier bien visible. */
+h1, h2, h3 {
+  text-wrap: balance;
+}
+p, li, blockquote {
+  text-wrap: pretty;
+}
+:where(a, button, [role="button"], input, select, textarea, summary):focus-visible {
+  outline: 3px solid #017f8d;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.85);
+}

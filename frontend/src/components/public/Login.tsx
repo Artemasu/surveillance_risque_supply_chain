@@ -64,7 +64,7 @@ export default function Login() {
             {busy ? <Loader2 size={15} className="animate-spin" /> : <LogIn size={15} />} Se connecter
           </button>
           <p className="text-center text-sm text-ink-soft">
-            Pas encore de compte ? <button type="button" className="font-semibold text-sky-700 hover:underline" onClick={() => aller("#/inscription")}>Créer un espace</button>
+            Pas encore de compte ? <button type="button" className="font-semibold text-sky-700 hover:underline" onClick={() => aller("#/inscription")}>Créer mon espace</button>
           </p>
         </form>
         {import.meta.env.DEV && (

@@ -1,11 +1,12 @@
 // Démonstration « au défilement » (inspirée de truus.co) : la section reste fixée à l'écran pendant que l'on fait
-// défiler la page vers le bas ; les fiches des six jours glissent alors de droite à gauche, une par une, et les
-// mots de chaque fiche se posent en tombant légèrement quand elle arrive au centre.
+// défiler la page vers le bas ; les fiches des six jours glissent alors de droite à gauche, une par une, et le
+// texte de chaque fiche apparaît mot après mot, d'un léger mouvement vers le haut, quand elle arrive au centre.
 // Réservée aux grands écrans sans « réduire les animations » : ailleurs, Landing affiche la frise verticale.
 import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import type { AgentName } from "../../types";
 import { AgentBadge } from "../ui";
+import { insec } from "./typo";
 
 export interface JourDemo {
   jour: number;
@@ -16,16 +17,18 @@ export interface JourDemo {
 
 const DISPLAY: CSSProperties = { fontFamily: '"Space Grotesk", "Plus Jakarta Sans", system-ui, sans-serif' };
 const ITALIQUE: CSSProperties = { fontFamily: '"Instrument Serif", Georgia, "Times New Roman", serif', fontStyle: "italic", fontWeight: 400 };
-// Fond de chaque fiche, à tour de rôle ; texte noir sur moutarde et olive, noir sur crème.
-const FONDS = ["#ECB920", "#A2B153", "#F4F1EA"];
-const ANGLES = [-14, 9, -6, 12, -10, 7, -4, 11];   // inclinaison de départ des mots, fixe (pas d'aléatoire)
+// Toutes les fiches sur le même fond crème : la couleur sert au numéro du jour et aux pastilles d'agent,
+// pas au fond (moins de couleurs à l'écran, meilleure lecture).
+const FONDS = ["#F4F1EA"];
 
-/** Un mot qui tombe et se redresse quand la fiche approche du centre. */
-function Mot({ texte, k, arrivee }: { texte: string; k: number; arrivee: MotionValue<number> }) {
-  const rotate = useTransform(arrivee, [0, 1], [ANGLES[k % ANGLES.length], 0]);
-  const y = useTransform(arrivee, [0, 1], [26 + (k % 3) * 10, 0]);
-  const opacity = useTransform(arrivee, [0, 0.6], [0, 1]);
-  return <motion.span className="inline-block whitespace-pre" style={{ rotate, y, opacity }}>{texte} </motion.span>;
+/** Un mot qui monte de quelques pixels en apparaissant, avec un léger décalage sur le précédent.
+ *  Même courbe que le reste du site ; ni rotation ni rebond, le texte reste lisible à chaque instant. */
+function Mot({ texte, k, n, arrivee }: { texte: string; k: number; n: number; arrivee: MotionValue<number> }) {
+  const debut = (k / Math.max(1, n)) * 0.45;                       // les derniers mots partent à 45 % de l'arrivée
+  const fenetre = useTransform(arrivee, [debut, debut + 0.55], [0, 1], { clamp: true });
+  const y = useTransform(fenetre, (v) => `${Math.pow(1 - v, 3) * 0.55}em`);   // départ 0,55 em plus bas, arrivée en douceur
+  const opacity = useTransform(fenetre, [0, 1], [0, 1]);
+  return <motion.span className="inline-block" style={{ y, opacity }}>{texte}</motion.span>;
 }
 
 function Fiche({ d, i, n, progression }: { d: JourDemo; i: number; n: number; progression: MotionValue<number> }) {
@@ -38,13 +41,13 @@ function Fiche({ d, i, n, progression }: { d: JourDemo; i: number; n: number; pr
     <motion.article style={{ scale: echelle, background: fond }}
       className="flex h-[min(62vh,520px)] w-[min(560px,70vw)] shrink-0 flex-col justify-between rounded-[32px] p-9 text-[#0F172A] shadow-[0_30px_80px_rgba(0,0,0,0.25)]">
       <div className="flex items-start justify-between gap-4">
-        <span className="text-[7rem] font-bold leading-[0.8] tracking-tight" style={DISPLAY}>
+        <span className="text-[7rem] font-bold leading-[0.8] tracking-tight text-[#017F8D]" style={DISPLAY}>
           J{d.jour}
         </span>
         <span className="rounded-full bg-[#0F172A] px-3 py-1.5 text-xs font-semibold text-white">{d.maillon}</span>
       </div>
       <p className="text-2xl font-medium leading-snug xl:text-[1.7rem]" style={DISPLAY}>
-        {d.texte.split(" ").map((m, k) => <Mot key={k} texte={m} k={k + i} arrivee={arrivee} />)}
+        {insec(d.texte).split(" ").map((m, k, tous) => <span key={k}>{k > 0 && " "}<Mot texte={m} k={k} n={tous.length} arrivee={arrivee} /></span>)}
       </p>
       <div className="flex flex-wrap gap-2">{d.agents.map((a) => <AgentBadge key={a} agent={a} />)}</div>
     </motion.article>
@@ -78,12 +81,12 @@ export default function DemoDefilante({ jours, fond }: { jours: JourDemo[]; fond
         <motion.div ref={piste} style={{ x }} className="flex w-max items-center gap-8 pl-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))]">
           {/* introduction, à gauche de la piste */}
           <div className="w-[min(460px,38vw)] shrink-0 text-white">
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-white/60">Démonstration</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-white/80">Démonstration</p>
             <h2 className="mt-4 text-5xl font-bold leading-[1.02] tracking-tight xl:text-6xl" style={DISPLAY}>
               Une crise <span style={{ ...ITALIQUE, color: "#ECB920" }}>en cascade</span>, jour après jour.
             </h2>
-            <p className="mt-6 text-lg leading-relaxed text-white/75">
-              Un laboratoire fabrique un antibiotique injectable à Tours. Ses principes actifs viennent d'Inde et de Chine et arrivent par Anvers. Faites défiler : voici ce que voient les trois agents.
+            <p className="mt-6 text-lg leading-relaxed text-white/85">
+              {insec("Un laboratoire fabrique un antibiotique injectable à Tours. Ses principes actifs viennent d'Inde et de Chine et arrivent par Anvers. Faites défiler : voici ce que voient les trois agents.")}
             </p>
           </div>
           {jours.map((d, i) => <Fiche key={d.jour} d={d} i={i} n={jours.length} progression={scrollYProgress} />)}
@@ -92,7 +95,7 @@ export default function DemoDefilante({ jours, fond }: { jours: JourDemo[]; fond
             <p className="text-2xl leading-relaxed text-white/90" style={DISPLAY}>
               Chaque signal est rattaché au bon maillon, et le risque se propage dans le graphe <span style={{ ...ITALIQUE, color: "#ECB920" }}>jusqu'au produit fini</span>, avec les sources de chaque alerte.
             </p>
-            <p className="mt-4 text-xs text-white/45">Scénario fictif écrit pour la démonstration : ni les articles, ni les mesures, ni les entreprises ne sont réels.</p>
+            <p className="mt-4 text-sm text-white/75">Scénario fictif écrit pour la démonstration : ni les articles, ni les mesures, ni les entreprises ne sont réels.</p>
           </div>
           {/* marge de fin : la conclusion s'arrête avant le bord droit */}
           <div aria-hidden className="w-[12vw] shrink-0" />

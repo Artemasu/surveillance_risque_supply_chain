@@ -28,31 +28,32 @@ export default function PublicShell({ children, sombre = false }: { children: Re
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
           <Logo clair={sombre} />
           <div className="flex items-center gap-2">
-            <button className={`btn hidden rounded-full sm:inline-flex ${sombre ? "border border-white/20 text-white hover:bg-white/10" : "btn-ghost"}`} onClick={() => aller("#/inscription")}>
-              Créer un espace
+            {/* action principale en moutarde (la seule couleur d'action du site) ; la connexion reste secondaire */}
+            <button className={`btn min-h-[44px] rounded-full ${sombre ? "text-white hover:bg-white/10" : "btn-ghost"}`} onClick={() => aller("#/connexion")} aria-label="Me connecter">
+              <LogIn size={16} /> <span className="hidden sm:inline">Me connecter</span>
             </button>
-            <button className={`btn rounded-full shadow-sm ${sombre ? "bg-white text-ink hover:bg-slate-100" : "bg-ink text-white hover:bg-slate-800"}`} onClick={() => aller("#/connexion")}>
-              <LogIn size={15} /> Connexion
+            <button className="btn min-h-[44px] rounded-full bg-[#ECB920] font-bold text-[#0F172A] hover:bg-[#F2C94C]" onClick={() => aller("#/inscription")}>
+              Créer mon espace
             </button>
           </div>
         </div>
       </header>
       <main>{children}</main>
-      <footer className="bg-[#061417] text-white/70">
+      <footer className="bg-[#061417] text-white/80">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 pb-12 pt-4 text-sm sm:grid-cols-3 sm:px-6">
           <div>
             <Logo clair />
-            <p className="mt-3 max-w-xs text-xs text-white/50">Surveillance des risques de chaîne d'approvisionnement par l'actualité, la météo, les marchés et les graphes.</p>
+            <p className="mt-3 max-w-xs text-sm text-white/75">Surveillance des risques de chaîne d'approvisionnement par l'actualité, la météo, les marchés et les graphes.</p>
           </div>
           <div className="space-y-2">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-white/40">Service</p>
-            <a href="#/inscription" className="block hover:text-white">Créer un espace</a>
+            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-white/70">Service</p>
+            <a href="#/inscription" className="block hover:text-white">Créer mon espace</a>
             <a href="#/connexion" className="block hover:text-white">Connexion</a>
           </div>
           <div className="space-y-2">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-white/40">Utilisation</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-white/70">Utilisation</p>
             <a href="#/donnees" className="block hover:text-white">Protection des données</a>
-            <span className="block text-white/40">Aucun cookie publicitaire ni de mesure d'audience</span>
+            <span className="block text-white/70">Aucun cookie publicitaire ni de mesure d'audience</span>
           </div>
         </div>
         {/* signature géante : les lettres montent une à une à chaque arrivée en bas de page (et redescendent en repartant) */}
@@ -69,7 +70,7 @@ export default function PublicShell({ children, sombre = false }: { children: Re
             ))}
           </div>
         </div>
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 border-t border-white/10 px-4 py-4 text-[11px] text-white/40 sm:px-6">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 border-t border-white/10 px-4 py-4 text-xs text-white/70 sm:px-6">
           <p>© 2026 A.E.G.I.S. · Projet de l'école d'ingénieurs ESME Sudria</p>
           <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="inline-flex items-center gap-1.5 hover:text-white">
             Haut de page <ArrowUp size={12} />
