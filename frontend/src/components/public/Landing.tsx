@@ -8,7 +8,7 @@
 // configuration Tailwind n'a pas encore été rechargée.
 import { MotionConfig, motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import {
-  ArrowDown, ArrowRight, ArrowUpRight, Banknote, Bell, Briefcase, CloudSun, Cpu, EyeOff, Factory, History, LayoutDashboard,
+  ArrowDown, ArrowRight, Banknote, Bell, Briefcase, CloudSun, Cpu, EyeOff, Factory, History, LayoutDashboard,
   Lock, MessageSquareText, Network, Radar, Route, ShieldCheck, type LucideIcon,
 } from "lucide-react";
 import { Suspense, lazy, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
@@ -19,10 +19,36 @@ import { useDefilementDoux } from "./defilementDoux";
 import FilSupplyChain from "./FilSupplyChain";
 import Intro, { introAJouer } from "./Intro";
 import PublicShell, { aller } from "./PublicShell";
+import { insec } from "./typo";
 
 const Globe = lazy(() => import("./Globe"));       // three.js chargé à part : le texte s'affiche tout de suite
 
-const C = { nuit: "#061417", creme: "#F4F1EA", canard: "#017F8D", canardFonce: "#01545D", olive: "#A2B153", moutarde: "#ECB920", encre: "#0F172A" };
+const C = { nuit: "#061417", creme: "#F4F1EA", canard: "#017F8D", canardFonce: "#01545D", olive: "#A2B153", oliveFonce: "#5E6B22", moutarde: "#ECB920", encre: "#0F172A" };
+
+// Fondus entre sections : chaque passage d'une couleur de fond à la suivante se fait sur 280 px et passe par le
+// bleu canard de la charte (un dégradé direct entre nuit et crème donne un gris sale au milieu).
+// Ordre des fonds : nuit, crème, blanc, canard foncé, crème, blanc, nuit.
+const PALIERS: Record<string, string[]> = {
+  "nuit>creme": ["#0A3236", "#2F6F73", "#A8C9C6"],
+  "creme>blanc": ["#F7F4EF", "#F9F8F4", "#FCFBFA"],
+  "blanc>canardFonce": ["#D6EDEF", "#5FA9AF", "#0E6770"],
+  "canardFonce>creme": ["#2A7178", "#8DB9B9", "#D6E2DC"],
+  "blanc>nuit": ["#CFE6E8", "#3E8C93", "#0B2A2E"],
+};
+const FOND: Record<string, string> = { nuit: C.nuit, creme: C.creme, blanc: "#FFFFFF", canardFonce: C.canardFonce };
+/** Fond d'une section : fondu depuis la couleur précédente en haut et, si demandé, vers la suivante en bas. */
+function fondu(couleur: string, avant?: string, apres?: string, h = 280): string {
+  const stops: string[] = [];
+  if (avant) {
+    const p = PALIERS[`${avant}>${couleur}`];
+    stops.push(`${FOND[avant]} 0px`, ...p.map((c, k) => `${c} ${((k + 1) * h) / 4}px`), `${FOND[couleur]} ${h}px`);
+  } else stops.push(`${FOND[couleur]} 0px`);
+  if (apres) {
+    const p = PALIERS[`${couleur}>${apres}`];
+    stops.push(`${FOND[couleur]} calc(100% - ${h}px)`, ...p.map((c, k) => `${c} calc(100% - ${h - ((k + 1) * h) / 4}px)`), `${FOND[apres]} 100%`);
+  } else stops.push(`${FOND[couleur]} 100%`);
+  return `linear-gradient(180deg, ${stops.join(", ")})`;
+}
 const DISPLAY: CSSProperties = { fontFamily: '"Space Grotesk", "Plus Jakarta Sans", system-ui, sans-serif' };
 const ITALIQUE: CSSProperties = { fontFamily: '"Instrument Serif", Georgia, "Times New Roman", serif', fontStyle: "italic", fontWeight: 400, letterSpacing: "-0.01em" };
 
@@ -63,10 +89,10 @@ const PROFILS: { titre: string; texte: string; icon: LucideIcon }[] = [
 const FONCTIONS: { titre: string; texte: string; icon: LucideIcon; couleur: string }[] = [
   { titre: "Tour de contrôle", texte: "Indice de risque global, alertes priorisées et carte des sites.", icon: LayoutDashboard, couleur: C.canard },
   { titre: "Chaîne et simulation", texte: "Graphe de la chaîne et simulation de pannes : que se passe-t-il si ce port ferme ?", icon: Network, couleur: C.olive },
-  { titre: "Météo", texte: "Seuils propres à chaque site, crues, tempêtes, prévisions à 16 jours.", icon: CloudSun, couleur: C.moutarde },
+  { titre: "Météo", texte: "Seuils propres à chaque site, crues, tempêtes, prévisions à 16 jours.", icon: CloudSun, couleur: C.canard },
   { titre: "Marchés et fournisseurs", texte: "Matières premières, fret, énergie, santé financière des fournisseurs.", icon: Banknote, couleur: C.canard },
   { titre: "Historique et replay", texte: "Chaque analyse est conservée : on retrouve ce que l'on savait à chaque date.", icon: History, couleur: C.olive },
-  { titre: "Copilote", texte: "Posez vos questions en français ; chaque réponse cite ses sources.", icon: MessageSquareText, couleur: C.moutarde },
+  { titre: "Copilote", texte: "Posez vos questions en français ; chaque réponse cite ses sources.", icon: MessageSquareText, couleur: C.canard },
 ];
 
 const CONFIANCE: { titre: string; texte: string; icon: LucideIcon }[] = [
@@ -76,18 +102,10 @@ const CONFIANCE: { titre: string; texte: string; icon: LucideIcon }[] = [
   { titre: "Conforme au RGPD", texte: "Données minimales, export et suppression à tout moment.", icon: ShieldCheck },
 ];
 
-// Cartes de confidentialité : aplats de la charte A.E.G.I.S., chacun avec la couleur de son trait de lumière
-const TEINTES_CONFIANCE = [
-  { fond: "#061417", texte: "#FFFFFF", pastille: "#ECB920", icone: "#0F172A", laser: "#ECB920" },
-  { fond: "#017F8D", texte: "#FFFFFF", pastille: "#F4F1EA", icone: "#017F8D", laser: "#F4F1EA" },
-  { fond: "#ECB920", texte: "#0F172A", pastille: "#0F172A", icone: "#ECB920", laser: "#017F8D" },
-  { fond: "#F4F1EA", texte: "#0F172A", pastille: "#017F8D", icone: "#FFFFFF", laser: "#017F8D" },
-];
-
 function Titre({ sur, children, clair = false }: { sur: string; children: ReactNode; clair?: boolean }) {
   return (
     <div>
-      <p className={`text-xs font-semibold uppercase tracking-[0.22em] ${clair ? "text-white/60" : "text-[#0F172A]/50"}`}>
+      <p className={`text-xs font-semibold uppercase tracking-[0.22em] ${clair ? "text-white/80" : "text-[#0F172A]/70"}`}>
         {sur}
       </p>
       <h2 className={`mt-4 text-4xl font-bold leading-[1.02] tracking-tight sm:text-6xl ${clair ? "text-white" : "text-[#0F172A]"}`} style={DISPLAY}>{children}</h2>
@@ -112,9 +130,9 @@ const CLASSE_FONCTION = "rounded-[24px] border border-[#E2E8F0] bg-white p-7";
 function ContenuFonction({ f, compact = false }: { f: (typeof FONCTIONS)[number]; compact?: boolean }) {
   return (
     <>
-      <span className={`grid place-items-center rounded-2xl ${compact ? "h-10 w-10" : "h-12 w-12"}`} style={{ background: `${f.couleur}22`, color: f.couleur === C.moutarde ? "#9C7700" : f.couleur }}><f.icon size={compact ? 18 : 21} /></span>
+      <span className={`grid place-items-center rounded-2xl ${compact ? "h-10 w-10" : "h-12 w-12"}`} style={{ background: `${f.couleur}22`, color: f.couleur === C.olive ? C.oliveFonce : f.couleur }}><f.icon size={compact ? 18 : 21} /></span>
       <h3 className={`font-bold text-[#0F172A] ${compact ? "mt-3" : "mt-5 text-lg"}`}>{f.titre}</h3>
-      <p className={`leading-relaxed text-[#475569] ${compact ? "mt-1 text-sm" : "mt-1.5"}`}>{f.texte}</p>
+      <p className={`leading-relaxed text-[#475569] ${compact ? "mt-1 text-sm" : "mt-1.5"}`}>{insec(f.texte)}</p>
     </>
   );
 }
@@ -230,32 +248,37 @@ export default function Landing() {
                 Médias · Météo · Marchés
               </p>
               <h1 className="mt-7 text-[3.25rem] font-bold leading-[0.95] tracking-[-0.03em] sm:text-7xl lg:text-[4.6rem]" style={DISPLAY}>
-                Vos fournisseurs sont <It color={C.moutarde}>ailleurs.</It>
-                <span className="mt-2 block text-white/45">Leurs risques,</span>
-                <span className="block"><It color="#FFFFFF">sous vos yeux.</It></span>
+                {/* deux phrases, deux niveaux : le constat en retrait, la promesse en pleine lumière ;
+                    un seul mot d'accent (turquoise, la moutarde reste réservée au bouton d'action) */}
+                <span className="block text-[0.56em] leading-[1.1] tracking-[-0.02em] text-white/75">Vos fournisseurs sont{"\u00A0"}ailleurs.</span>
+                <span className="mt-4 block">Leurs risques, <It color="#5FC4CF">sous vos{"\u00A0"}yeux.</It></span>
               </h1>
-              <p className="mt-7 max-w-lg text-base leading-relaxed text-white/70 sm:text-lg">
-                A.E.G.I.S. surveille l'actualité, la météo et les marchés autour de chaque maillon de votre chaîne d'approvisionnement, et vous alerte avant que la rupture n'atteigne vos produits.
+              <p className="mt-7 max-w-lg text-lg font-semibold leading-relaxed text-white sm:text-xl">
+                {insec("Anticipez les ruptures d'approvisionnement.")}
+                <span className="mt-2 block text-base font-normal text-white/75 sm:text-lg">
+                  {insec("A.E.G.I.S. surveille l'actualité, la météo et les marchés autour de chacun de vos fournisseurs, et vous alerte avant que la rupture n'atteigne vos produits.")}
+                </span>
               </p>
               <div className="mt-9 flex flex-wrap items-center gap-3">
-                <button className="group inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-bold text-[#0F172A] shadow-[0_8px_30px_rgba(236,185,32,0.35)] transition hover:-translate-y-0.5" style={{ background: C.moutarde }} onClick={() => aller("#/inscription")}>
-                  Créer un espace <ArrowRight size={16} className="transition group-hover:translate-x-0.5" />
+                <button className="group inline-flex min-h-[48px] items-center gap-2 rounded-full px-6 py-3.5 text-base font-bold text-[#0F172A] shadow-[0_8px_30px_rgba(236,185,32,0.25)] transition hover:-translate-y-0.5" style={{ background: C.moutarde }} onClick={() => aller("#/inscription")}>
+                  Créer mon espace <ArrowRight size={18} className="transition group-hover:translate-x-0.5" />
                 </button>
-                <a href="#demonstration" className="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10">
-                  Voir un exemple <ArrowUpRight size={16} />
+                <a href="#demonstration" className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-white/35 px-6 py-3.5 text-base font-semibold text-white transition hover:bg-white/10">
+                  Voir la démonstration <ArrowDown size={18} />
                 </a>
               </div>
-              <div className="mt-12 flex flex-wrap gap-x-6 gap-y-2 text-xs text-white/55">
+              <p className="mt-4 text-sm text-white/75">{insec("Une dizaine de minutes pour décrire votre chaîne, sans intégration informatique.")}</p>
+              <div className="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/75">
                 <span className="flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-white" /> Sites et usines</span>
-                <span className="flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-[#FB923C] shadow-[0_0_10px_#FB923C]" /> Fournisseur touché</span>
+                <span className="flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-[#FB923C]" /> Fournisseur touché</span>
                 <span className="flex items-center gap-2">
-                  {[C.moutarde, C.olive, "#5FC4CF"].map((c) => <span key={c} className="h-2 w-2 rounded-full" style={{ background: c, boxShadow: `0 0 8px ${c}` }} />)}
+                  {[C.moutarde, C.olive, "#5FC4CF"].map((c) => <span key={c} className="h-2 w-2 rounded-full" style={{ background: c }} />)}
                   Signaux en route
                 </span>
               </div>
             </motion.div>
           </div>
-          <a href="#mots" className="absolute bottom-7 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.25em] text-white/40 hover:text-white/80 sm:flex" aria-label="Descendre">
+          <a href="#mots" className="absolute bottom-7 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-white/75 hover:text-white sm:flex" aria-label="Descendre">
             Découvrir <ArrowDown size={16} />
           </a>
         </section>
@@ -263,7 +286,7 @@ export default function Landing() {
         {/* Mots-clés et étapes, reliés par le fil d'approvisionnement */}
         <FilSupplyChain>
         {/* Grands mots-clés */}
-        <section id="mots" style={{ background: C.creme }}>
+        <section id="mots" style={{ background: fondu("creme", "nuit") }}>
           <div className="relative mx-auto max-w-6xl px-4 py-44 sm:px-6 lg:py-64">
             <p data-fil="phrase" className="max-w-3xl text-3xl font-medium leading-snug tracking-tight text-[#0F172A] sm:text-5xl" style={DISPLAY}>
               Une rupture ne commence jamais chez vous. Elle commence <It color={C.canard}>à l'autre bout du monde</It>, dans un article, une prévision, un cours qui décroche.
@@ -271,9 +294,9 @@ export default function Landing() {
             <div data-fil="mots" className="mt-20 grid gap-12 md:grid-cols-3">
               {MOTS.map((m, i) => (
                 <motion.div key={m.mot} data-fil-mot {...apparition} transition={{ duration: 0.5, delay: i * 0.08 }} className="border-t-2 pt-6" style={{ borderColor: m.couleur }}>
-                  <span className="text-sm font-bold text-[#0F172A]/40">0{i + 1}</span>
+                  <span className="text-sm font-bold text-[#0F172A]/65">0{i + 1}</span>
                   <h3 className="mt-2 text-4xl font-bold tracking-tight text-[#0F172A] lg:text-5xl" style={DISPLAY}>{m.mot}</h3>
-                  <p className="mt-3 max-w-xs leading-relaxed text-[#475569]">{m.texte}</p>
+                  <p className="mt-3 max-w-xs leading-relaxed text-[#475569]">{insec(m.texte)}</p>
                 </motion.div>
               ))}
             </div>
@@ -281,17 +304,17 @@ export default function Landing() {
         </section>
 
         {/* Étapes */}
-        <section id="fonctionnement" className="scroll-mt-20 bg-white">
+        <section id="fonctionnement" className="scroll-mt-20" style={{ background: fondu("blanc", "creme", "canardFonce") }}>
           <div className="relative mx-auto max-w-6xl px-4 py-44 sm:px-6 lg:py-64">
             <Titre sur="Fonctionnement">De votre chaîne <It color={C.canard}>à l'alerte</It>,<br className="hidden sm:block" /> en quatre étapes.</Titre>
             <ol data-fil="etapes" className="mt-16 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
               {ETAPES.map((e, i) => (
                 <motion.li key={e.titre} {...apparition} transition={{ duration: 0.5, delay: i * 0.06 }}
                   className="group relative flex flex-col overflow-hidden rounded-[28px] border border-[#E2E8F0] bg-white p-7 transition duration-300 hover:-translate-y-1 hover:border-transparent hover:shadow-[0_20px_50px_rgba(1,84,93,0.12)]">
-                  <span className="text-6xl font-bold leading-none" style={{ ...DISPLAY, color: i % 2 ? C.olive : C.canard }}>{String(i + 1).padStart(2, "0")}</span>
-                  <span data-fil-icone className="mt-8 grid h-11 w-11 place-items-center rounded-full text-white" style={{ background: i % 2 ? C.olive : C.canard }}><e.icon size={18} /></span>
+                  <span className="text-6xl font-bold leading-none" style={{ ...DISPLAY, color: C.canard }}>{String(i + 1).padStart(2, "0")}</span>
+                  <span data-fil-icone className="mt-8 grid h-11 w-11 place-items-center rounded-full text-white" style={{ background: C.canard }}><e.icon size={18} /></span>
                   <h3 className="mt-5 text-lg font-bold text-[#0F172A]">{e.titre}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#475569]">{e.texte}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-[#475569]">{insec(e.texte)}</p>
                 </motion.li>
               ))}
             </ol>
@@ -320,8 +343,8 @@ export default function Landing() {
                     <span className="text-5xl font-bold leading-none" style={{ ...DISPLAY, color: { media: C.moutarde, weather: C.olive, finance: "#5FC4CF" }[d.agents[0]] }}>J{d.jour}</span>
                   </div>
                   <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/55">{d.maillon}</p>
-                    <p className="mt-2 text-lg leading-relaxed text-white">{d.texte}</p>
+                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/80">{d.maillon}</p>
+                    <p className="mt-2 text-lg leading-relaxed text-white">{insec(d.texte)}</p>
                   </div>
                   <div className="flex flex-wrap gap-1.5 lg:justify-end">{d.agents.map((a) => <AgentBadge key={a} agent={a} />)}</div>
                 </motion.li>
@@ -330,7 +353,7 @@ export default function Landing() {
             <p className="mt-10 max-w-3xl text-lg leading-relaxed text-white/85">
               Chaque signal est rattaché au bon maillon : le fournisseur de Hyderabad, le port d'Anvers, puis l'usine de Tours qu'ils approvisionnent. Le risque se propage dans le graphe <It color={C.moutarde}>jusqu'au produit fini</It>, avec les sources de chaque alerte.
             </p>
-            <p className="mt-3 text-xs text-white/45">Scénario fictif écrit pour la démonstration : ni les articles, ni les mesures, ni les entreprises ne sont réels.</p>
+            <p className="mt-3 text-sm text-white/75">Scénario fictif écrit pour la démonstration : ni les articles, ni les mesures, ni les entreprises ne sont réels.</p>
           </div>
         </section>
         )}
@@ -338,9 +361,9 @@ export default function Landing() {
         {/* Profils, fonctionnalités, confidentialité et appel à l'action, reliés par la suite du fil */}
         <FilSupplyChain parcours="bas">
         {/* Profils */}
-        <section style={{ background: C.creme }}>
+        <section style={{ background: fondu("creme", "canardFonce") }}>
           <div className="relative mx-auto grid max-w-6xl gap-14 px-4 py-44 sm:px-6 lg:py-64 lg:grid-cols-[0.9fr_1.1fr]">
-            <Titre sur="Pour qui">Une lecture <It color={C.olive}>pour chaque</It> métier.</Titre>
+            <Titre sur="Pour qui">Une lecture <It color={C.oliveFonce}>pour chaque</It> métier.</Titre>
             {/* séparateurs raccourcis : ils commencent après les pastilles, pour ne pas croiser le fil qui les relie */}
             <div data-fil="profils">
               {PROFILS.map((p, i) => (
@@ -350,7 +373,7 @@ export default function Landing() {
                   <span data-fil-station className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#0F172A] text-white transition group-hover:bg-[#017F8D]"><p.icon size={19} /></span>
                   <div>
                     <h3 className="text-xl font-bold text-[#0F172A]" style={DISPLAY}>{p.titre}</h3>
-                    <p className="text-[#475569]">{p.texte}</p>
+                    <p className="text-[#475569]">{insec(p.texte)}</p>
                   </div>
                 </motion.div>
               ))}
@@ -362,7 +385,7 @@ export default function Landing() {
         {/* Grand écran : section figée le temps que les cartes sortent du fil par paires (haut / bas), sur environ
             1,6 écran de défilement ; ailleurs, simple apparition */}
         <section id="fonctionnalites" ref={sectionFonctions} data-fil={figee ? "fonctions-figee" : undefined}
-          className={`scroll-mt-20 bg-white ${figee ? "h-[calc(260vh-4rem+16rem)] pb-64" : ""}`}>
+          className={`scroll-mt-20 ${figee ? "h-[calc(260vh-4rem+16rem)] pb-64" : ""}`} style={{ background: fondu("blanc", "creme") }}>
           <div className={figee ? "sticky top-16 flex h-[calc(100vh-4rem)] items-center" : ""}>
           <div className={`relative mx-auto w-full max-w-6xl px-4 sm:px-6 ${figee ? (compact ? "py-3 [&_h2]:text-[2.4rem] [&_h2]:leading-[1.05]" : "py-6") : "py-44 lg:py-64"}`}>
             <Titre sur="Fonctionnalités">Tout ce qu'il faut <It color={C.canard}>pour voir venir.</It></Titre>
@@ -382,40 +405,20 @@ export default function Landing() {
           </div>
         </section>
 
-        {/* Confidentialité : aplat vert olive */}
-        <section id="confidentialite" className="scroll-mt-20" style={{ background: C.olive }}>
+        {/* Confidentialité : retour dans la nuit, qui se prolonge jusqu'à l'appel à l'action. Cartes identiques et sobres :
+            un filet clair, une ombre douce, une apparition simple (pas d'effet néon ni de rebond). */}
+        <section id="confidentialite" className="scroll-mt-20 text-white" style={{ background: fondu("nuit", "blanc") }}>
           <div className="relative mx-auto max-w-6xl px-4 py-44 sm:px-6 lg:py-64">
-            <Titre sur="Confidentialité">Votre chaîne reste <It>la vôtre.</It></Titre>
+            <Titre sur="Confidentialité" clair>Votre chaîne reste <It color="#5FC4CF">la vôtre.</It></Titre>
             <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {/* cartes en aplats de la charte ; un trait de lumière (« laser ») tourne sur leur
-                  bord avec un halo derrière, et elles arrivent une à une avec un petit rebond */}
-              {CONFIANCE.map((c, i) => {
-                const t = TEINTES_CONFIANCE[i % TEINTES_CONFIANCE.length];
-                const laser = `conic-gradient(from 0deg, transparent 0deg, transparent 250deg, ${t.laser} 320deg, #FFFFFF 345deg, transparent 360deg)`;
-                const rotation = { animationDuration: "5s", animationDelay: `${-i * 1.25}s` };
-                return (
-                  <motion.div key={c.titre} className="relative"
-                    initial={{ opacity: 0, y: 40, scale: 0.92 }}
-                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                    whileHover={{ y: -8, scale: 1.02, transition: { type: "spring", stiffness: 420, damping: 12 } }}
-                    viewport={{ once: true, margin: "-80px" }}
-                    transition={{ type: "spring", stiffness: 300, damping: 13, delay: i * 0.1 }}>
-                    {/* halo flou derrière la carte */}
-                    <div aria-hidden className="pointer-events-none absolute -inset-[3px] overflow-hidden rounded-[27px] opacity-70 blur-md">
-                      <span className="absolute left-1/2 top-1/2 aspect-square w-[180%] -translate-x-1/2 -translate-y-1/2 motion-safe:animate-spin" style={{ background: laser, ...rotation }} />
-                    </div>
-                    {/* bord lumineux net */}
-                    <div className="relative h-full overflow-hidden rounded-[24px] p-[1.5px]">
-                      <span aria-hidden className="absolute left-1/2 top-1/2 aspect-square w-[180%] -translate-x-1/2 -translate-y-1/2 motion-safe:animate-spin" style={{ background: laser, ...rotation }} />
-                      <div className="relative h-full rounded-[22.5px] p-6 shadow-[0_18px_40px_rgba(15,23,42,0.18)]" style={{ background: t.fond, color: t.texte }}>
-                        <span className="grid h-11 w-11 place-items-center rounded-full" style={{ background: t.pastille, color: t.icone }}><c.icon size={20} /></span>
-                        <h3 className="mt-5 text-lg font-bold" style={DISPLAY}>{c.titre}</h3>
-                        <p className="mt-1.5 text-sm leading-relaxed" style={{ opacity: 0.8 }}>{c.texte}</p>
-                      </div>
-                    </div>
-                  </motion.div>
-                );
-              })}
+              {CONFIANCE.map((c, i) => (
+                <motion.div key={c.titre} {...apparition} transition={{ duration: 0.5, delay: i * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                  className="h-full rounded-[24px] border border-white/15 bg-white/[0.04] p-6 shadow-[0_18px_40px_rgba(0,0,0,0.25)] transition duration-300 hover:-translate-y-1 hover:border-[#5FC4CF]/50">
+                  <span className="grid h-11 w-11 place-items-center rounded-full bg-[#5FC4CF]/15 text-[#5FC4CF]"><c.icon size={20} /></span>
+                  <h3 className="mt-5 text-lg font-bold" style={DISPLAY}>{c.titre}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-white/80">{insec(c.texte)}</p>
+                </motion.div>
+              ))}
             </div>
           </div>
         </section>
@@ -428,14 +431,14 @@ export default function Landing() {
               <h2 className="text-5xl font-bold leading-[0.95] tracking-tight sm:text-7xl" style={DISPLAY}>
                 Une chaîne <span className="block"><It color={C.moutarde}>à surveiller ?</It></span>
               </h2>
-              <p className="mt-6 max-w-lg text-lg leading-relaxed text-white/70">
-                Créez votre espace en quelques minutes. Vous pourrez exporter ou supprimer vos données à tout moment.
+              <p className="mt-6 max-w-lg text-lg leading-relaxed text-white/80">
+                {insec("Créez votre espace en une dizaine de minutes. Vos données s'exportent ou se suppriment à tout moment.")}
               </p>
               <div className="mt-9 flex flex-wrap gap-3">
-                <button className="group inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-bold text-[#0F172A] shadow-[0_8px_30px_rgba(236,185,32,0.35)] transition hover:-translate-y-0.5" style={{ background: C.moutarde }} onClick={() => aller("#/inscription")}>
-                  Créer un espace <ArrowRight size={16} className="transition group-hover:translate-x-0.5" />
+                <button className="group inline-flex min-h-[48px] items-center gap-2 rounded-full px-6 py-3.5 text-base font-bold text-[#0F172A] shadow-[0_8px_30px_rgba(236,185,32,0.25)] transition hover:-translate-y-0.5" style={{ background: C.moutarde }} onClick={() => aller("#/inscription")}>
+                  Créer mon espace <ArrowRight size={18} className="transition group-hover:translate-x-0.5" />
                 </button>
-                <button className="rounded-full border border-white/20 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10" onClick={() => aller("#/connexion")}>J'ai déjà un compte</button>
+                <button className="min-h-[48px] rounded-full border border-white/35 px-6 py-3.5 text-base font-semibold text-white transition hover:bg-white/10" onClick={() => aller("#/connexion")}>Me connecter</button>
               </div>
             </motion.div>
             {/* le globe revient : le fil s'y branche (data-fil="arrivee", sur le bord droit de la Terre) */}
