@@ -30,12 +30,16 @@ const C = { nuit: "#061417", creme: "#F4F1EA", canard: "#017F8D", canardFonce: "
 // Ordre des fonds : nuit, crème, blanc, canard foncé, crème, blanc, nuit.
 const PALIERS: Record<string, string[]> = {
   "nuit>creme": ["#0A3236", "#2F6F73", "#A8C9C6"],
-  "creme>blanc": ["#F7F4EF", "#F9F8F4", "#FCFBFA"],
-  "blanc>canardFonce": ["#D6EDEF", "#5FA9AF", "#0E6770"],
+  "creme>blanc": ["#F1F2ED", "#EDF2EF", "#EAF3F2"],
+  "blanc>canardFonce": ["#C4E1E3", "#5FA9AF", "#0E6770"],
   "canardFonce>creme": ["#2A7178", "#8DB9B9", "#D6E2DC"],
-  "blanc>nuit": ["#CFE6E8", "#3E8C93", "#0B2A2E"],
+  "blanc>nuit": ["#BCDDE0", "#3E8C93", "#0B2A2E"],
 };
-const FOND: Record<string, string> = { nuit: C.nuit, creme: C.creme, blanc: "#FFFFFF", canardFonce: C.canardFonce };
+// « blanc » n'est plus un blanc pur : un bleu glacier tiré des points de la planète (#7FD0D6), pour que les
+// sections claires reprennent la couleur du globe ; les cartes restent blanches et ressortent dessus.
+const FOND: Record<string, string> = { nuit: C.nuit, creme: C.creme, blanc: "#E6F3F4", canardFonce: C.canardFonce };
+/** Lueur de la planète, posée en haut à droite des sections glacier (même teinte que les points du globe). */
+const LUEUR_PLANETE = "radial-gradient(ellipse 60% 45% at 88% 22%, rgba(127, 208, 214, 0.35), transparent 70%)";
 /** Fond d'une section : fondu depuis la couleur précédente en haut et, si demandé, vers la suivante en bas. */
 function fondu(couleur: string, avant?: string, apres?: string, h = 280): string {
   const stops: string[] = [];
@@ -47,7 +51,8 @@ function fondu(couleur: string, avant?: string, apres?: string, h = 280): string
     const p = PALIERS[`${couleur}>${apres}`];
     stops.push(`${FOND[couleur]} calc(100% - ${h}px)`, ...p.map((c, k) => `${c} calc(100% - ${h - ((k + 1) * h) / 4}px)`), `${FOND[apres]} 100%`);
   } else stops.push(`${FOND[couleur]} 100%`);
-  return `linear-gradient(180deg, ${stops.join(", ")})`;
+  const degrade = `linear-gradient(180deg, ${stops.join(", ")})`;
+  return couleur === "blanc" ? `${LUEUR_PLANETE}, ${degrade}` : degrade;
 }
 const DISPLAY: CSSProperties = { fontFamily: '"Space Grotesk", "Plus Jakarta Sans", system-ui, sans-serif' };
 const ITALIQUE: CSSProperties = { fontFamily: '"Instrument Serif", Georgia, "Times New Roman", serif', fontStyle: "italic", fontWeight: 400, letterSpacing: "-0.01em" };
@@ -125,7 +130,7 @@ function useGrandEcran(requete = "(min-width: 1024px)") {
   return grand;
 }
 
-const CLASSE_FONCTION = "rounded-[24px] border border-[#E2E8F0] bg-white p-7";
+const CLASSE_FONCTION = "rounded-[24px] border border-[#CBE3E5] bg-white p-7 shadow-[0_8px_24px_rgba(1,84,93,0.06)]";
 
 function ContenuFonction({ f, compact = false }: { f: (typeof FONCTIONS)[number]; compact?: boolean }) {
   return (
@@ -287,10 +292,16 @@ export default function Landing() {
         <FilSupplyChain>
         {/* Grands mots-clés */}
         <section id="mots" style={{ background: fondu("creme", "nuit") }}>
-          <div className="relative mx-auto max-w-6xl px-4 py-44 sm:px-6 lg:py-64">
-            <p data-fil="phrase" className="max-w-3xl text-3xl font-medium leading-snug tracking-tight text-[#0F172A] sm:text-5xl" style={DISPLAY}>
-              Une rupture ne commence jamais chez vous. Elle commence <It color={C.canard}>à l'autre bout du monde</It>, dans un article, une prévision, un cours qui décroche.
-            </p>
+          <div className="relative mx-auto max-w-6xl px-4 pt-80 pb-44 sm:px-6 lg:pb-64">
+            {/* une affirmation courte, puis son explication plus petite et plus légère : deux niveaux au lieu d'un bloc */}
+            <div data-fil="phrase" className="max-w-3xl">
+              <p className="text-3xl font-semibold leading-tight tracking-tight text-[#0F172A] sm:text-4xl" style={DISPLAY}>
+                {insec("Une rupture ne commence jamais chez vous.")}
+              </p>
+              <p className="mt-4 text-xl leading-relaxed text-[#475569] sm:text-2xl">
+                Elle commence <It color={C.canard}>à l'autre bout du{"\u00A0"}monde</It>{insec(", dans un article, une prévision, un cours qui décroche.")}
+              </p>
+            </div>
             <div data-fil="mots" className="mt-20 grid gap-12 md:grid-cols-3">
               {MOTS.map((m, i) => (
                 <motion.div key={m.mot} data-fil-mot {...apparition} transition={{ duration: 0.5, delay: i * 0.08 }} className="border-t-2 pt-6" style={{ borderColor: m.couleur }}>
@@ -305,12 +316,12 @@ export default function Landing() {
 
         {/* Étapes */}
         <section id="fonctionnement" className="scroll-mt-20" style={{ background: fondu("blanc", "creme", "canardFonce") }}>
-          <div className="relative mx-auto max-w-6xl px-4 py-44 sm:px-6 lg:py-64">
+          <div className="relative mx-auto max-w-6xl px-4 pt-80 pb-80 sm:px-6">
             <Titre sur="Fonctionnement">De votre chaîne <It color={C.canard}>à l'alerte</It>,<br className="hidden sm:block" /> en quatre étapes.</Titre>
             <ol data-fil="etapes" className="mt-16 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
               {ETAPES.map((e, i) => (
                 <motion.li key={e.titre} {...apparition} transition={{ duration: 0.5, delay: i * 0.06 }}
-                  className="group relative flex flex-col overflow-hidden rounded-[28px] border border-[#E2E8F0] bg-white p-7 transition duration-300 hover:-translate-y-1 hover:border-transparent hover:shadow-[0_20px_50px_rgba(1,84,93,0.12)]">
+                  className="group relative flex flex-col overflow-hidden rounded-[28px] border border-[#CBE3E5] bg-white p-7 shadow-[0_8px_24px_rgba(1,84,93,0.06)] transition duration-300 hover:-translate-y-1 hover:border-transparent hover:shadow-[0_20px_50px_rgba(1,84,93,0.12)]">
                   <span className="text-6xl font-bold leading-none" style={{ ...DISPLAY, color: C.canard }}>{String(i + 1).padStart(2, "0")}</span>
                   <span data-fil-icone className="mt-8 grid h-11 w-11 place-items-center rounded-full text-white" style={{ background: C.canard }}><e.icon size={18} /></span>
                   <h3 className="mt-5 text-lg font-bold text-[#0F172A]">{e.titre}</h3>
@@ -362,7 +373,7 @@ export default function Landing() {
         <FilSupplyChain parcours="bas">
         {/* Profils */}
         <section style={{ background: fondu("creme", "canardFonce") }}>
-          <div className="relative mx-auto grid max-w-6xl gap-14 px-4 py-44 sm:px-6 lg:py-64 lg:grid-cols-[0.9fr_1.1fr]">
+          <div className="relative mx-auto grid max-w-6xl gap-14 px-4 pt-80 pb-44 sm:px-6 lg:pb-64 lg:grid-cols-[0.9fr_1.1fr]">
             <Titre sur="Pour qui">Une lecture <It color={C.oliveFonce}>pour chaque</It> métier.</Titre>
             {/* séparateurs raccourcis : ils commencent après les pastilles, pour ne pas croiser le fil qui les relie */}
             <div data-fil="profils">
@@ -387,7 +398,7 @@ export default function Landing() {
         <section id="fonctionnalites" ref={sectionFonctions} data-fil={figee ? "fonctions-figee" : undefined}
           className={`scroll-mt-20 ${figee ? "h-[calc(260vh-4rem+16rem)] pb-64" : ""}`} style={{ background: fondu("blanc", "creme") }}>
           <div className={figee ? "sticky top-16 flex h-[calc(100vh-4rem)] items-center" : ""}>
-          <div className={`relative mx-auto w-full max-w-6xl px-4 sm:px-6 ${figee ? (compact ? "py-3 [&_h2]:text-[2.4rem] [&_h2]:leading-[1.05]" : "py-6") : "py-44 lg:py-64"}`}>
+          <div className={`relative mx-auto w-full max-w-6xl px-4 sm:px-6 ${figee ? (compact ? "py-3 [&_h2]:text-[2.4rem] [&_h2]:leading-[1.05]" : "py-6") : "pt-80 pb-44 lg:pb-64"}`}>
             <Titre sur="Fonctionnalités">Tout ce qu'il faut <It color={C.canard}>pour voir venir.</It></Titre>
             {figee && <LigneFigee grille={grilleFonctions} />}
             <div ref={grilleFonctions} data-fil="fonctions" className={`${figee ? (compact ? "mt-6" : "mt-10") : "mt-14"} grid gap-5 sm:grid-cols-2 lg:grid-cols-3`}>
@@ -408,7 +419,7 @@ export default function Landing() {
         {/* Confidentialité : retour dans la nuit, qui se prolonge jusqu'à l'appel à l'action. Cartes identiques et sobres :
             un filet clair, une ombre douce, une apparition simple (pas d'effet néon ni de rebond). */}
         <section id="confidentialite" className="scroll-mt-20 text-white" style={{ background: fondu("nuit", "blanc") }}>
-          <div className="relative mx-auto max-w-6xl px-4 py-44 sm:px-6 lg:py-64">
+          <div className="relative mx-auto max-w-6xl px-4 pt-80 pb-44 sm:px-6 lg:pb-64">
             <Titre sur="Confidentialité" clair>Votre chaîne reste <It color="#5FC4CF">la vôtre.</It></Titre>
             <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {CONFIANCE.map((c, i) => (
