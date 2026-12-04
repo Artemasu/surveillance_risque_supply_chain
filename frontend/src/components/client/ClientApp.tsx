@@ -119,6 +119,11 @@ export default function ClientApp() {
   const [fiche, setFiche] = useState<string | null>(null);
   const [simule, setSimule] = useState<string | null>(null);
   const ouvrir = useCallback((id: string) => setFiche(id), []);
+  // une simulation lancée en mode dev ne doit pas suivre en vue client (le compagnon l'annoncerait)
+  useEffect(() => {
+    st.setWhatIfNode(null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const fermer = useCallback(() => setFiche(null), []);
   const aller = (o: Onglet) => {
     setOnglet(o);
