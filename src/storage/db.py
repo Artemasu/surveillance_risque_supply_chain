@@ -259,7 +259,7 @@ def record_run(run, engine, events_payload: list[dict], topology: str) -> Option
     """Enregistre une exécution : résumé, risque de chaque nœud, alertes, événements et leurs rattachements."""
     now = datetime.now()
     run_id = f"{now:%Y%m%dT%H%M%S%f}"
-    mode = run.mode if run.mode == "live" else f"replay:{run.scenario}"
+    mode = run.mode if run.mode == "live" else f"replay:{run.scenario or 'historique'}"
     state = engine.state()
     families: dict[str, set] = {}
     for s in engine.current.signals:

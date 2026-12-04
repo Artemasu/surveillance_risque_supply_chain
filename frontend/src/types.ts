@@ -29,6 +29,9 @@ export interface PipelineRunResult {
   as_of?: string | null;
   topology?: string | null;
   topology_name: string;
+  /** Replay historique : plage rejouée (absente pour un scénario ou le direct). */
+  range_start?: string | null;
+  range_end?: string | null;
   agents: Record<string, AgentSummary>;
   n_events: number;
   n_signals: number;
@@ -49,6 +52,9 @@ export interface PipelineRunRequest {
   topology?: string | null;
   /** Live : réutiliser la dernière collecte de la même chaîne si elle a moins de 30 min (retour de démonstration). */
   reuse_recent?: boolean;
+  /** Replay historique : rejoue les collectes archivées de `topology` sur cette plage (AAAA-MM-JJ). */
+  range_start?: string | null;
+  range_end?: string | null;
 }
 
 export interface Health {

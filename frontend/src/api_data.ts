@@ -34,6 +34,11 @@ const q = (p: Record<string, string | number | undefined | null>) => {
   return s.length ? `?${s.join("&")}` : "";
 };
 
+/** Période couverte par les collectes live archivées d'une chaîne (bornes du replay historique). */
+export type ArchiveBounds = {
+  ready: boolean; first: string | null; last: string | null; first_collected?: string | null; last_collected?: string | null;
+  n_events: number; n_articles: number; agents: Record<string, number>; max_days?: number;
+};
 export type HeatCell = { site: string; indicator: string; rank: number | null; value: number | null; alert: boolean };
 export type DieselRow = { pays: string; date: string; prix: number; var_4s: number; decalage_semaines: number | null; correlation: number | null };
 
@@ -51,6 +56,7 @@ export const dataApi = {
   rules: (since = "2022-01-01", zone?: string) => call<FinRule[]>(`/finance/rules${q({ since, zone })}`),
   diesel: () => call<{ countries: DieselRow[] }>("/finance/diesel"),
   financeValidation: () => call<{ cases: any[]; noise: { signal: string; episodes_per_year: number }[] }>("/finance/validation"),
+  archive: (topology?: string | null) => call<ArchiveBounds>(`/history/archive${q({ topology: topology || undefined })}`),
   runs: (limit = 100) => call<HistoryRun[]>(`/history/runs${q({ limit })}`),
   risk: (node_id?: string, topology?: string) =>
     call<{ global: HistoryRun[]; node: NodeRiskPoint[]; top: { node_id: string; name: string; type: string; risk: number; level: string; families: string[] }[] }>(

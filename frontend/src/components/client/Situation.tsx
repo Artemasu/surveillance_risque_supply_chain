@@ -265,6 +265,9 @@ function Sources() {
           Une source n'a pas répondu : le résultat est incomplet, ce n'est pas une absence de risque.
         </p>
       )}
+      {run.mode === "replay" && run.range_start && (
+        <p className="mt-3 text-xs text-ink-mute">Replay de vos collectes réelles du {dateLongue(run.range_start, false)} au {dateLongue(run.range_end, false)} : chaque jour avec ce qui avait été publié ce jour-là.</p>
+      )}
       {run.fictional && <p className="mt-3 text-xs text-ink-mute">Scénario fictif écrit pour la démonstration : articles, mesures et entreprises sont inventés.</p>}
       {notice && <p className="mt-3 text-xs text-ink-mute">{notice}</p>}
     </Bloc>

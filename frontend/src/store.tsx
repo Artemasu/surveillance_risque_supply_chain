@@ -7,6 +7,14 @@ import type {
 } from "./types";
 
 export type Mode = "replay" | "live";
+/** Replay : scénario écrit (démonstration) ou historique réel (collectes live archivées, sur une plage de dates). */
+export type ReplaySource = "scenario" | "archive";
+
+const isoJour = (d: Date) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+export const aujourdhui = () => isoJour(new Date());
+export const decalerJour = (iso: string, n: number) => isoJour(new Date(new Date(`${iso}T12:00:00`).getTime() + n * 86400000));
+export const joursEntre = (a: string, b: string) =>
+  Math.round((new Date(`${b}T12:00:00`).getTime() - new Date(`${a}T12:00:00`).getTime()) / 86400000) + 1;
 export type View = "dashboard" | "chain" | "weather" | "finance" | "history" | "database";
 
 export interface ChatMessage extends ChatTurn {
@@ -29,6 +37,12 @@ interface Store {
   setScenarioId: (id: string) => void;
   day: number;
   setDay: (d: number) => void;
+  replaySource: ReplaySource;
+  setReplaySource: (s: ReplaySource) => void;
+  rangeStart: string;
+  rangeEnd: string;
+  /** Change la plage du replay historique et se place sur son dernier jour. */
+  setRange: (start: string, end: string) => void;
   topologyRef: string;
   setTopologyRef: (r: string) => void;
   refreshTopologies: () => Promise<void>;
@@ -70,7 +84,8 @@ export const useStore = () => {
   return s;
 };
 
-const runKey = (mode: Mode, scenario: string, topology: string) => (mode === "replay" ? `replay:${scenario}` : `live:${topology}`);
+const runKey = (mode: Mode, source: ReplaySource, scenario: string, topology: string) =>
+  mode === "live" ? `live:${topology}` : source === "archive" ? `archive:${topology}` : `replay:${scenario}`;
 
 export function StoreProvider({ children }: { children: ReactNode }) {
   const [health, setHealth] = useState<Health | null>(null);
@@ -82,6 +97,14 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [day, setDay] = useState(1);
   const [topologyRef, setTopologyRef] = useState("");
   const [useLlm, setUseLlm] = useState(false);
+  const [replaySource, setReplaySource] = useState<ReplaySource>("scenario");
+  const [rangeEnd, setRangeEnd] = useState(aujourdhui);
+  const [rangeStart, setRangeStart] = useState(() => decalerJour(aujourdhui(), -11));
+  const setRange = useCallback((start: string, end: string) => {
+    setRangeStart(start);
+    setRangeEnd(end);
+    setDay(Math.max(1, joursEntre(start, end)));
+  }, []);
 
   const [run, setRun] = useState<PipelineRunResult | null>(null);
   const [state, setState] = useState<GraphState | null>(null);
@@ -128,11 +151,16 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         if (last) {
           setRun(last);
           setMode(last.mode === "live" ? "live" : "replay");
+          if (last.range_start && last.range_end) {
+            setReplaySource("archive");
+            setRangeStart(last.range_start);
+            setRangeEnd(last.range_end);
+          }
           if (last.scenario) setScenarioIdRaw(last.scenario);
           else if (sc[0]) setScenarioIdRaw(sc[0].id);
           if (last.day) setDay(last.day);
           setTopologyRef(last.topology ?? "");
-          lastRunKey.current = runKey(last.mode === "live" ? "live" : "replay", last.scenario ?? "", last.topology ?? "");
+          lastRunKey.current = runKey(last.mode === "live" ? "live" : "replay", last.range_start ? "archive" : "scenario", last.scenario ?? "", last.topology ?? "");
           await refreshViews();
         } else {
           if (sc[0]) {
@@ -162,11 +190,13 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     setLoading(true);
     setError(null);
     try {
-      const key = runKey(mode, scenarioId, topologyRef);
+      const key = runKey(mode, replaySource, scenarioId, topologyRef);
       const res = await api.run(
-        mode === "replay"
-          ? { mode, scenario: scenarioId || null, day, use_llm: useLlm }
-          : { mode, topology: topologyRef || null, use_llm: useLlm, ...(reuse ? { reuse_recent: true } : {}) },
+        mode === "live"
+          ? { mode, topology: topologyRef || null, use_llm: useLlm, ...(reuse ? { reuse_recent: true } : {}) }
+          : replaySource === "archive"
+            ? { mode, topology: topologyRef || null, range_start: rangeStart, range_end: rangeEnd, day, use_llm: useLlm }
+            : { mode, scenario: scenarioId || null, day, use_llm: useLlm },
       );
       setRun(res);
       await refreshViews();
@@ -182,7 +212,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     } finally {
       setLoading(false);
     }
-  }, [mode, scenarioId, day, topologyRef, useLlm, refreshViews, clearChat]);
+  }, [mode, replaySource, rangeStart, rangeEnd, scenarioId, day, topologyRef, useLlm, refreshViews, clearChat]);
 
   const ask = useCallback(
     async (q: string) => {
@@ -207,9 +237,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const dirty = useMemo(() => {
     if (!run) return true;
     if (mode !== (run.mode === "live" ? "live" : "replay")) return true;
-    if (mode === "replay") return run.scenario !== scenarioId || run.day !== day;
+    if (mode === "replay" && replaySource === "archive")
+      return run.range_start !== rangeStart || run.range_end !== rangeEnd || run.day !== day || (run.topology ?? "") !== topologyRef;
+    if (mode === "replay") return !!run.range_start || run.scenario !== scenarioId || run.day !== day;
     return (run.topology ?? "") !== topologyRef;
-  }, [run, mode, scenarioId, day, topologyRef]);
+  }, [run, mode, replaySource, rangeStart, rangeEnd, scenarioId, day, topologyRef]);
 
   // Après une inscription : la nouvelle chaîne et son scénario modèle apparaissent dans les sélecteurs.
   const refreshTopologies = useCallback(async () => {
@@ -219,7 +251,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value: Store = {
-    health, apiDown, scenarios, topologies, mode, setMode, scenarioId, setScenarioId, day, setDay, topologyRef,
+    health, apiDown, scenarios, topologies, mode, setMode, scenarioId, setScenarioId, day, setDay, replaySource, setReplaySource,
+    rangeStart, rangeEnd, setRange, topologyRef,
     setTopologyRef, refreshTopologies, useLlm, setUseLlm, run, state, alerts, events, loading, error, launch, dirty, chat, chatBusy, ask,
     clearChat, drawer,
     openNode: (nodeId) => setDrawer({ kind: "node", nodeId }),

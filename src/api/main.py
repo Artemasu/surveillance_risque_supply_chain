@@ -18,7 +18,7 @@ from src.auth import acces_dev_actif, auth_active, scenario_autorise, topologie_
 from src.config import settings
 from src.schemas.events import (Alert, ChatRequest, ChatResponse, GraphState, PipelineRunRequest, PipelineRunResult,
                                 SimulationRequest, SimulationResult)
-from src.service import ScenarioNotFound, SupplyChainService
+from src.service import InvalidRange, ScenarioNotFound, SupplyChainService
 from src.utils.llm import active_model
 
 
@@ -95,6 +95,8 @@ def create_app(service: Optional[SupplyChainService] = None) -> FastAPI:
             return await svc(request).run_pipeline(req)
         except ScenarioNotFound as e:
             raise HTTPException(status_code=404, detail=str(e))
+        except InvalidRange as e:
+            raise HTTPException(status_code=400, detail=str(e))
         except (ValueError, OSError) as e:               # topologie présente mais invalide
             raise HTTPException(status_code=400, detail=f"topologie invalide : {e}")
 

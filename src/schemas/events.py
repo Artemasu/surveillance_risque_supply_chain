@@ -311,6 +311,9 @@ class PipelineRunRequest(Strict):
     use_llm: Optional[bool] = None
     topology: Optional[str] = None      # mode live : topologie cible, relative à data/ (ex. "topologies/pharma_helvia.yaml")
     reuse_recent: bool = False          # mode live : réutiliser la dernière collecte de la même chaîne si elle a moins de 30 min
+    # replay historique : rejoue les collectes live archivées de `topology` sur une plage de dates (au lieu d'un scénario)
+    range_start: Optional[str] = Field(default=None, pattern=r"^\d{4}-\d{2}-\d{2}$")
+    range_end: Optional[str] = Field(default=None, pattern=r"^\d{4}-\d{2}-\d{2}$")   # absent : aujourd'hui
 
 
 class AgentSummary(Strict):
@@ -338,6 +341,8 @@ class PipelineRunResult(Strict):
     as_of: Optional[str] = None
     topology: Optional[str] = None              # topologie chargée pour cette exécution (None : topologie par défaut)
     topology_name: str = ""
+    range_start: Optional[str] = None            # replay historique : plage rejouée
+    range_end: Optional[str] = None
     agents: dict[str, AgentSummary]
     n_events: int = 0
     n_signals: int = 0

@@ -312,6 +312,16 @@ def finance_validation() -> dict:
 
 
 # =========================================================================== historique
+@router.get("/history/archive", tags=["historique"])
+def history_archive(request: Request, topology: Optional[str] = None) -> dict:
+    """Période couverte par les collectes live archivées d'une chaîne (bornes du replay historique)."""
+    from src.auth import topologie_autorisee
+    from src.storage import archive
+    if not topologie_autorisee(request.state.session, topology):
+        raise HTTPException(status_code=403, detail="chaîne réservée à un autre client")
+    return archive.bounds(topology or "topology.yaml")
+
+
 @router.get("/history/runs", tags=["historique"])
 def history_runs(limit: int = Query(50, ge=1, le=500), topology: Optional[str] = None) -> list[dict]:
     sql, params = "SELECT run_id, started_at, mode, scenario, topology, topology_name, as_of, status, global_risk_index, n_events, n_signals, n_alerts, message FROM runs", []

@@ -18,7 +18,7 @@ from src.copilot.assistant import CopilotAssistant
 from src.graph.ontology_engine import CORRELATION_WINDOW_DAYS, OntologyEngine
 from src.schemas.events import (AgentResult, AgentSummary, ChatRequest, ChatResponse, NormalizedEvent,
                                 PipelineRunRequest, PipelineRunResult, TimelinePoint)
-from src.storage import db
+from src.storage import archive, db
 
 log = logging.getLogger("supplychain.service")
 
@@ -30,6 +30,10 @@ LIVE_CACHE_MAX = 12                      # entreprises gardées en mémoire au p
 
 class ScenarioNotFound(Exception):
     pass
+
+
+class InvalidRange(ValueError):
+    """Plage de dates du replay historique invalide (ordre, longueur)."""
 
 
 class SupplyChainService:
@@ -175,6 +179,9 @@ class SupplyChainService:
 
     async def run_pipeline(self, req: PipelineRunRequest) -> PipelineRunResult:
         """Collecte par les trois agents en parallèle, puis corrélation, propagation et alertes."""
+        if req.mode == "replay" and req.range_start:
+            async with self._lock:
+                return self._run_archive(req)
         async with self._lock:
             scenario, day, days_total, fictional = None, None, None, False
             if req.mode == "replay":
@@ -217,6 +224,8 @@ class SupplyChainService:
                 results = gardee[1]                      # même chaîne, même jour, collecte récente : rien à réinterroger
             else:
                 results = await collect(as_of if req.mode == "replay" else None, req.use_llm)
+                if req.mode == "live":
+                    self._archive(as_of, results)
                 if req.mode == "live" and any(r.status == "success" for r in results):
                     self._live_cache.pop(cle, None)
                     self._live_cache[cle] = (time.monotonic(), results)
@@ -265,6 +274,59 @@ class SupplyChainService:
                 global_risk_index=evaluation.index, degraded=degraded, message=message, timeline=timeline)
             self._persist()
             return self.last_run
+
+    def _archive(self, as_of: str, results: list[AgentResult]) -> None:
+        """Toute collecte live rejoint l'archive, sans doublon (src/storage/archive.py). Jamais bloquant."""
+        if not settings.persist_runs:
+            return
+        try:
+            stats = archive.store(self.topology_key(), as_of, [e for r in results if r.status == "success" for e in r.events])
+            log.info("archive %s : %s", self.topology_key(), stats)
+        except Exception as e:
+            log.warning("collecte non archivée : %s", e)
+
+    def _run_archive(self, req: PipelineRunRequest) -> PipelineRunResult:
+        """Replay historique : chaque jour de la plage est recalculé avec ce qu'une collecte live de ce jour-là
+        aurait vu, à partir des collectes archivées de la chaîne."""
+        self.use_topology(self.resolve_topology(req.topology))
+        debut = date.fromisoformat(req.range_start)
+        fin = date.fromisoformat(req.range_end) if req.range_end else date.today()
+        if fin < debut:
+            raise InvalidRange("la date de fin précède la date de début")
+        if fin > date.today():
+            raise InvalidRange("la date de fin est dans le futur")
+        days_total = (fin - debut).days + 1
+        if days_total > archive.MAX_RANGE_DAYS:
+            raise InvalidRange(f"plage trop longue : {archive.MAX_RANGE_DAYS} jours au plus")
+        day = min(req.day or days_total, days_total)
+        as_of = (debut + timedelta(days=day - 1)).isoformat()
+        rows = archive.load_range(self.topology_key(), debut, fin)
+
+        timeline: list[TimelinePoint] = []
+        for k in range(1, day):
+            jour = debut + timedelta(days=k - 1)
+            evs = self._cross_fill(archive.visible_on(rows, jour))
+            timeline.append(TimelinePoint(date=jour.isoformat(), n_events=len(evs),
+                                          global_risk_index=self.engine.evaluate(evs, jour.isoformat()).index))
+        events = self._cross_fill(archive.visible_on(rows, date.fromisoformat(as_of)))
+        evaluation = self.engine.ingest(events, as_of=as_of, mode="replay:historique")
+        timeline.append(TimelinePoint(date=as_of, n_events=len(events), global_risk_index=evaluation.index))
+        self.agent_results = {}
+        par_agent = {a: sum(1 for e in events if e.meta.agent == a) for a in ("media", "weather", "finance")}
+        summaries = {a: AgentSummary(status="success", count=n, message="collectes enregistrées") for a, n in par_agent.items()}
+        if not rows:
+            message = "Aucune collecte enregistrée pour cette chaîne sur cette période : lancez une analyse en direct pour alimenter l'historique."
+        else:
+            message = (f"Replay des collectes enregistrées du {debut.isoformat()} au {fin.isoformat()} : {len(events)} événement(s), "
+                       f"{len(evaluation.signals)} signal(aux) corrélé(s), {len(self.engine.alerts())} alerte(s).")
+        self.last_run = PipelineRunResult(
+            status="success", mode="replay", scenario=None, fictional=False, day=day, days_total=days_total, as_of=as_of,
+            topology=self.topology_ref(), topology_name=self.engine.meta.get("company") or self.engine.meta.get("name", ""),
+            range_start=debut.isoformat(), range_end=fin.isoformat(), agents=summaries, n_events=len(events),
+            n_signals=len(evaluation.signals), n_alerts=len(self.engine.alerts()), global_risk_index=evaluation.index,
+            degraded=False, message=message, timeline=timeline)
+        self._persist()
+        return self.last_run
 
     def _persist(self) -> None:
         """Historique : chaque exécution réussie est enregistrée dans la base unifiée (jamais bloquant)."""

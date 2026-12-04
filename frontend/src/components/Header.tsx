@@ -4,7 +4,9 @@ import { ChevronDown, Cpu, Download, History, Loader2, LogOut, Play, Radio, Refr
 import { useEffect, useRef, useState } from "react";
 import { api } from "../api";
 import { session } from "../session";
-import { useStore } from "../store";
+import { aujourdhui, decalerJour, joursEntre, useStore } from "../store";
+
+const ARCHIVE = "__archive__";
 import { AGENTS, AGENT_STYLE, frDate } from "../theme";
 import { AGENT_ICON, Segmented } from "./ui";
 import { useUiMode } from "../uiMode";
@@ -134,12 +136,23 @@ export function Compte() {
 export default function Header() {
   const st = useStore();
   const [ui, setUi] = useUiMode();
+  const archiveSel = st.replaySource === "archive";
   const scenario = st.scenarios.find((s) => s.id === st.scenarioId);
-  const daysTotal = scenario?.days ?? 1;
-  const story = scenario?.storyline?.[String(st.day)];
-  const dayDate = scenario?.start_date
-    ? new Date(new Date(`${scenario.start_date}T12:00:00`).getTime() + (st.day - 1) * 86400000).toISOString().slice(0, 10)
-    : null;
+  const daysTotal = archiveSel ? joursEntre(st.rangeStart, st.rangeEnd) : scenario?.days ?? 1;
+  const story = archiveSel ? null : scenario?.storyline?.[String(st.day)];
+  const dayDate = archiveSel ? decalerJour(st.rangeStart, st.day - 1)
+    : scenario?.start_date ? decalerJour(scenario.start_date, st.day - 1) : null;
+  const auj = aujourdhui();
+  // replay historique : la topologie se choisit à côté de la plage de dates
+  const choisirReplay = (v: string) => {
+    if (v === ARCHIVE) {
+      st.setReplaySource("archive");
+      st.setRange(st.rangeStart, st.rangeEnd);
+    } else {
+      st.setReplaySource("scenario");
+      st.setScenarioId(v);
+    }
+  };
   const pctDay = daysTotal > 1 ? ((st.day - 1) / (daysTotal - 1)) * 100 : 100;
   // Modèle réellement actif, lu sur /health (jamais figé dans le code) : « auto / qwen2.5:3b » sans OLLAMA_MODEL.
   const active = st.health?.llm_model_active || st.health?.llm_model;
@@ -170,7 +183,7 @@ export default function Header() {
             value={st.mode}
             onChange={st.setMode}
             options={[
-              { value: "replay", label: "Replay scénario", icon: History },
+              { value: "replay", label: "Replay", icon: History },
               { value: "live", label: "Live", icon: Radio },
             ]}
           />
@@ -178,7 +191,8 @@ export default function Header() {
 
         <div className="flex min-w-0 max-w-[260px] flex-1 items-center gap-3 truncate">
           {st.mode === "replay" ? (
-            <Select label="Scénario" value={st.scenarioId} onChange={st.setScenarioId}>
+            <Select label="Scénario" value={archiveSel ? ARCHIVE : st.scenarioId} onChange={choisirReplay}>
+              <option value={ARCHIVE}>Historique réel (collectes archivées)</option>
               {st.scenarios.map((s) => (
                 <option key={s.id} value={s.id}>
                   {s.fictional ? "Fictif · " : ""}
@@ -228,7 +242,7 @@ export default function Header() {
       </div>
 
       <AnimatePresence initial={false}>
-        {st.mode === "replay" && scenario && (
+        {st.mode === "replay" && (archiveSel || scenario) && (
           <motion.div
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
@@ -253,6 +267,23 @@ export default function Header() {
                 </span>
                 <span className="whitespace-nowrap text-xs text-ink-mute">{frDate(dayDate, { weekday: "short", day: "numeric", month: "short" })}</span>
               </div>
+              {archiveSel && (
+                <div className="flex flex-wrap items-center gap-2 text-xs text-ink-soft">
+                  <span className="w-[200px]">
+                    <Select label="Topologie rejouée" value={st.topologyRef} onChange={st.setTopologyRef}>
+                      {st.topologies.map((t) => <option key={t.ref ?? ""} value={t.ref ?? ""}>{t.company || t.name}</option>)}
+                    </Select>
+                  </span>
+                  <label className="flex items-center gap-1.5">du
+                    <input type="date" className="input w-[150px] py-1.5" value={st.rangeStart} max={st.rangeEnd}
+                      onChange={(e) => e.target.value && st.setRange(e.target.value, st.rangeEnd)} />
+                  </label>
+                  <label className="flex items-center gap-1.5">au
+                    <input type="date" className="input w-[150px] py-1.5" value={st.rangeEnd} min={st.rangeStart} max={auj}
+                      onChange={(e) => e.target.value && st.setRange(st.rangeStart, e.target.value > auj ? auj : e.target.value)} />
+                  </label>
+                </div>
+              )}
               <AnimatePresence mode="wait">
                 <motion.p
                   key={`${st.scenarioId}-${st.day}`}
@@ -261,7 +292,7 @@ export default function Header() {
                   exit={{ opacity: 0, y: -4 }}
                   className="min-w-0 flex-1 text-sm text-ink-soft"
                 >
-                  {story ?? "Aucun résumé narratif pour ce jour."}
+                  {archiveSel ? "Chaque jour recalculé avec les collectes live archivées publiées ce jour-là (fenêtre de 7 jours)." : story ?? "Aucun résumé narratif pour ce jour."}
                 </motion.p>
               </AnimatePresence>
             </div>
