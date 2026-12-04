@@ -41,10 +41,10 @@ function Welcome() {
     );
   }
   return (
-    <div className="card mx-auto mt-10 max-w-2xl overflow-hidden">
-      <div className="bg-gradient-to-br from-emerald-50 via-white to-sky-50 p-8 text-center">
-        <h2 className="text-2xl font-extrabold tracking-tight">Bienvenue dans la tour de contrôle</h2>
-        <p className="mx-auto mt-2 max-w-md text-sm text-ink-soft">
+    <div className="mx-auto mt-10 max-w-2xl overflow-hidden rounded-[24px] text-white" style={{ background: "radial-gradient(ellipse at 85% 20%, rgba(1,127,141,0.45), transparent 60%), #061417" }}>
+      <div className="p-10 text-center">
+        <h2 className="text-3xl font-bold tracking-tight">Bienvenue dans la <span style={{ fontFamily: '"Instrument Serif", Georgia, serif', fontStyle: "italic", fontWeight: 400, color: "#5FC4CF" }}>tour de contrôle</span></h2>
+        <p className="mx-auto mt-3 max-w-md text-sm text-white/75">
           Trois agents surveillent votre chaîne d'approvisionnement. Le moteur de graphe corrèle leurs signaux et propage le risque jusqu'à vos produits finis.
         </p>
         <div className="mt-4 flex justify-center gap-2">
@@ -52,11 +52,11 @@ function Welcome() {
           <AgentBadge agent="finance" />
           <AgentBadge agent="weather" />
         </div>
-        <button onClick={() => launch()} disabled={loading} className="btn mx-auto mt-6 bg-ink px-5 py-2.5 text-white hover:bg-slate-800">
+        <button onClick={() => launch()} disabled={loading} className="btn mx-auto mt-6 rounded-full bg-[#ECB920] px-5 py-2.5 font-bold text-[#0F172A] hover:bg-[#F2C94C]">
           {loading ? <Loader2 size={16} className="animate-spin" /> : <Play size={15} fill="currentColor" />}
           {loading ? "Analyse en cours…" : mode === "replay" ? "Lancer le replay" : "Lancer l'analyse live"}
         </button>
-        {mode === "replay" && sc && <p className="mt-3 text-xs text-ink-mute">{sc.title}</p>}
+        {mode === "replay" && sc && <p className="mt-3 text-xs text-white/60">{sc.title}</p>}
       </div>
     </div>
   );
@@ -73,7 +73,7 @@ function DevApp() {
   const profil = session.profil();
 
   return (
-    <div className="min-h-screen pb-24">
+    <div className="dev-da min-h-screen bg-[#F4F1EA] pb-24">
       <Header />
       <main className="mx-auto max-w-[1440px] px-4 pr-[104px] pt-6 sm:px-6 sm:pr-[120px]">
         <AnimatePresence>

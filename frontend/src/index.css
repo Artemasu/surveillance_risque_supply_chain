@@ -37,6 +37,31 @@
   }
 }
 
+/* Interface dev aux couleurs de la vitrine : fond crème, cartes à filet chaud, titres en Space Grotesk.
+   Portée limitée à .dev-da : la vitrine, la connexion et la vue client ne changent pas. */
+.dev-da .card {
+  border-radius: 20px;
+  border-color: #e4ddcf;
+  box-shadow: none;
+}
+.dev-da h1,
+.dev-da h2,
+.dev-da h3 {
+  font-family: "Space Grotesk", "Plus Jakarta Sans", system-ui, sans-serif;
+  letter-spacing: -0.01em;
+}
+.dev-da .btn-ghost {
+  border-radius: 9999px;
+  border-color: #e4ddcf;
+}
+.dev-da .btn-ghost:hover {
+  background: #f4f1ea;
+}
+.dev-da .select,
+.dev-da .input {
+  border-color: #e4ddcf;
+}
+
 /* Compagnon Slime : pixel art net, et respiration très lente pendant le sommeil (aucun déplacement). */
 .slime-sprite {
   image-rendering: pixelated;
@@ -91,7 +116,7 @@ input[type="range"].range {
   appearance: none;
   height: 6px;
   border-radius: 99px;
-  background: linear-gradient(to right, var(--fill, #7fc2c9) var(--pct, 50%), #e2e8f0 var(--pct, 50%));
+  background: linear-gradient(to right, var(--fill, #7fc2c9) var(--pct, 50%), var(--track, #e2e8f0) var(--pct, 50%));
 }
 input[type="range"].range::-webkit-slider-thumb {
   -webkit-appearance: none;
@@ -123,4 +148,11 @@ p, li, blockquote {
   outline: 3px solid #017f8d;
   outline-offset: 3px;
   box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.85);
+}
+
+/* Barres nuit (interface dev et vue client) : focus clavier en turquoise, sans le halo blanc de la vitrine. */
+.barre-nuit :where(a, button, [role="button"], input, select):focus-visible {
+  outline: 2px solid #5fc4cf;
+  outline-offset: 2px;
+  box-shadow: none;
 }

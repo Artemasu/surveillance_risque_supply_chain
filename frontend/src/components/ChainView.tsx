@@ -1,20 +1,19 @@
-// Vue « Chaîne & simulation » : graphe (colonnes 2D ou orbites 3D) / carte (plan 2D ou globe 3D) / tableau,
-// + panneau What-If intégré. Les vues 3D et la carte sont chargées à la demande (three.js, MapLibre).
+// Vue « Chaîne & simulation » : graphe (colonnes 2D ou orbites 3D) / carte (plan 2D ou globe 3D) / tableau /
+// simulation de panne (la même que « Et si… ? » de la vue client). Les vues 3D et la carte sont chargées à la demande.
 import { AnimatePresence, motion } from "framer-motion";
 import { Box, FlaskConical, Globe2, Loader2, Network, Rows3, Table2 } from "lucide-react";
 import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from "react";
 import { useStore } from "../store";
 import { LEVEL_ORDER, LEVEL_STYLE } from "../theme";
-import type { SimulationResult } from "../types";
 import ChainTable from "./ChainTable";
+import EtSi from "./client/EtSi";
 import OntologyGraph, { ShapeLegend } from "./OntologyGraph";
-import WhatIfPanel from "./WhatIfPanel";
 import { Empty, Segmented } from "./ui";
 
 const MapView = lazy(() => import("./MapView"));
 const OrbitalGraph = lazy(() => import("./OrbitalGraph"));
 
-type Tab = "graph" | "map" | "table";
+type Tab = "graph" | "map" | "table" | "simulation";
 
 function Loading({ label }: { label: string }) {
   return (
@@ -39,19 +38,18 @@ export default function ChainView() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [deselect, drawer]);
-  const [tab, setTab] = useState<Tab>("graph");
+  // arrivée depuis « Simuler ce nœud » (conseil du tableau de bord) : directement sur la simulation
+  const [tab, setTab] = useState<Tab>(() => (whatIfNode ? "simulation" : "graph"));
   const [graphMode, setGraphMode] = useState<"2d" | "3d">("2d");
-  const [sim, setSim] = useState<SimulationResult | null>(null);
-  const onResult = useCallback((r: SimulationResult | null) => setSim(r), []);
-
-  const nodes = sim?.nodes ?? state?.nodes ?? [];
-  const impacted = useMemo(() => new Map((sim?.impacts ?? []).map((i) => [i.node_id, i.delta])), [sim]);
+  const nodes = useMemo(() => state?.nodes ?? [], [state]);
+  const simu = tab === "simulation";
 
   if (!state) return <Empty>Lancez une analyse pour afficher la chaîne d'approvisionnement.</Empty>;
 
   return (
-    <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_360px]">
-      <section className="card min-w-0 p-5">
+    <div>
+      {/* simulation : ses propres blocs, posés sur le fond (pas de carte dans la carte) */}
+      <section className={simu ? "min-w-0" : "card min-w-0 p-5"}>
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <Segmented
             value={tab}
@@ -60,14 +58,10 @@ export default function ChainView() {
               { value: "graph", label: "Graphe", icon: Network },
               { value: "map", label: "Carte", icon: Globe2 },
               { value: "table", label: "Tableau", icon: Table2 },
+              { value: "simulation", label: "Simulation de panne", icon: FlaskConical },
             ]}
           />
-          <div className="flex flex-wrap items-center gap-3 text-[11px] text-ink-mute">
-            {sim && (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-violet-50 px-2.5 py-1 font-semibold text-violet-700 ring-1 ring-violet-100">
-                <FlaskConical size={12} /> Vue simulée : {sim.node_name} à {Math.round(sim.severity * 100)} %
-              </span>
-            )}
+          <div className={`flex flex-wrap items-center gap-3 text-[11px] text-ink-mute ${simu ? "hidden" : ""}`}>
             {LEVEL_ORDER.map((l) => (
               <span key={l} className="inline-flex items-center gap-1">
                 <span className="h-2 w-2 rounded-full" style={{ background: LEVEL_STYLE[l].color }} />
@@ -90,7 +84,7 @@ export default function ChainView() {
           <motion.div key={`${tab}-${graphMode}`} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.18 }}>
             {tab === "graph" && graphMode === "2d" && (
               <>
-                <OntologyGraph nodes={nodes} edges={state.edges} selected={whatIfNode} onSelect={toggle} onDeselect={deselect} onOpen={openNode} impacted={impacted} />
+                <OntologyGraph nodes={nodes} edges={state.edges} selected={whatIfNode} onSelect={toggle} onDeselect={deselect} onOpen={openNode} />
                 <div className="mt-3">
                   <ShapeLegend />
                 </div>
@@ -116,15 +110,15 @@ export default function ChainView() {
               </Suspense>
             )}
             {tab === "table" && <ChainTable nodes={nodes} onOpen={openNode} />}
+            {simu && <EtSi depart={whatIfNode} onNoeud={setWhatIfNode} />}
           </motion.div>
         </AnimatePresence>
-        <p className="mt-3 text-[11px] text-ink-mute">
-          Survolez un nœud pour voir son chemin de propagation. Clic : le simuler dans le panneau What-If (la propagation aval s'illumine) · re-clic, clic dans le vide ou Échap : désélectionner · double-clic : ouvrir ses preuves.
-        </p>
+        {!simu && (
+          <p className="mt-3 text-[11px] text-ink-mute">
+            Survolez un nœud pour voir son chemin de propagation. Clic : sa propagation aval s'illumine et il est présélectionné dans « Simulation de panne » · re-clic, clic dans le vide ou Échap : désélectionner · double-clic : ouvrir ses preuves.
+          </p>
+        )}
       </section>
-      <aside className="card h-fit p-5 xl:sticky xl:top-28">
-        <WhatIfPanel nodes={state.nodes} onResult={onResult} />
-      </aside>
     </div>
   );
 }

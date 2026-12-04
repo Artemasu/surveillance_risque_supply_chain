@@ -25,6 +25,7 @@ export default {
         emerald: olive,
         amber: moutarde,
         yellow: moutarde,
+        violet: canard,           // LLM et simulation : bleu canard de la charte au lieu du violet
         line: "#E2E8F0",
         ink: { DEFAULT: "#0F172A", soft: "#475569", mute: "#94A3B8" },
         media: { bg: "#FBF1D0", bg2: "#FDF6E1", border: "#ECB920", text: "#6E5200" },

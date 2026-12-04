@@ -13,6 +13,8 @@ import SignalTimeline from "./SignalTimeline";
 import { AgentBadge, Card, Empty, LevelBadge, SoftBar } from "./ui";
 import VoletsStrip from "./VoletsStrip";
 
+/** Teintes claires des niveaux, lisibles sur le bandeau nuit (mêmes que la vue client). */
+const CLAIR: Record<RiskLevel, string> = { ok: "#5FC4CF", info: "#F2CD55", warning: "#FDBA74", critical: "#FDA4AF" };
 const LEVEL_WORD: Record<RiskLevel, string> = { ok: "Risque faible", info: "Risque modéré", warning: "Risque élevé", critical: "Risque critique" };
 const TYPE_PLURAL: Record<string, string> = {
   matiere_premiere: "matière(s) première(s)", fournisseur: "fournisseur(s)", port: "port(s)", hub: "hub(s)", usine: "usine(s)", produit_fini: "produit(s) fini(s)",
@@ -25,7 +27,6 @@ function Synthesis() {
   const realNotice = run.mode === "replay" && !run.fictional ? scenarios.find((s) => s.id === run.scenario)?.notice : undefined;
   const idx = state.global_risk_index;
   const lvl = indexLevel(idx);
-  const style = LEVEL_STYLE[lvl];
   const serious = alerts.filter((a) => a.level === "warning" || a.level === "critical");
   const byType = serious.reduce<Record<string, number>>((m, a) => ({ ...m, [a.node_type]: (m[a.node_type] ?? 0) + 1 }), {});
   const parts = Object.entries(byType).map(([t, n]) => `${n} ${TYPE_PLURAL[t] ?? t}`);
@@ -43,18 +44,18 @@ function Synthesis() {
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         key={`${run.as_of}-${idx}`}
-        className="card flex items-start gap-4 overflow-hidden p-5"
-        style={{ background: `linear-gradient(100deg, ${style.bg} 0%, #ffffff 60%)` }}
+        className="flex items-start gap-4 overflow-hidden rounded-[24px] p-6 text-white"
+        style={{ background: "radial-gradient(ellipse at 85% 30%, rgba(1,127,141,0.45), transparent 60%), #061417" }}
       >
-        <div className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-white shadow-sm ring-1 ring-line" style={{ color: style.color }}>
+        <div className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-white/10 ring-1 ring-white/15" style={{ color: CLAIR[lvl] }}>
           <Radar size={22} />
         </div>
         <div className="min-w-0">
-          <p className="text-lg font-semibold leading-snug text-ink sm:text-xl">
-            <span style={{ color: style.color }}>{LEVEL_WORD[lvl]}</span>{" "}
+          <p className="font-display text-lg font-semibold leading-snug sm:text-2xl">
+            <span style={{ color: CLAIR[lvl] }}>{LEVEL_WORD[lvl]}</span>{" "}
             <span className="tnum">({fmt1(idx)}/100)</span> sur <span className="font-bold">{run.topology_name || "la chaîne par défaut"}</span> — {tail}.
           </p>
-          <p className="mt-1 text-sm text-ink-mute">
+          <p className="mt-1.5 text-sm text-white/65">
             {run.mode === "replay" ? `Replay · jour ${run.day}/${run.days_total}` : "Live"} · situation au {run.as_of} · {run.n_events} événement(s), {run.n_signals} signal(aux)
             corrélé(s)
           </p>

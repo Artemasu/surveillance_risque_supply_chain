@@ -51,10 +51,11 @@ export function SoftBar({ value, level, height = 6 }: { value: number; level: Ri
 }
 
 export function Segmented<T extends string>({
-  value, onChange, options,
-}: { value: T; onChange: (v: T) => void; options: { value: T; label: string; icon?: LucideIcon }[] }) {
+  value, onChange, options, sombre = false,
+}: { value: T; onChange: (v: T) => void; options: { value: T; label: string; icon?: LucideIcon }[]; sombre?: boolean }) {
+  // Pastilles de la charte (vitrine et vue client) ; `sombre` : sur la barre nuit.
   return (
-    <div className="relative inline-flex rounded-xl border border-line bg-slate-50 p-1">
+    <div className={`relative inline-flex rounded-full p-1 ${sombre ? "bg-white/10 ring-1 ring-white/15" : "bg-[#ECE6DA]/70"}`}>
       {options.map((o) => {
         const active = o.value === value;
         const Icon = o.icon;
@@ -62,12 +63,13 @@ export function Segmented<T extends string>({
           <button
             key={o.value}
             onClick={() => onChange(o.value)}
-            className={`relative z-10 inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-semibold transition-colors ${active ? "text-ink" : "text-ink-mute hover:text-ink-soft"}`}
+            className={`relative z-10 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-semibold transition-colors ${
+              active ? "text-ink" : sombre ? "text-white/65 hover:text-white" : "text-ink-mute hover:text-ink-soft"}`}
           >
             {active && (
               <motion.span
                 layoutId={`seg-${options.map((x) => x.value).join("-")}`}
-                className="absolute inset-0 -z-10 rounded-lg bg-white shadow-sm ring-1 ring-line"
+                className="absolute inset-0 -z-10 rounded-full bg-white shadow-sm"
                 transition={{ type: "spring", stiffness: 400, damping: 32 }}
               />
             )}
@@ -85,7 +87,7 @@ export function Card({ title, icon: Icon, action, children, className = "" }: { 
     <section className={`card p-5 ${className}`}>
       {(title || action) && (
         <header className="mb-4 flex items-center justify-between gap-3">
-          <h2 className="flex items-center gap-2 text-[15px] font-bold text-ink">
+          <h2 className="flex items-center gap-2 font-display text-base font-bold tracking-tight text-ink">
             {Icon && <Icon size={17} className="text-ink-mute" />}
             {title}
           </h2>

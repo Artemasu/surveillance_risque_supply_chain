@@ -1,12 +1,88 @@
 // Vue client « Et si… ? » : on choisit un maillon et l'ampleur de l'arrêt ; on lit les produits menacés,
-// les sites touchés et le plan de repli. Simulation pure : la situation réelle n'est jamais modifiée.
+// les sites touchés, le plan de repli, et on voit la propagation sur le graphe, en 3D ou sur la carte. Simulation pure : la situation réelle n'est jamais modifiée.
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown, Loader2 } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { Box, ChevronDown, Globe2, Loader2, Rows3 } from "lucide-react";
+import { Suspense, lazy, useEffect, useMemo, useState } from "react";
 import { api } from "../../api";
 import { useStore } from "../../store";
 import type { NodeType, SimulationResult } from "../../types";
-import { ACTION_MOT, Bloc, C, DISPLAY, Etat, It, TYPE_MOT, lieu, pluriel, sansCode } from "./lib";
+import { LEVEL_ORDER, LEVEL_STYLE } from "../../theme";
+import OntologyGraph, { ShapeLegend } from "../OntologyGraph";
+import { ACTION_MOT, Bloc, C, DISPLAY, ETAT, Etat, It, TYPE_MOT, lieu, pluriel, sansCode } from "./lib";
+
+const MapView = lazy(() => import("../MapView"));
+const OrbitalGraph = lazy(() => import("../OrbitalGraph"));
+
+type Vue = "graphe2d" | "graphe3d" | "carte";
+const VUES: { v: Vue; label: string; Icon: typeof Rows3 }[] = [
+  { v: "graphe2d", label: "Graphe", Icon: Rows3 },
+  { v: "graphe3d", label: "Graphe 3D", Icon: Box },
+  { v: "carte", label: "Carte", Icon: Globe2 },
+];
+
+/** La chaîne après la panne simulée (ou telle qu'elle est aujourd'hui) : graphe 2D, orbites 3D ou carte.
+ *  Le maillon en panne est sélectionné, sa propagation aval s'illumine ; un clic sur un autre maillon le simule. */
+function VueSimulee({ res, noeud, onChoix }: { res: SimulationResult; noeud: string; onChoix: (id: string) => void }) {
+  const { state, events, run } = useStore();
+  const [vue, setVue] = useState<Vue>("graphe2d");
+  const [apres, setApres] = useState(true);
+  const impacted = useMemo(() => new Map(res.impacts.map((i) => [i.node_id, i.delta])), [res]);
+  if (!state) return null;
+  const noeuds = apres ? res.nodes : state.nodes;
+  const pastilles = (options: [string, string][], valeur: string, choix: (v: string) => void) => (
+    <div className="inline-flex rounded-full bg-[#F4F1EA] p-1 text-sm">
+      {options.map(([v, l]) => (
+        <button key={v} onClick={() => choix(v)} aria-pressed={valeur === v}
+          className={`rounded-full px-3.5 py-1.5 font-semibold transition ${valeur === v ? "bg-white text-ink shadow-sm" : "text-ink-mute hover:text-ink-soft"}`}>{l}</button>
+      ))}
+    </div>
+  );
+  const chargement = <div className="grid h-[520px] place-items-center rounded-2xl bg-[#F4F1EA] text-ink-mute"><Loader2 size={16} className="animate-spin" /></div>;
+  return (
+    <Bloc sur="Sur la chaîne" titre="Comment la panne se propage"
+      action={
+        <div className="flex flex-wrap items-center gap-2">
+          {pastilles([["apres", "Après la panne"], ["avant", "Aujourd'hui"]], apres ? "apres" : "avant", (v) => setApres(v === "apres"))}
+          <div className="inline-flex rounded-full bg-[#F4F1EA] p-1 text-sm">
+            {VUES.map(({ v, label, Icon }) => (
+              <button key={v} onClick={() => setVue(v)} aria-pressed={vue === v}
+                className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-semibold transition ${vue === v ? "bg-white text-ink shadow-sm" : "text-ink-mute hover:text-ink-soft"}`}>
+                <Icon size={14} /> {label}
+              </button>
+            ))}
+          </div>
+        </div>
+      }>
+      <div className="mb-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-mute">
+        {LEVEL_ORDER.map((l) => (
+          <span key={l} className="inline-flex items-center gap-1.5"><span className="h-2 w-2 rounded-full" style={{ background: LEVEL_STYLE[l].color }} />{ETAT[l].mot}</span>
+        ))}
+        <span>· En surbrillance : tout ce qui dépend du maillon en panne{apres && vue === "graphe2d" ? " · anneau : risque en hausse" : ""}</span>
+      </div>
+      <div className="overflow-hidden rounded-2xl">
+        {vue === "graphe2d" && (
+          <>
+            <OntologyGraph nodes={noeuds} edges={state.edges} selected={noeud} onSelect={onChoix} onOpen={onChoix} onDeselect={() => undefined}
+              impacted={apres ? impacted : undefined} />
+            <div className="mt-3"><ShapeLegend /></div>
+          </>
+        )}
+        {vue === "graphe3d" && (
+          <Suspense fallback={chargement}>
+            <OrbitalGraph nodes={noeuds} edges={state.edges} signals={events?.signals ?? []} companyName={run?.topology_name || "Votre entreprise"}
+              selected={noeud} onSelect={onChoix} onOpen={onChoix} onDeselect={() => undefined} />
+          </Suspense>
+        )}
+        {vue === "carte" && (
+          <Suspense fallback={chargement}>
+            <MapView nodes={noeuds} edges={state.edges} selected={noeud} onSelect={onChoix} onOpen={onChoix} onDeselect={() => undefined} />
+          </Suspense>
+        )}
+      </div>
+      <p className="mt-3 text-xs text-ink-mute">Cliquez sur un autre maillon pour simuler sa panne à la place.</p>
+    </Bloc>
+  );
+}
 
 const AMPLEURS = [
   { v: 0.4, verbe: "ralentit", mot: "Ralentissement", detail: "Livraisons retardées, volumes réduits" },
@@ -17,16 +93,21 @@ const AMPLEURS = [
 
 const CHOIX: NodeType[] = ["fournisseur", "port", "hub", "usine", "matiere_premiere"];
 
-export default function EtSi({ depart }: { depart: string | null }) {
+export default function EtSi({ depart, onNoeud }: { depart: string | null; onNoeud?: (id: string | null) => void }) {
   const { state } = useStore();
-  const [noeud, setNoeud] = useState<string>(depart ?? "");
+  const [noeud, setNoeudLocal] = useState<string>(depart ?? "");
+  // le maillon choisi est aussi remonté au parent : on le retrouve en revenant sur l'onglet
+  const setNoeud = (id: string) => {
+    setNoeudLocal(id);
+    onNoeud?.(id || null);
+  };
   const [ampleur, setAmpleur] = useState(1);
   const [res, setRes] = useState<SimulationResult | null>(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
 
   useEffect(() => {
-    if (depart) setNoeud(depart);
+    if (depart) setNoeudLocal(depart);
   }, [depart]);
 
   useEffect(() => {
@@ -53,6 +134,7 @@ export default function EtSi({ depart }: { depart: string | null }) {
   const menaces = (res?.threatened_products ?? []).filter((p) => p.level !== "ok");
 
   return (
+    <div className="space-y-5">
     <div className="grid gap-5 lg:grid-cols-[360px_minmax(0,1fr)]">
       <Bloc sur="Simulation" titre="Et si un maillon s'arrêtait ?" className="self-start">
         <p className="-mt-1 mb-5 text-sm leading-relaxed text-ink-soft">Testez la solidité de votre chaîne. Rien n'est modifié : la situation réelle reste intacte.</p>
@@ -163,6 +245,13 @@ export default function EtSi({ depart }: { depart: string | null }) {
           </AnimatePresence>
         )}
       </div>
+    </div>
+    {res && choisi && res.node_id === noeud && (
+      <VueSimulee res={res} noeud={noeud} onChoix={(id) => {
+        // un produit fini n'est pas un maillon que l'on met en panne : il ne figure pas dans la liste
+        if (id !== noeud && state?.nodes.find((n) => n.id === id)?.type !== "produit_fini") setNoeud(id);
+      }} />
+    )}
     </div>
   );
 }
