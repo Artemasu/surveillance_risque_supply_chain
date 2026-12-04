@@ -7,6 +7,8 @@ import { session } from "../session";
 import { useStore } from "../store";
 import { AGENTS, AGENT_STYLE, frDate } from "../theme";
 import { AGENT_ICON, Segmented } from "./ui";
+import { useUiMode } from "../uiMode";
+import { ModeSwitch } from "./client/lib";
 
 function Select({ value, onChange, children, label }: { value: string; onChange: (v: string) => void; children: React.ReactNode; label: string }) {
   return (
@@ -51,7 +53,7 @@ function SourceDots() {
 }
 
 /** Menu du compte : identité, droits RGPD (export, suppression) pour un client, déconnexion. */
-function Compte() {
+export function Compte() {
   const profil = session.profil();
   const [ouvert, setOuvert] = useState(false);
   const [confirmer, setConfirmer] = useState(false);
@@ -131,6 +133,7 @@ function Compte() {
 
 export default function Header() {
   const st = useStore();
+  const [ui, setUi] = useUiMode();
   const scenario = st.scenarios.find((s) => s.id === st.scenarioId);
   const daysTotal = scenario?.days ?? 1;
   const story = scenario?.storyline?.[String(st.day)];
@@ -209,9 +212,10 @@ export default function Header() {
             </span>
           </button>
           <SourceDots />
+          <ModeSwitch mode={ui} onChange={setUi} />
           <motion.button
             whileTap={{ scale: 0.97 }}
-            onClick={st.launch}
+            onClick={() => st.launch()}
             disabled={st.loading || !!st.apiDown}
             className="btn relative whitespace-nowrap bg-ink text-white shadow-sm hover:bg-slate-800"
           >

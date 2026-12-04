@@ -19,8 +19,10 @@ const TYPE_PLURAL: Record<string, string> = {
 };
 
 function Synthesis() {
-  const { run, state, alerts } = useStore();
+  const { run, state, alerts, scenarios } = useStore();
   if (!run || !state) return null;
+  // Scénario réel reconstitué (ex. Nexperia) : sa notice dit ce qui est réel et ce qui est illustratif.
+  const realNotice = run.mode === "replay" && !run.fictional ? scenarios.find((s) => s.id === run.scenario)?.notice : undefined;
   const idx = state.global_risk_index;
   const lvl = indexLevel(idx);
   const style = LEVEL_STYLE[lvl];
@@ -72,6 +74,11 @@ function Synthesis() {
       {run.fictional && (
         <div className="flex items-center gap-2.5 rounded-xl border border-line bg-white px-4 py-2 text-xs text-ink-mute">
           <ScrollText size={14} /> Scénario fictif écrit pour la démonstration : articles, mesures et entreprises sont inventés.
+        </div>
+      )}
+      {realNotice && (
+        <div className="flex items-center gap-2.5 rounded-xl border border-line bg-white px-4 py-2 text-xs text-ink-mute">
+          <ScrollText size={14} className="shrink-0" /> {realNotice}
         </div>
       )}
     </div>

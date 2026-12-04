@@ -310,6 +310,7 @@ class PipelineRunRequest(Strict):
     day: Optional[int] = Field(default=None, ge=1)
     use_llm: Optional[bool] = None
     topology: Optional[str] = None      # mode live : topologie cible, relative à data/ (ex. "topologies/pharma_helvia.yaml")
+    reuse_recent: bool = False          # mode live : réutiliser la dernière collecte de la même chaîne si elle a moins de 30 min
 
 
 class AgentSummary(Strict):

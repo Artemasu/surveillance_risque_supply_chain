@@ -1,0 +1,65 @@
+# Topologie du cas Nexperia (septembre-octobre 2025), utilisée par le scénario de replay nexperia_2025.
+#
+# Les ENTREPRISES et les SITES sont réels (Wingtech, Nexperia Nimègue et Dongguan, Bosch Salzgitter et Ansbach,
+# Volkswagen Wolfsburg, Honda Celaya...). Les LIENS, leurs parts, leurs délais et les stocks sont ILLUSTRATIFS :
+# ils reconstituent la chaîne décrite par la presse (Wingtech -> Nexperia -> équipementiers -> constructeurs),
+# pas des contrats connus.
+#
+# Sens des liens : source -> target = « source fournit target ». Parts d'un même intrant : somme = 1.
+# Le lien Wingtech -> Nexperia est un lien d'actionnariat : c'est par la maison mère que les sanctions américaines
+# atteignent Nexperia (règle « Affiliates » du 29/09/2025).
+
+meta:
+  name: "Crise Nexperia 2025 : semi-conducteurs discrets et constructeurs automobiles"
+  company: "Volkswagen et Honda (cas Nexperia)"
+  sector: "automobile"
+  real_sites: true
+  illustrative_links: true
+
+nodes:
+  # ---------------- actionnaire et fabricant de puces
+  - {id: sup_wingtech,     name: "Wingtech Technology (Jiaxing)", type: fournisseur, tier: 4, criticality: 0.5, country: China, place: Jiaxing, lat: 30.75, lon: 120.76, stock_days: 0, company: true, aliases: ["Wingtech", "Wingtech Technology", "Wingtech Technology Co"]}
+  - {id: sup_nexperia_eu,  name: "Nexperia (Nimègue, Hambourg)", type: fournisseur, tier: 3, criticality: 0.9, country: Netherlands, place: Nijmegen, lat: 51.84, lon: 5.85, stock_days: 30, company: true, weather_watch: true, aliases: ["Nexperia", "Nexperia B.V.", "Nexperia BV", "Nimègue", "Nijmegen"], keywords: ["discrete chips", "puces discrètes"]}
+  - {id: sup_nexperia_cn,  name: "Nexperia China (Dongguan)", type: fournisseur, tier: 3, criticality: 0.9, country: China, place: Dongguan, lat: 23.02, lon: 113.75, stock_days: 10, company: true, weather_watch: true, aliases: ["Nexperia China", "Nexperia Dongguan"]}
+  - {id: sup_infineon,     name: "Infineon (Dresde)", type: fournisseur, tier: 3, criticality: 0.6, country: Germany, place: Dresden, lat: 51.05, lon: 13.74, stock_days: 20, company: true, weather_watch: true, aliases: ["Infineon", "Infineon Technologies"]}
+  # ---------------- équipementiers de rang 1
+  - {id: sup_bosch,        name: "Bosch (Salzgitter, Ansbach)", type: fournisseur, tier: 2, criticality: 0.8, country: Germany, place: Salzgitter, lat: 52.15, lon: 10.33, stock_days: 15, company: true, weather_watch: true, aliases: ["Bosch", "Robert Bosch", "Ansbach"], keywords: ["calculateurs", "steuergeräte"]}
+  - {id: sup_continental,  name: "Continental (Ratisbonne)", type: fournisseur, tier: 2, criticality: 0.6, country: Germany, place: Regensburg, lat: 49.01, lon: 12.10, stock_days: 15, company: true, aliases: ["Continental", "Continental AG"]}
+  # ---------------- usines des constructeurs
+  - {id: plant_vw_wolfsburg, name: "Volkswagen (Wolfsburg)", type: usine, tier: 1, criticality: 1.0, country: Germany, place: Wolfsburg, lat: 52.42, lon: 10.79, stock_days: 10, company: true, weather_watch: true, aliases: ["Volkswagen", "VW", "Volkswagen Wolfsburg", "Werk Wolfsburg"]}
+  - {id: plant_honda_celaya, name: "Honda (Celaya)", type: usine, tier: 1, criticality: 0.8, country: Mexico, place: Celaya, lat: 20.52, lon: -100.82, stock_days: 7, company: true, weather_watch: true, aliases: ["Honda", "Honda Motor", "Honda de México"]}
+  # ---------------- produits finis
+  - {id: prod_golf, name: "Volkswagen Golf", type: produit_fini, tier: 0, criticality: 1.0, aliases: ["Golf"]}
+  - {id: prod_hrv,  name: "Honda HR-V",      type: produit_fini, tier: 0, criticality: 0.8, aliases: ["HR-V"]}
+
+edges:
+  # actionnariat : la sanction de la maison mère s'étend à la filiale
+  - {source: sup_wingtech,    target: sup_nexperia_eu, input: actionnariat,    dependency: 1.0}
+  # plaquettes européennes assemblées à Dongguan
+  - {source: sup_nexperia_eu, target: sup_nexperia_cn, input: plaquettes,      dependency: 1.0, lead_time_days: 20}
+  # puces discrètes vers l'équipementier ; Infineon peut couvrir une partie en secours
+  - {source: sup_nexperia_cn, target: sup_bosch,       input: puces_discretes, dependency: 0.7, lead_time_days: 25}
+  - {source: sup_infineon,    target: sup_bosch,       input: puces_discretes, dependency: 0.3, lead_time_days: 5, capacity: 0.5}
+  - {source: sup_infineon,    target: sup_continental, input: puces_discretes, dependency: 1.0, lead_time_days: 5}
+  # calculateurs vers les constructeurs
+  - {source: sup_bosch,       target: plant_vw_wolfsburg, input: calculateurs, dependency: 0.7, lead_time_days: 3}
+  - {source: sup_continental, target: plant_vw_wolfsburg, input: calculateurs, dependency: 0.3, lead_time_days: 3, capacity: 0.5}
+  - {source: sup_bosch,       target: plant_honda_celaya, input: calculateurs, dependency: 0.6, lead_time_days: 30}
+  - {source: sup_continental, target: plant_honda_celaya, input: calculateurs, dependency: 0.4, lead_time_days: 30, capacity: 0.4}
+  # assemblage
+  - {source: plant_vw_wolfsburg, target: prod_golf, input: assemblage, dependency: 1.0}
+  - {source: plant_honda_celaya, target: prod_hrv,  input: assemblage, dependency: 1.0}
+
+gazetteer:
+  - {name: "United States", aliases: ["États-Unis", "USA", "US", "Washington"], lat: 38.90, lon: -77.04, kind: pays}
+  - {name: China,       aliases: ["Chine", "Beijing", "Pékin"],               lat: 35.86, lon: 104.20, kind: pays}
+  - {name: Netherlands, aliases: ["Pays-Bas", "Niederlande", "Nederland", "The Hague", "La Haye", "Den Haag"], lat: 52.07, lon: 4.30, kind: pays}
+  - {name: Germany,     aliases: ["Allemagne", "Deutschland"],              lat: 51.17, lon: 10.45, kind: pays}
+  - {name: Mexico,      aliases: ["Mexique", "México"],                     lat: 23.63, lon: -102.55, kind: pays}
+
+market_watch: []
+market_signals: []
+
+suppliers:
+  - {node: sup_nexperia_eu, proxy: nexperia}
+  - {node: sup_wingtech,    proxy: wingtech}

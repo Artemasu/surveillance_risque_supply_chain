@@ -110,3 +110,66 @@ def test_live_partial_outage_is_flagged(service, monkeypatch):
     assert res.status == "partial" and res.degraded and not res.fictional and "media" in res.message
     assert res.n_events == 1 and service.engine.mode == "live"
     assert {n.id: n for n in service.engine.state().nodes}["port_rotterdam"].direct > 0
+
+
+def test_live_collection_reused_after_replay(service, monkeypatch):
+    """reuse_recent : retour au direct après une démonstration sans nouvelle collecte ; sans le drapeau, on collecte."""
+    calls = {"n": 0}
+
+    async def storm(report=None, **k):
+        calls["n"] += 1
+        report["open_meteo"] = {"status": "ok"}
+        return [{"node_id": "port_rotterdam", "date": "2026-11-16", "issued": "2026-11-16", "gust_max_kmh": 150,
+                 "wind_max_kmh": 100, "precip_mm": 80, "source_id": "openmeteo:port_rotterdam:2026-11-16"}]
+
+    def simuler_sources():                               # le replay peut recharger la chaîne, donc les agents
+        monkeypatch.setattr(service.agents["weather"], "collect_live", storm)
+        for name in ("media", "finance"):
+            async def nothing(report=None, _name=name, **k):
+                report[_name] = {"status": "failed"}
+                return []
+            monkeypatch.setattr(service.agents[name], "collect_live", nothing)
+
+    simuler_sources()
+    first = asyncio.run(service.run_pipeline(PipelineRunRequest(mode="live")))
+    assert calls["n"] == 1
+    run_day(service, 3)                                   # démonstration
+    simuler_sources()
+    back = asyncio.run(service.run_pipeline(PipelineRunRequest(mode="live", reuse_recent=True)))
+    assert calls["n"] == 1, "aucune nouvelle collecte au retour au direct"
+    assert service.engine.mode == "live" and back.n_events == first.n_events
+    assert back.global_risk_index == first.global_risk_index
+    assert {n.id: n for n in service.engine.state().nodes}["port_rotterdam"].direct > 0
+    simuler_sources()
+    asyncio.run(service.run_pipeline(PipelineRunRequest(mode="live")))   # « Actualiser » : collecte réelle
+    assert calls["n"] == 2
+
+
+def test_live_collection_kept_per_company(service, monkeypatch):
+    """Une collecte par entreprise : changer de chaîne puis revenir ne réinterroge pas les sources."""
+    from src.agents.finance_agent import FinanceAgent
+    from src.agents.media_agent import MediaAgent
+    from src.agents.weather_agent import WeatherAgent
+    autre = next(t["ref"] for t in service.list_topologies() if t["ref"])
+    calls = {"n": 0}
+
+    async def calme(self, report=None, **k):              # météo collectée, rien d'extrême
+        calls["n"] += 1
+        report["open_meteo"] = {"status": "ok"}
+        return []
+
+    async def panne(self, report=None, **k):
+        report[self.name] = {"status": "failed"}
+        return []
+    # au niveau des classes : changer de chaîne recrée les agents
+    monkeypatch.setattr(WeatherAgent, "collect_live", calme)
+    monkeypatch.setattr(MediaAgent, "collect_live", panne)
+    monkeypatch.setattr(FinanceAgent, "collect_live", panne)
+
+    for topo in (None, autre):                            # première visite de chaque entreprise : collecte
+        asyncio.run(service.run_pipeline(PipelineRunRequest(mode="live", topology=topo, reuse_recent=True)))
+    assert calls["n"] == 2
+    for topo in (None, autre, None):                      # allers-retours : tout vient de la mémoire
+        res = asyncio.run(service.run_pipeline(PipelineRunRequest(mode="live", topology=topo, reuse_recent=True)))
+        assert res.topology == topo and service.engine.mode == "live"
+    assert calls["n"] == 2

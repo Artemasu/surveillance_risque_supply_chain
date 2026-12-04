@@ -5,6 +5,7 @@ import asyncio
 import json
 import logging
 import re
+import time
 from datetime import date, timedelta
 from pathlib import Path
 from typing import Optional
@@ -21,6 +22,11 @@ from src.storage import db
 
 log = logging.getLogger("supplychain.service")
 
+# Collectes live réutilisables (PipelineRunRequest.reuse_recent), une par entreprise : au retour d'une démonstration
+# ou d'une autre entreprise, l'interface client retrouve le direct sans réinterroger la presse, la météo et les marchés.
+LIVE_REUSE_SECONDS = 30 * 60
+LIVE_CACHE_MAX = 12                      # entreprises gardées en mémoire au plus (la plus ancienne sort)
+
 
 class ScenarioNotFound(Exception):
     pass
@@ -33,6 +39,8 @@ class SupplyChainService:
         self.default_topology = Path(topology_path or settings.topology_path).resolve()
         self.agent_results: dict[str, AgentResult] = {}
         self.last_run: Optional[PipelineRunResult] = None
+        # collectes live par (chaîne, use_llm, date) : (instant, résultats des agents)
+        self._live_cache: dict[tuple[Optional[str], bool, str], tuple[float, list[AgentResult]]] = {}
         self._lock = asyncio.Lock()
         self.topology_path: Optional[Path] = None
         self.use_topology(self.default_topology)
@@ -202,7 +210,18 @@ class SupplyChainService:
                     timeline.append(TimelinePoint(date=past, n_events=len(past_events),
                                                   global_risk_index=self.engine.evaluate(past_events, past).index))
 
-            results = await collect(as_of if req.mode == "replay" else None, req.use_llm)
+            llm = settings.use_llm if req.use_llm is None else req.use_llm     # « non précisé » = réglage par défaut
+            cle = (self.topology_ref(), bool(llm), as_of)
+            gardee = self._live_cache.get(cle) if req.mode == "live" and req.reuse_recent else None
+            if gardee is not None and time.monotonic() - gardee[0] < LIVE_REUSE_SECONDS:
+                results = gardee[1]                      # même chaîne, même jour, collecte récente : rien à réinterroger
+            else:
+                results = await collect(as_of if req.mode == "replay" else None, req.use_llm)
+                if req.mode == "live" and any(r.status == "success" for r in results):
+                    self._live_cache.pop(cle, None)
+                    self._live_cache[cle] = (time.monotonic(), results)
+                    while len(self._live_cache) > LIVE_CACHE_MAX:     # ordre d'insertion : la plus ancienne d'abord
+                        self._live_cache.pop(next(iter(self._live_cache)))
             self.agent_results = {r.agent: r for r in results}
             summaries = {r.agent: AgentSummary(status=r.status, error_type=r.error_type, message=r.error_message or r.message,
                                                count=r.count, degraded=r.degraded, sources=r.sources) for r in results}

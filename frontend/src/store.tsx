@@ -41,7 +41,8 @@ interface Store {
   events: EventsResponse | null;
   loading: boolean;
   error: string | null;
-  launch: () => Promise<void>;
+  /** `reuse` : en live, reprend la collecte récente du serveur au lieu de réinterroger les sources. */
+  launch: (opts?: { reuse?: boolean }) => Promise<void>;
   dirty: boolean;
 
   chat: ChatMessage[];
@@ -156,7 +157,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     chatContext.current = {};
   }, []);
 
-  const launch = useCallback(async () => {
+  const launch = useCallback(async (opts?: { reuse?: boolean }) => {
+    const reuse = opts?.reuse === true;          // un événement de clic passé par onClick n'active rien
     setLoading(true);
     setError(null);
     try {
@@ -164,7 +166,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       const res = await api.run(
         mode === "replay"
           ? { mode, scenario: scenarioId || null, day, use_llm: useLlm }
-          : { mode, topology: topologyRef || null, use_llm: useLlm },
+          : { mode, topology: topologyRef || null, use_llm: useLlm, ...(reuse ? { reuse_recent: true } : {}) },
       );
       setRun(res);
       await refreshViews();

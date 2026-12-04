@@ -1,0 +1,2065 @@
+{
+ "meta": {
+  "id": "nexperia_2025",
+  "title": "Crise Nexperia 2025 : de la règle américaine à l'arrêt de la Golf",
+  "fictional": false,
+  "notice": "Cas réel reconstitué : les 11 signaux sont des articles publics, datés de leur publication ; leurs textes sont des résumés rédigés par l'équipe. Les sanctions sont réelles. La météo est simulée et les liens de la chaîne (parts, stocks) sont illustratifs. 3 articles hors sujet montrent le filtrage.",
+  "start_date": "2025-09-29",
+  "days": 31,
+  "topology": "topologies/nexperia_2025.yaml",
+  "storyline": {
+   "1": "Washington étend l'Entity List aux filiales : Nexperia, détenue par Wingtech, est couverte.",
+   "6": "Pékin interdit l'export des puces de Nexperia China (Dongguan).",
+   "14": "La Haye rend publique la prise de contrôle de Nexperia, décidée le 30/09.",
+   "15": "Wingtech s'effondre en bourse.",
+   "16": "La justice néerlandaise suspend le patron de Nexperia.",
+   "18": "Les constructeurs européens (ACEA) alertent sur une pénurie imminente.",
+   "24": "Volkswagen prévient ses salariés ; Nexperia ne garantit plus les puces de Chine.",
+   "26": "Bosch annonce du chômage partiel à Ansbach et Salzgitter.",
+   "29": "Honda arrête son usine de Celaya et réduit sa production en Amérique du Nord.",
+   "31": "Volkswagen suspend la production de la Golf à Wolfsburg."
+  }
+ },
+ "media": [
+  {
+   "source_id": "replay:nexperia:001",
+   "published_at": "2025-09-29T13:00:00Z",
+   "language": "English",
+   "title": "Department of Commerce expands Entity List restrictions to affiliates of listed companies",
+   "text": "Washington, 29 September. The US Bureau of Industry and Security published its affiliates rule: export controls of the Entity List now apply to any company at least 50% owned by a listed firm. Chipmaker Nexperia, owned by Wingtech, falls under the new export control rule.",
+   "source": "bis.gov",
+   "url": "https://www.bis.gov/"
+  },
+  {
+   "source_id": "replay:nexperia:002",
+   "published_at": "2025-10-01T09:00:00Z",
+   "language": "English",
+   "title": "Carmaker unveils new electric SUV at the Paris motor show",
+   "text": "Article hors sujet ajouté pour montrer le filtrage : présentation d'un nouveau modèle, sans perturbation.",
+   "source": "hors sujet"
+  },
+  {
+   "source_id": "replay:nexperia:003",
+   "published_at": "2025-10-04T10:30:00Z",
+   "language": "English",
+   "title": "China's Ministry of Commerce bans exports from Nexperia China",
+   "text": "Beijing, 4 October. China's commerce ministry imposed an export ban on Nexperia China and its subcontractors: chips assembled in Dongguan can no longer be exported. The export restriction hits European automotive suppliers.",
+   "source": "globaltradealert.org",
+   "url": "https://www.globaltradealert.org/"
+  },
+  {
+   "source_id": "replay:nexperia:004",
+   "published_at": "2025-10-08T08:15:00Z",
+   "language": "French",
+   "title": "Le groupe annonce de bons résultats trimestriels",
+   "text": "Article hors sujet ajouté pour montrer le filtrage : résultats financiers, sans lien avec la chaîne.",
+   "source": "hors sujet"
+  },
+  {
+   "source_id": "replay:nexperia:005",
+   "published_at": "2025-10-12T18:00:00Z",
+   "language": "Dutch",
+   "title": "Minister van Economische Zaken zet Wet beschikbaarheid goederen in bij Nexperia",
+   "text": "Den Haag, 12 oktober. Het kabinet maakt bekend dat de minister op 30 september de Wet beschikbaarheid goederen heeft ingezet bij chipfabrikant Nexperia in Nijmegen. The Dutch government takes control of key decisions at the Wingtech-owned company to secure the supply of chips for European industry.",
+   "source": "rijksoverheid.nl",
+   "url": "https://www.rijksoverheid.nl/"
+  },
+  {
+   "source_id": "replay:nexperia:006",
+   "published_at": "2025-10-13T07:40:00Z",
+   "language": "English",
+   "title": "Wingtech shares plunge after Dutch government seizes control of Chinese-owned chipmaker Nexperia",
+   "text": "Shares of Wingtech hit their daily limit down in Shanghai after the Dutch government takes control of its chipmaker Nexperia. The seizure raises fears of supply disruption for carmakers.",
+   "source": "malaymail.com",
+   "url": "https://www.malaymail.com/"
+  },
+  {
+   "source_id": "replay:nexperia:007",
+   "published_at": "2025-10-14T12:00:00Z",
+   "language": "English",
+   "title": "Dutch court suspends Nexperia's Chinese chief executive",
+   "text": "The Amsterdam Enterprise Chamber suspended Nexperia's chief executive, appointed by Wingtech, and placed his shares under the control of a court-appointed administrator.",
+   "source": "nltimes.nl",
+   "url": "https://nltimes.nl/"
+  },
+  {
+   "source_id": "replay:nexperia:008",
+   "published_at": "2025-10-16T09:00:00Z",
+   "language": "English",
+   "title": "European carmakers call for quick resolution as Nexperia chip shortage threatens production",
+   "text": "The European automobile manufacturers' association warns that stocks of Nexperia chips will run out within weeks. A chip shortage would force production halts at vehicle plants across Europe.",
+   "source": "acea.auto",
+   "url": "https://www.acea.auto/"
+  },
+  {
+   "source_id": "replay:nexperia:009",
+   "published_at": "2025-10-20T19:30:00Z",
+   "language": "English",
+   "title": "Football club wins the national championship",
+   "text": "Article hors sujet ajouté pour montrer le filtrage.",
+   "source": "hors sujet"
+  },
+  {
+   "source_id": "replay:nexperia:010",
+   "published_at": "2025-10-22T11:40:00Z",
+   "language": "English",
+   "title": "Nexperia warns customers over chips made in China",
+   "text": "Nexperia told its customers it can no longer guarantee deliveries of chips assembled by Nexperia China in Dongguan. Carmakers and their suppliers prepare for a shortage.",
+   "source": "dutchnews.nl",
+   "url": "https://www.dutchnews.nl/"
+  },
+  {
+   "source_id": "replay:nexperia:011",
+   "published_at": "2025-10-22T15:00:00Z",
+   "language": "German",
+   "title": "Nexperia-Lieferstopp: VW warnt vor möglichen Engpässen",
+   "text": "Volkswagen informiert die Belegschaft: wegen des Lieferstopps von Nexperia drohe ein Lieferengpass bei Halbleitern. Ein Produktionsstopp im Werk Wolfsburg sei nicht ausgeschlossen.",
+   "source": "orf.at",
+   "url": "https://orf.at/"
+  },
+  {
+   "source_id": "replay:nexperia:012",
+   "published_at": "2025-10-24T10:00:00Z",
+   "language": "German",
+   "title": "Autozulieferer Bosch meldet in Ansbach und Salzgitter Kurzarbeit an",
+   "text": "Wegen des Lieferengpasses bei Nexperia-Chips meldet Bosch Kurzarbeit in den Werken Ansbach und Salzgitter an. Die Produktion von Steuergeräten wird gedrosselt.",
+   "source": "stuttgarter-zeitung.de",
+   "url": "https://www.stuttgarter-zeitung.de/"
+  },
+  {
+   "source_id": "replay:nexperia:013",
+   "published_at": "2025-10-27T16:00:00Z",
+   "language": "English",
+   "title": "Honda's production cuts expose supply chain vulnerability",
+   "text": "Honda halts production at its Celaya plant in Mexico and cuts output in North America because of the Nexperia chip shortage. The production halt shows how one supplier can stop a vehicle line.",
+   "source": "goodcarbadcar.net",
+   "url": "https://www.goodcarbadcar.net/"
+  },
+  {
+   "source_id": "replay:nexperia:014",
+   "published_at": "2025-10-29T12:30:00Z",
+   "language": "German",
+   "title": "Chip-Krise: VW setzt Produktion für Golf, Tiguan und E-Autos aus",
+   "text": "Produktionsstopp im Stammwerk Wolfsburg: Volkswagen setzt wegen des Chip-Mangels bei Nexperia die Fertigung von Golf und Tiguan aus. Der Lieferengpass trifft auch Zwickau.",
+   "source": "auto-motor-und-sport.de",
+   "url": "https://www.auto-motor-und-sport.de/"
+  }
+ ],
+ "weather": [
+  {
+   "node_id": "sup_nexperia_eu",
+   "date": "2025-09-29",
+   "issued": "2025-09-29",
+   "wind_max_kmh": 16,
+   "gust_max_kmh": 36,
+   "precip_mm": 8,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_nexperia_eu:2025-09-29:releve"
+  },
+  {
+   "node_id": "sup_nexperia_eu",
+   "date": "2025-09-30",
+   "issued": "2025-09-30",
+   "wind_max_kmh": 18,
+   "gust_max_kmh": 44,
+   "precip_mm": 5,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_nexperia_eu:2025-09-30:releve"
+  },
+  {
+   "node_id": "sup_nexperia_eu",
+   "date": "2025-10-01",
+   "issued": "2025-10-01",
+   "wind_max_kmh": 11,
+   "gust_max_kmh": 42,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_nexperia_eu:2025-10-01:releve"
+  },
+  {
+   "node_id": "sup_nexperia_eu",
+   "date": "2025-10-02",
+   "issued": "2025-10-02",
+   "wind_max_kmh": 10,
+   "gust_max_kmh": 30,
+   "precip_mm": 8,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_nexperia_eu:2025-10-02:releve"
+  },
+  {
+   "node_id": "sup_nexperia_eu",
+   "date": "2025-10-03",
+   "issued": "2025-10-03",
+   "wind_max_kmh": 17,
+   "gust_max_kmh": 29,
+   "precip_mm": 5,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_nexperia_eu:2025-10-03:releve"
+  },
+  {
+   "node_id": "sup_nexperia_eu",
+   "date": "2025-10-04",
+   "issued": "2025-10-04",
+   "wind_max_kmh": 16,
+   "gust_max_kmh": 36,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_nexperia_eu:2025-10-04:releve"
+  },
+  {
+   "node_id": "sup_nexperia_eu",
+   "date": "2025-10-05",
+   "issued": "2025-10-05",
+   "wind_max_kmh": 21,
+   "gust_max_kmh": 27,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_nexperia_eu:2025-10-05:releve"
+  },
+  {
+   "node_id": "sup_nexperia_eu",
+   "date": "2025-10-06",
+   "issued": "2025-10-06",
+   "wind_max_kmh": 25,
+   "gust_max_kmh": 36,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_nexperia_eu:2025-10-06:releve"
+  },
+  {
+   "node_id": "sup_nexperia_eu",
+   "date": "2025-10-07",
+   "issued": "2025-10-07",
+   "wind_max_kmh": 20,
+   "gust_max_kmh": 32,
+   "precip_mm": 5,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_nexperia_eu:2025-10-07:releve"
+  },
+  {
+   "node_id": "sup_nexperia_eu",
+   "date": "2025-10-08",
+   "issued": "2025-10-08",
+   "wind_max_kmh": 24,
+   "gust_max_kmh": 43,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_nexperia_eu:2025-10-08:releve"
+  },
+  {
+   "node_id": "sup_nexperia_eu",
+   "date": "2025-10-09",
+   "issued": "2025-10-09",
+   "wind_max_kmh": 17,
+   "gust_max_kmh": 36,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_nexperia_eu:2025-10-09:releve"
+  },
+  {
+   "node_id": "sup_nexperia_eu",
+   "date": "2025-10-10",
+   "issued": "2025-10-10",
+   "wind_max_kmh": 21,
+   "gust_max_kmh": 30,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_nexperia_eu:2025-10-10:releve"
+  },
+  {
+   "node_id": "sup_nexperia_eu",
+   "date": "2025-10-11",
+   "issued": "2025-10-11",
+   "wind_max_kmh": 24,
+   "gust_max_kmh": 30,
+   "precip_mm": 8,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_nexperia_eu:2025-10-11:releve"
+  },
+  {
+   "node_id": "sup_nexperia_eu",
+   "date": "2025-10-12",
+   "issued": "2025-10-12",
+   "wind_max_kmh": 25,
+   "gust_max_kmh": 37,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_nexperia_eu:2025-10-12:releve"
+  },
+  {
+   "node_id": "sup_nexperia_eu",
+   "date": "2025-10-13",
+   "issued": "2025-10-13",
+   "wind_max_kmh": 14,
+   "gust_max_kmh": 25,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_nexperia_eu:2025-10-13:releve"
+  },
+  {
+   "node_id": "sup_nexperia_eu",
+   "date": "2025-10-14",
+   "issued": "2025-10-14",
+   "wind_max_kmh": 22,
+   "gust_max_kmh": 44,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_nexperia_eu:2025-10-14:releve"
+  },
+  {
+   "node_id": "sup_nexperia_eu",
+   "date": "2025-10-15",
+   "issued": "2025-10-15",
+   "wind_max_kmh": 21,
+   "gust_max_kmh": 33,
+   "precip_mm": 5,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_nexperia_eu:2025-10-15:releve"
+  },
+  {
+   "node_id": "sup_nexperia_eu",
+   "date": "2025-10-16",
+   "issued": "2025-10-16",
+   "wind_max_kmh": 18,
+   "gust_max_kmh": 45,
+   "precip_mm": 8,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_nexperia_eu:2025-10-16:releve"
+  },
+  {
+   "node_id": "sup_nexperia_eu",
+   "date": "2025-10-17",
+   "issued": "2025-10-17",
+   "wind_max_kmh": 20,
+   "gust_max_kmh": 37,
+   "precip_mm": 5,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_nexperia_eu:2025-10-17:releve"
+  },
+  {
+   "node_id": "sup_nexperia_eu",
+   "date": "2025-10-18",
+   "issued": "2025-10-18",
+   "wind_max_kmh": 17,
+   "gust_max_kmh": 42,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_nexperia_eu:2025-10-18:releve"
+  },
+  {
+   "node_id": "sup_nexperia_eu",
+   "date": "2025-10-19",
+   "issued": "2025-10-19",
+   "wind_max_kmh": 10,
+   "gust_max_kmh": 33,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_nexperia_eu:2025-10-19:releve"
+  },
+  {
+   "node_id": "sup_nexperia_eu",
+   "date": "2025-10-20",
+   "issued": "2025-10-20",
+   "wind_max_kmh": 17,
+   "gust_max_kmh": 29,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_nexperia_eu:2025-10-20:releve"
+  },
+  {
+   "node_id": "sup_nexperia_eu",
+   "date": "2025-10-21",
+   "issued": "2025-10-21",
+   "wind_max_kmh": 11,
+   "gust_max_kmh": 33,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_nexperia_eu:2025-10-21:releve"
+  },
+  {
+   "node_id": "sup_nexperia_eu",
+   "date": "2025-10-22",
+   "issued": "2025-10-22",
+   "wind_max_kmh": 16,
+   "gust_max_kmh": 42,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_nexperia_eu:2025-10-22:releve"
+  },
+  {
+   "node_id": "sup_nexperia_eu",
+   "date": "2025-10-23",
+   "issued": "2025-10-23",
+   "wind_max_kmh": 17,
+   "gust_max_kmh": 39,
+   "precip_mm": 5,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_nexperia_eu:2025-10-23:releve"
+  },
+  {
+   "node_id": "sup_nexperia_eu",
+   "date": "2025-10-24",
+   "issued": "2025-10-24",
+   "wind_max_kmh": 17,
+   "gust_max_kmh": 38,
+   "precip_mm": 5,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_nexperia_eu:2025-10-24:releve"
+  },
+  {
+   "node_id": "sup_nexperia_eu",
+   "date": "2025-10-25",
+   "issued": "2025-10-25",
+   "wind_max_kmh": 12,
+   "gust_max_kmh": 25,
+   "precip_mm": 5,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_nexperia_eu:2025-10-25:releve"
+  },
+  {
+   "node_id": "sup_nexperia_eu",
+   "date": "2025-10-26",
+   "issued": "2025-10-26",
+   "wind_max_kmh": 15,
+   "gust_max_kmh": 35,
+   "precip_mm": 2,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_nexperia_eu:2025-10-26:releve"
+  },
+  {
+   "node_id": "sup_nexperia_eu",
+   "date": "2025-10-27",
+   "issued": "2025-10-27",
+   "wind_max_kmh": 15,
+   "gust_max_kmh": 28,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_nexperia_eu:2025-10-27:releve"
+  },
+  {
+   "node_id": "sup_nexperia_eu",
+   "date": "2025-10-28",
+   "issued": "2025-10-28",
+   "wind_max_kmh": 25,
+   "gust_max_kmh": 34,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_nexperia_eu:2025-10-28:releve"
+  },
+  {
+   "node_id": "sup_nexperia_eu",
+   "date": "2025-10-29",
+   "issued": "2025-10-29",
+   "wind_max_kmh": 13,
+   "gust_max_kmh": 36,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_nexperia_eu:2025-10-29:releve"
+  },
+  {
+   "node_id": "sup_nexperia_cn",
+   "date": "2025-09-29",
+   "issued": "2025-09-29",
+   "wind_max_kmh": 14,
+   "gust_max_kmh": 41,
+   "precip_mm": 8,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_nexperia_cn:2025-09-29:releve"
+  },
+  {
+   "node_id": "sup_nexperia_cn",
+   "date": "2025-09-30",
+   "issued": "2025-09-30",
+   "wind_max_kmh": 19,
+   "gust_max_kmh": 34,
+   "precip_mm": 2,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_nexperia_cn:2025-09-30:releve"
+  },
+  {
+   "node_id": "sup_nexperia_cn",
+   "date": "2025-10-01",
+   "issued": "2025-10-01",
+   "wind_max_kmh": 23,
+   "gust_max_kmh": 37,
+   "precip_mm": 8,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_nexperia_cn:2025-10-01:releve"
+  },
+  {
+   "node_id": "sup_nexperia_cn",
+   "date": "2025-10-02",
+   "issued": "2025-10-02",
+   "wind_max_kmh": 18,
+   "gust_max_kmh": 38,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_nexperia_cn:2025-10-02:releve"
+  },
+  {
+   "node_id": "sup_nexperia_cn",
+   "date": "2025-10-03",
+   "issued": "2025-10-03",
+   "wind_max_kmh": 27,
+   "gust_max_kmh": 34,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_nexperia_cn:2025-10-03:releve"
+  },
+  {
+   "node_id": "sup_nexperia_cn",
+   "date": "2025-10-04",
+   "issued": "2025-10-04",
+   "wind_max_kmh": 16,
+   "gust_max_kmh": 35,
+   "precip_mm": 5,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_nexperia_cn:2025-10-04:releve"
+  },
+  {
+   "node_id": "sup_nexperia_cn",
+   "date": "2025-10-05",
+   "issued": "2025-10-05",
+   "wind_max_kmh": 15,
+   "gust_max_kmh": 45,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_nexperia_cn:2025-10-05:releve"
+  },
+  {
+   "node_id": "sup_nexperia_cn",
+   "date": "2025-10-06",
+   "issued": "2025-10-06",
+   "wind_max_kmh": 11,
+   "gust_max_kmh": 31,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_nexperia_cn:2025-10-06:releve"
+  },
+  {
+   "node_id": "sup_nexperia_cn",
+   "date": "2025-10-07",
+   "issued": "2025-10-07",
+   "wind_max_kmh": 15,
+   "gust_max_kmh": 36,
+   "precip_mm": 2,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_nexperia_cn:2025-10-07:releve"
+  },
+  {
+   "node_id": "sup_nexperia_cn",
+   "date": "2025-10-08",
+   "issued": "2025-10-08",
+   "wind_max_kmh": 26,
+   "gust_max_kmh": 35,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_nexperia_cn:2025-10-08:releve"
+  },
+  {
+   "node_id": "sup_nexperia_cn",
+   "date": "2025-10-09",
+   "issued": "2025-10-09",
+   "wind_max_kmh": 11,
+   "gust_max_kmh": 37,
+   "precip_mm": 5,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_nexperia_cn:2025-10-09:releve"
+  },
+  {
+   "node_id": "sup_nexperia_cn",
+   "date": "2025-10-10",
+   "issued": "2025-10-10",
+   "wind_max_kmh": 26,
+   "gust_max_kmh": 34,
+   "precip_mm": 5,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_nexperia_cn:2025-10-10:releve"
+  },
+  {
+   "node_id": "sup_nexperia_cn",
+   "date": "2025-10-11",
+   "issued": "2025-10-11",
+   "wind_max_kmh": 19,
+   "gust_max_kmh": 41,
+   "precip_mm": 2,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_nexperia_cn:2025-10-11:releve"
+  },
+  {
+   "node_id": "sup_nexperia_cn",
+   "date": "2025-10-12",
+   "issued": "2025-10-12",
+   "wind_max_kmh": 17,
+   "gust_max_kmh": 41,
+   "precip_mm": 8,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_nexperia_cn:2025-10-12:releve"
+  },
+  {
+   "node_id": "sup_nexperia_cn",
+   "date": "2025-10-13",
+   "issued": "2025-10-13",
+   "wind_max_kmh": 14,
+   "gust_max_kmh": 39,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_nexperia_cn:2025-10-13:releve"
+  },
+  {
+   "node_id": "sup_nexperia_cn",
+   "date": "2025-10-14",
+   "issued": "2025-10-14",
+   "wind_max_kmh": 20,
+   "gust_max_kmh": 45,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_nexperia_cn:2025-10-14:releve"
+  },
+  {
+   "node_id": "sup_nexperia_cn",
+   "date": "2025-10-15",
+   "issued": "2025-10-15",
+   "wind_max_kmh": 25,
+   "gust_max_kmh": 39,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_nexperia_cn:2025-10-15:releve"
+  },
+  {
+   "node_id": "sup_nexperia_cn",
+   "date": "2025-10-16",
+   "issued": "2025-10-16",
+   "wind_max_kmh": 18,
+   "gust_max_kmh": 30,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_nexperia_cn:2025-10-16:releve"
+  },
+  {
+   "node_id": "sup_nexperia_cn",
+   "date": "2025-10-17",
+   "issued": "2025-10-17",
+   "wind_max_kmh": 25,
+   "gust_max_kmh": 34,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_nexperia_cn:2025-10-17:releve"
+  },
+  {
+   "node_id": "sup_nexperia_cn",
+   "date": "2025-10-18",
+   "issued": "2025-10-18",
+   "wind_max_kmh": 21,
+   "gust_max_kmh": 43,
+   "precip_mm": 2,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_nexperia_cn:2025-10-18:releve"
+  },
+  {
+   "node_id": "sup_nexperia_cn",
+   "date": "2025-10-19",
+   "issued": "2025-10-19",
+   "wind_max_kmh": 13,
+   "gust_max_kmh": 40,
+   "precip_mm": 8,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_nexperia_cn:2025-10-19:releve"
+  },
+  {
+   "node_id": "sup_nexperia_cn",
+   "date": "2025-10-20",
+   "issued": "2025-10-20",
+   "wind_max_kmh": 27,
+   "gust_max_kmh": 34,
+   "precip_mm": 5,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_nexperia_cn:2025-10-20:releve"
+  },
+  {
+   "node_id": "sup_nexperia_cn",
+   "date": "2025-10-21",
+   "issued": "2025-10-21",
+   "wind_max_kmh": 24,
+   "gust_max_kmh": 42,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_nexperia_cn:2025-10-21:releve"
+  },
+  {
+   "node_id": "sup_nexperia_cn",
+   "date": "2025-10-22",
+   "issued": "2025-10-22",
+   "wind_max_kmh": 23,
+   "gust_max_kmh": 36,
+   "precip_mm": 2,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_nexperia_cn:2025-10-22:releve"
+  },
+  {
+   "node_id": "sup_nexperia_cn",
+   "date": "2025-10-23",
+   "issued": "2025-10-23",
+   "wind_max_kmh": 21,
+   "gust_max_kmh": 43,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_nexperia_cn:2025-10-23:releve"
+  },
+  {
+   "node_id": "sup_nexperia_cn",
+   "date": "2025-10-24",
+   "issued": "2025-10-24",
+   "wind_max_kmh": 25,
+   "gust_max_kmh": 34,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_nexperia_cn:2025-10-24:releve"
+  },
+  {
+   "node_id": "sup_nexperia_cn",
+   "date": "2025-10-25",
+   "issued": "2025-10-25",
+   "wind_max_kmh": 19,
+   "gust_max_kmh": 39,
+   "precip_mm": 5,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_nexperia_cn:2025-10-25:releve"
+  },
+  {
+   "node_id": "sup_nexperia_cn",
+   "date": "2025-10-26",
+   "issued": "2025-10-26",
+   "wind_max_kmh": 13,
+   "gust_max_kmh": 44,
+   "precip_mm": 5,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_nexperia_cn:2025-10-26:releve"
+  },
+  {
+   "node_id": "sup_nexperia_cn",
+   "date": "2025-10-27",
+   "issued": "2025-10-27",
+   "wind_max_kmh": 13,
+   "gust_max_kmh": 33,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_nexperia_cn:2025-10-27:releve"
+  },
+  {
+   "node_id": "sup_nexperia_cn",
+   "date": "2025-10-28",
+   "issued": "2025-10-28",
+   "wind_max_kmh": 20,
+   "gust_max_kmh": 32,
+   "precip_mm": 2,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_nexperia_cn:2025-10-28:releve"
+  },
+  {
+   "node_id": "sup_nexperia_cn",
+   "date": "2025-10-29",
+   "issued": "2025-10-29",
+   "wind_max_kmh": 22,
+   "gust_max_kmh": 39,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_nexperia_cn:2025-10-29:releve"
+  },
+  {
+   "node_id": "sup_infineon",
+   "date": "2025-09-29",
+   "issued": "2025-09-29",
+   "wind_max_kmh": 26,
+   "gust_max_kmh": 26,
+   "precip_mm": 5,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_infineon:2025-09-29:releve"
+  },
+  {
+   "node_id": "sup_infineon",
+   "date": "2025-09-30",
+   "issued": "2025-09-30",
+   "wind_max_kmh": 26,
+   "gust_max_kmh": 30,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_infineon:2025-09-30:releve"
+  },
+  {
+   "node_id": "sup_infineon",
+   "date": "2025-10-01",
+   "issued": "2025-10-01",
+   "wind_max_kmh": 26,
+   "gust_max_kmh": 35,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_infineon:2025-10-01:releve"
+  },
+  {
+   "node_id": "sup_infineon",
+   "date": "2025-10-02",
+   "issued": "2025-10-02",
+   "wind_max_kmh": 21,
+   "gust_max_kmh": 36,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_infineon:2025-10-02:releve"
+  },
+  {
+   "node_id": "sup_infineon",
+   "date": "2025-10-03",
+   "issued": "2025-10-03",
+   "wind_max_kmh": 23,
+   "gust_max_kmh": 29,
+   "precip_mm": 5,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_infineon:2025-10-03:releve"
+  },
+  {
+   "node_id": "sup_infineon",
+   "date": "2025-10-04",
+   "issued": "2025-10-04",
+   "wind_max_kmh": 15,
+   "gust_max_kmh": 30,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_infineon:2025-10-04:releve"
+  },
+  {
+   "node_id": "sup_infineon",
+   "date": "2025-10-05",
+   "issued": "2025-10-05",
+   "wind_max_kmh": 23,
+   "gust_max_kmh": 26,
+   "precip_mm": 2,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_infineon:2025-10-05:releve"
+  },
+  {
+   "node_id": "sup_infineon",
+   "date": "2025-10-06",
+   "issued": "2025-10-06",
+   "wind_max_kmh": 14,
+   "gust_max_kmh": 45,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_infineon:2025-10-06:releve"
+  },
+  {
+   "node_id": "sup_infineon",
+   "date": "2025-10-07",
+   "issued": "2025-10-07",
+   "wind_max_kmh": 22,
+   "gust_max_kmh": 25,
+   "precip_mm": 5,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_infineon:2025-10-07:releve"
+  },
+  {
+   "node_id": "sup_infineon",
+   "date": "2025-10-08",
+   "issued": "2025-10-08",
+   "wind_max_kmh": 15,
+   "gust_max_kmh": 26,
+   "precip_mm": 5,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_infineon:2025-10-08:releve"
+  },
+  {
+   "node_id": "sup_infineon",
+   "date": "2025-10-09",
+   "issued": "2025-10-09",
+   "wind_max_kmh": 10,
+   "gust_max_kmh": 36,
+   "precip_mm": 8,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_infineon:2025-10-09:releve"
+  },
+  {
+   "node_id": "sup_infineon",
+   "date": "2025-10-10",
+   "issued": "2025-10-10",
+   "wind_max_kmh": 25,
+   "gust_max_kmh": 42,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_infineon:2025-10-10:releve"
+  },
+  {
+   "node_id": "sup_infineon",
+   "date": "2025-10-11",
+   "issued": "2025-10-11",
+   "wind_max_kmh": 19,
+   "gust_max_kmh": 37,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_infineon:2025-10-11:releve"
+  },
+  {
+   "node_id": "sup_infineon",
+   "date": "2025-10-12",
+   "issued": "2025-10-12",
+   "wind_max_kmh": 28,
+   "gust_max_kmh": 29,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_infineon:2025-10-12:releve"
+  },
+  {
+   "node_id": "sup_infineon",
+   "date": "2025-10-13",
+   "issued": "2025-10-13",
+   "wind_max_kmh": 19,
+   "gust_max_kmh": 25,
+   "precip_mm": 8,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_infineon:2025-10-13:releve"
+  },
+  {
+   "node_id": "sup_infineon",
+   "date": "2025-10-14",
+   "issued": "2025-10-14",
+   "wind_max_kmh": 16,
+   "gust_max_kmh": 41,
+   "precip_mm": 5,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_infineon:2025-10-14:releve"
+  },
+  {
+   "node_id": "sup_infineon",
+   "date": "2025-10-15",
+   "issued": "2025-10-15",
+   "wind_max_kmh": 15,
+   "gust_max_kmh": 34,
+   "precip_mm": 8,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_infineon:2025-10-15:releve"
+  },
+  {
+   "node_id": "sup_infineon",
+   "date": "2025-10-16",
+   "issued": "2025-10-16",
+   "wind_max_kmh": 10,
+   "gust_max_kmh": 27,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_infineon:2025-10-16:releve"
+  },
+  {
+   "node_id": "sup_infineon",
+   "date": "2025-10-17",
+   "issued": "2025-10-17",
+   "wind_max_kmh": 15,
+   "gust_max_kmh": 33,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_infineon:2025-10-17:releve"
+  },
+  {
+   "node_id": "sup_infineon",
+   "date": "2025-10-18",
+   "issued": "2025-10-18",
+   "wind_max_kmh": 23,
+   "gust_max_kmh": 42,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_infineon:2025-10-18:releve"
+  },
+  {
+   "node_id": "sup_infineon",
+   "date": "2025-10-19",
+   "issued": "2025-10-19",
+   "wind_max_kmh": 26,
+   "gust_max_kmh": 45,
+   "precip_mm": 5,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_infineon:2025-10-19:releve"
+  },
+  {
+   "node_id": "sup_infineon",
+   "date": "2025-10-20",
+   "issued": "2025-10-20",
+   "wind_max_kmh": 17,
+   "gust_max_kmh": 35,
+   "precip_mm": 8,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_infineon:2025-10-20:releve"
+  },
+  {
+   "node_id": "sup_infineon",
+   "date": "2025-10-21",
+   "issued": "2025-10-21",
+   "wind_max_kmh": 16,
+   "gust_max_kmh": 45,
+   "precip_mm": 2,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_infineon:2025-10-21:releve"
+  },
+  {
+   "node_id": "sup_infineon",
+   "date": "2025-10-22",
+   "issued": "2025-10-22",
+   "wind_max_kmh": 25,
+   "gust_max_kmh": 31,
+   "precip_mm": 8,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_infineon:2025-10-22:releve"
+  },
+  {
+   "node_id": "sup_infineon",
+   "date": "2025-10-23",
+   "issued": "2025-10-23",
+   "wind_max_kmh": 15,
+   "gust_max_kmh": 39,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_infineon:2025-10-23:releve"
+  },
+  {
+   "node_id": "sup_infineon",
+   "date": "2025-10-24",
+   "issued": "2025-10-24",
+   "wind_max_kmh": 11,
+   "gust_max_kmh": 35,
+   "precip_mm": 2,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_infineon:2025-10-24:releve"
+  },
+  {
+   "node_id": "sup_infineon",
+   "date": "2025-10-25",
+   "issued": "2025-10-25",
+   "wind_max_kmh": 23,
+   "gust_max_kmh": 44,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_infineon:2025-10-25:releve"
+  },
+  {
+   "node_id": "sup_infineon",
+   "date": "2025-10-26",
+   "issued": "2025-10-26",
+   "wind_max_kmh": 27,
+   "gust_max_kmh": 32,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_infineon:2025-10-26:releve"
+  },
+  {
+   "node_id": "sup_infineon",
+   "date": "2025-10-27",
+   "issued": "2025-10-27",
+   "wind_max_kmh": 21,
+   "gust_max_kmh": 34,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_infineon:2025-10-27:releve"
+  },
+  {
+   "node_id": "sup_infineon",
+   "date": "2025-10-28",
+   "issued": "2025-10-28",
+   "wind_max_kmh": 22,
+   "gust_max_kmh": 27,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_infineon:2025-10-28:releve"
+  },
+  {
+   "node_id": "sup_infineon",
+   "date": "2025-10-29",
+   "issued": "2025-10-29",
+   "wind_max_kmh": 17,
+   "gust_max_kmh": 26,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_infineon:2025-10-29:releve"
+  },
+  {
+   "node_id": "sup_bosch",
+   "date": "2025-09-29",
+   "issued": "2025-09-29",
+   "wind_max_kmh": 25,
+   "gust_max_kmh": 25,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_bosch:2025-09-29:releve"
+  },
+  {
+   "node_id": "sup_bosch",
+   "date": "2025-09-30",
+   "issued": "2025-09-30",
+   "wind_max_kmh": 20,
+   "gust_max_kmh": 41,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_bosch:2025-09-30:releve"
+  },
+  {
+   "node_id": "sup_bosch",
+   "date": "2025-10-01",
+   "issued": "2025-10-01",
+   "wind_max_kmh": 10,
+   "gust_max_kmh": 32,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_bosch:2025-10-01:releve"
+  },
+  {
+   "node_id": "sup_bosch",
+   "date": "2025-10-02",
+   "issued": "2025-10-02",
+   "wind_max_kmh": 23,
+   "gust_max_kmh": 37,
+   "precip_mm": 5,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_bosch:2025-10-02:releve"
+  },
+  {
+   "node_id": "sup_bosch",
+   "date": "2025-10-03",
+   "issued": "2025-10-03",
+   "wind_max_kmh": 26,
+   "gust_max_kmh": 29,
+   "precip_mm": 5,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_bosch:2025-10-03:releve"
+  },
+  {
+   "node_id": "sup_bosch",
+   "date": "2025-10-04",
+   "issued": "2025-10-04",
+   "wind_max_kmh": 11,
+   "gust_max_kmh": 31,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_bosch:2025-10-04:releve"
+  },
+  {
+   "node_id": "sup_bosch",
+   "date": "2025-10-05",
+   "issued": "2025-10-05",
+   "wind_max_kmh": 10,
+   "gust_max_kmh": 44,
+   "precip_mm": 5,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_bosch:2025-10-05:releve"
+  },
+  {
+   "node_id": "sup_bosch",
+   "date": "2025-10-06",
+   "issued": "2025-10-06",
+   "wind_max_kmh": 20,
+   "gust_max_kmh": 41,
+   "precip_mm": 5,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_bosch:2025-10-06:releve"
+  },
+  {
+   "node_id": "sup_bosch",
+   "date": "2025-10-07",
+   "issued": "2025-10-07",
+   "wind_max_kmh": 26,
+   "gust_max_kmh": 35,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_bosch:2025-10-07:releve"
+  },
+  {
+   "node_id": "sup_bosch",
+   "date": "2025-10-08",
+   "issued": "2025-10-08",
+   "wind_max_kmh": 24,
+   "gust_max_kmh": 31,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_bosch:2025-10-08:releve"
+  },
+  {
+   "node_id": "sup_bosch",
+   "date": "2025-10-09",
+   "issued": "2025-10-09",
+   "wind_max_kmh": 24,
+   "gust_max_kmh": 40,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_bosch:2025-10-09:releve"
+  },
+  {
+   "node_id": "sup_bosch",
+   "date": "2025-10-10",
+   "issued": "2025-10-10",
+   "wind_max_kmh": 13,
+   "gust_max_kmh": 28,
+   "precip_mm": 5,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_bosch:2025-10-10:releve"
+  },
+  {
+   "node_id": "sup_bosch",
+   "date": "2025-10-11",
+   "issued": "2025-10-11",
+   "wind_max_kmh": 25,
+   "gust_max_kmh": 39,
+   "precip_mm": 5,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_bosch:2025-10-11:releve"
+  },
+  {
+   "node_id": "sup_bosch",
+   "date": "2025-10-12",
+   "issued": "2025-10-12",
+   "wind_max_kmh": 25,
+   "gust_max_kmh": 39,
+   "precip_mm": 5,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_bosch:2025-10-12:releve"
+  },
+  {
+   "node_id": "sup_bosch",
+   "date": "2025-10-13",
+   "issued": "2025-10-13",
+   "wind_max_kmh": 15,
+   "gust_max_kmh": 42,
+   "precip_mm": 2,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_bosch:2025-10-13:releve"
+  },
+  {
+   "node_id": "sup_bosch",
+   "date": "2025-10-14",
+   "issued": "2025-10-14",
+   "wind_max_kmh": 23,
+   "gust_max_kmh": 39,
+   "precip_mm": 5,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_bosch:2025-10-14:releve"
+  },
+  {
+   "node_id": "sup_bosch",
+   "date": "2025-10-15",
+   "issued": "2025-10-15",
+   "wind_max_kmh": 23,
+   "gust_max_kmh": 43,
+   "precip_mm": 8,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_bosch:2025-10-15:releve"
+  },
+  {
+   "node_id": "sup_bosch",
+   "date": "2025-10-16",
+   "issued": "2025-10-16",
+   "wind_max_kmh": 27,
+   "gust_max_kmh": 31,
+   "precip_mm": 8,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_bosch:2025-10-16:releve"
+  },
+  {
+   "node_id": "sup_bosch",
+   "date": "2025-10-17",
+   "issued": "2025-10-17",
+   "wind_max_kmh": 15,
+   "gust_max_kmh": 35,
+   "precip_mm": 2,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_bosch:2025-10-17:releve"
+  },
+  {
+   "node_id": "sup_bosch",
+   "date": "2025-10-18",
+   "issued": "2025-10-18",
+   "wind_max_kmh": 17,
+   "gust_max_kmh": 34,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_bosch:2025-10-18:releve"
+  },
+  {
+   "node_id": "sup_bosch",
+   "date": "2025-10-19",
+   "issued": "2025-10-19",
+   "wind_max_kmh": 27,
+   "gust_max_kmh": 30,
+   "precip_mm": 2,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_bosch:2025-10-19:releve"
+  },
+  {
+   "node_id": "sup_bosch",
+   "date": "2025-10-20",
+   "issued": "2025-10-20",
+   "wind_max_kmh": 22,
+   "gust_max_kmh": 42,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_bosch:2025-10-20:releve"
+  },
+  {
+   "node_id": "sup_bosch",
+   "date": "2025-10-21",
+   "issued": "2025-10-21",
+   "wind_max_kmh": 15,
+   "gust_max_kmh": 25,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_bosch:2025-10-21:releve"
+  },
+  {
+   "node_id": "sup_bosch",
+   "date": "2025-10-22",
+   "issued": "2025-10-22",
+   "wind_max_kmh": 16,
+   "gust_max_kmh": 45,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_bosch:2025-10-22:releve"
+  },
+  {
+   "node_id": "sup_bosch",
+   "date": "2025-10-23",
+   "issued": "2025-10-23",
+   "wind_max_kmh": 18,
+   "gust_max_kmh": 30,
+   "precip_mm": 2,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_bosch:2025-10-23:releve"
+  },
+  {
+   "node_id": "sup_bosch",
+   "date": "2025-10-24",
+   "issued": "2025-10-24",
+   "wind_max_kmh": 21,
+   "gust_max_kmh": 32,
+   "precip_mm": 2,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_bosch:2025-10-24:releve"
+  },
+  {
+   "node_id": "sup_bosch",
+   "date": "2025-10-25",
+   "issued": "2025-10-25",
+   "wind_max_kmh": 28,
+   "gust_max_kmh": 45,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_bosch:2025-10-25:releve"
+  },
+  {
+   "node_id": "sup_bosch",
+   "date": "2025-10-26",
+   "issued": "2025-10-26",
+   "wind_max_kmh": 23,
+   "gust_max_kmh": 43,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_bosch:2025-10-26:releve"
+  },
+  {
+   "node_id": "sup_bosch",
+   "date": "2025-10-27",
+   "issued": "2025-10-27",
+   "wind_max_kmh": 28,
+   "gust_max_kmh": 42,
+   "precip_mm": 2,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_bosch:2025-10-27:releve"
+  },
+  {
+   "node_id": "sup_bosch",
+   "date": "2025-10-28",
+   "issued": "2025-10-28",
+   "wind_max_kmh": 18,
+   "gust_max_kmh": 44,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_bosch:2025-10-28:releve"
+  },
+  {
+   "node_id": "sup_bosch",
+   "date": "2025-10-29",
+   "issued": "2025-10-29",
+   "wind_max_kmh": 14,
+   "gust_max_kmh": 31,
+   "precip_mm": 2,
+   "weather_code": 3,
+   "source_id": "replay:meteo:sup_bosch:2025-10-29:releve"
+  },
+  {
+   "node_id": "plant_vw_wolfsburg",
+   "date": "2025-09-29",
+   "issued": "2025-09-29",
+   "wind_max_kmh": 24,
+   "gust_max_kmh": 32,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:plant_vw_wolfsburg:2025-09-29:releve"
+  },
+  {
+   "node_id": "plant_vw_wolfsburg",
+   "date": "2025-09-30",
+   "issued": "2025-09-30",
+   "wind_max_kmh": 15,
+   "gust_max_kmh": 31,
+   "precip_mm": 5,
+   "weather_code": 3,
+   "source_id": "replay:meteo:plant_vw_wolfsburg:2025-09-30:releve"
+  },
+  {
+   "node_id": "plant_vw_wolfsburg",
+   "date": "2025-10-01",
+   "issued": "2025-10-01",
+   "wind_max_kmh": 11,
+   "gust_max_kmh": 44,
+   "precip_mm": 8,
+   "weather_code": 3,
+   "source_id": "replay:meteo:plant_vw_wolfsburg:2025-10-01:releve"
+  },
+  {
+   "node_id": "plant_vw_wolfsburg",
+   "date": "2025-10-02",
+   "issued": "2025-10-02",
+   "wind_max_kmh": 10,
+   "gust_max_kmh": 37,
+   "precip_mm": 2,
+   "weather_code": 3,
+   "source_id": "replay:meteo:plant_vw_wolfsburg:2025-10-02:releve"
+  },
+  {
+   "node_id": "plant_vw_wolfsburg",
+   "date": "2025-10-03",
+   "issued": "2025-10-03",
+   "wind_max_kmh": 17,
+   "gust_max_kmh": 28,
+   "precip_mm": 2,
+   "weather_code": 3,
+   "source_id": "replay:meteo:plant_vw_wolfsburg:2025-10-03:releve"
+  },
+  {
+   "node_id": "plant_vw_wolfsburg",
+   "date": "2025-10-04",
+   "issued": "2025-10-04",
+   "wind_max_kmh": 13,
+   "gust_max_kmh": 36,
+   "precip_mm": 2,
+   "weather_code": 3,
+   "source_id": "replay:meteo:plant_vw_wolfsburg:2025-10-04:releve"
+  },
+  {
+   "node_id": "plant_vw_wolfsburg",
+   "date": "2025-10-05",
+   "issued": "2025-10-05",
+   "wind_max_kmh": 14,
+   "gust_max_kmh": 37,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:plant_vw_wolfsburg:2025-10-05:releve"
+  },
+  {
+   "node_id": "plant_vw_wolfsburg",
+   "date": "2025-10-06",
+   "issued": "2025-10-06",
+   "wind_max_kmh": 18,
+   "gust_max_kmh": 36,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:plant_vw_wolfsburg:2025-10-06:releve"
+  },
+  {
+   "node_id": "plant_vw_wolfsburg",
+   "date": "2025-10-07",
+   "issued": "2025-10-07",
+   "wind_max_kmh": 28,
+   "gust_max_kmh": 38,
+   "precip_mm": 8,
+   "weather_code": 3,
+   "source_id": "replay:meteo:plant_vw_wolfsburg:2025-10-07:releve"
+  },
+  {
+   "node_id": "plant_vw_wolfsburg",
+   "date": "2025-10-08",
+   "issued": "2025-10-08",
+   "wind_max_kmh": 11,
+   "gust_max_kmh": 44,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:plant_vw_wolfsburg:2025-10-08:releve"
+  },
+  {
+   "node_id": "plant_vw_wolfsburg",
+   "date": "2025-10-09",
+   "issued": "2025-10-09",
+   "wind_max_kmh": 16,
+   "gust_max_kmh": 43,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:plant_vw_wolfsburg:2025-10-09:releve"
+  },
+  {
+   "node_id": "plant_vw_wolfsburg",
+   "date": "2025-10-10",
+   "issued": "2025-10-10",
+   "wind_max_kmh": 28,
+   "gust_max_kmh": 42,
+   "precip_mm": 8,
+   "weather_code": 3,
+   "source_id": "replay:meteo:plant_vw_wolfsburg:2025-10-10:releve"
+  },
+  {
+   "node_id": "plant_vw_wolfsburg",
+   "date": "2025-10-11",
+   "issued": "2025-10-11",
+   "wind_max_kmh": 15,
+   "gust_max_kmh": 31,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:plant_vw_wolfsburg:2025-10-11:releve"
+  },
+  {
+   "node_id": "plant_vw_wolfsburg",
+   "date": "2025-10-12",
+   "issued": "2025-10-12",
+   "wind_max_kmh": 17,
+   "gust_max_kmh": 28,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:plant_vw_wolfsburg:2025-10-12:releve"
+  },
+  {
+   "node_id": "plant_vw_wolfsburg",
+   "date": "2025-10-13",
+   "issued": "2025-10-13",
+   "wind_max_kmh": 13,
+   "gust_max_kmh": 35,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:plant_vw_wolfsburg:2025-10-13:releve"
+  },
+  {
+   "node_id": "plant_vw_wolfsburg",
+   "date": "2025-10-14",
+   "issued": "2025-10-14",
+   "wind_max_kmh": 25,
+   "gust_max_kmh": 44,
+   "precip_mm": 8,
+   "weather_code": 3,
+   "source_id": "replay:meteo:plant_vw_wolfsburg:2025-10-14:releve"
+  },
+  {
+   "node_id": "plant_vw_wolfsburg",
+   "date": "2025-10-15",
+   "issued": "2025-10-15",
+   "wind_max_kmh": 22,
+   "gust_max_kmh": 38,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:plant_vw_wolfsburg:2025-10-15:releve"
+  },
+  {
+   "node_id": "plant_vw_wolfsburg",
+   "date": "2025-10-16",
+   "issued": "2025-10-16",
+   "wind_max_kmh": 19,
+   "gust_max_kmh": 25,
+   "precip_mm": 5,
+   "weather_code": 3,
+   "source_id": "replay:meteo:plant_vw_wolfsburg:2025-10-16:releve"
+  },
+  {
+   "node_id": "plant_vw_wolfsburg",
+   "date": "2025-10-17",
+   "issued": "2025-10-17",
+   "wind_max_kmh": 18,
+   "gust_max_kmh": 40,
+   "precip_mm": 5,
+   "weather_code": 3,
+   "source_id": "replay:meteo:plant_vw_wolfsburg:2025-10-17:releve"
+  },
+  {
+   "node_id": "plant_vw_wolfsburg",
+   "date": "2025-10-18",
+   "issued": "2025-10-18",
+   "wind_max_kmh": 21,
+   "gust_max_kmh": 31,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:plant_vw_wolfsburg:2025-10-18:releve"
+  },
+  {
+   "node_id": "plant_vw_wolfsburg",
+   "date": "2025-10-19",
+   "issued": "2025-10-19",
+   "wind_max_kmh": 10,
+   "gust_max_kmh": 38,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:plant_vw_wolfsburg:2025-10-19:releve"
+  },
+  {
+   "node_id": "plant_vw_wolfsburg",
+   "date": "2025-10-20",
+   "issued": "2025-10-20",
+   "wind_max_kmh": 24,
+   "gust_max_kmh": 41,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:plant_vw_wolfsburg:2025-10-20:releve"
+  },
+  {
+   "node_id": "plant_vw_wolfsburg",
+   "date": "2025-10-21",
+   "issued": "2025-10-21",
+   "wind_max_kmh": 13,
+   "gust_max_kmh": 28,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:plant_vw_wolfsburg:2025-10-21:releve"
+  },
+  {
+   "node_id": "plant_vw_wolfsburg",
+   "date": "2025-10-22",
+   "issued": "2025-10-22",
+   "wind_max_kmh": 27,
+   "gust_max_kmh": 37,
+   "precip_mm": 5,
+   "weather_code": 3,
+   "source_id": "replay:meteo:plant_vw_wolfsburg:2025-10-22:releve"
+  },
+  {
+   "node_id": "plant_vw_wolfsburg",
+   "date": "2025-10-23",
+   "issued": "2025-10-23",
+   "wind_max_kmh": 27,
+   "gust_max_kmh": 32,
+   "precip_mm": 5,
+   "weather_code": 3,
+   "source_id": "replay:meteo:plant_vw_wolfsburg:2025-10-23:releve"
+  },
+  {
+   "node_id": "plant_vw_wolfsburg",
+   "date": "2025-10-24",
+   "issued": "2025-10-24",
+   "wind_max_kmh": 20,
+   "gust_max_kmh": 43,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:plant_vw_wolfsburg:2025-10-24:releve"
+  },
+  {
+   "node_id": "plant_vw_wolfsburg",
+   "date": "2025-10-25",
+   "issued": "2025-10-25",
+   "wind_max_kmh": 27,
+   "gust_max_kmh": 42,
+   "precip_mm": 2,
+   "weather_code": 3,
+   "source_id": "replay:meteo:plant_vw_wolfsburg:2025-10-25:releve"
+  },
+  {
+   "node_id": "plant_vw_wolfsburg",
+   "date": "2025-10-26",
+   "issued": "2025-10-26",
+   "wind_max_kmh": 25,
+   "gust_max_kmh": 39,
+   "precip_mm": 5,
+   "weather_code": 3,
+   "source_id": "replay:meteo:plant_vw_wolfsburg:2025-10-26:releve"
+  },
+  {
+   "node_id": "plant_vw_wolfsburg",
+   "date": "2025-10-27",
+   "issued": "2025-10-27",
+   "wind_max_kmh": 13,
+   "gust_max_kmh": 33,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:plant_vw_wolfsburg:2025-10-27:releve"
+  },
+  {
+   "node_id": "plant_vw_wolfsburg",
+   "date": "2025-10-28",
+   "issued": "2025-10-28",
+   "wind_max_kmh": 12,
+   "gust_max_kmh": 25,
+   "precip_mm": 5,
+   "weather_code": 3,
+   "source_id": "replay:meteo:plant_vw_wolfsburg:2025-10-28:releve"
+  },
+  {
+   "node_id": "plant_vw_wolfsburg",
+   "date": "2025-10-29",
+   "issued": "2025-10-29",
+   "wind_max_kmh": 22,
+   "gust_max_kmh": 31,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:plant_vw_wolfsburg:2025-10-29:releve"
+  },
+  {
+   "node_id": "plant_honda_celaya",
+   "date": "2025-09-29",
+   "issued": "2025-09-29",
+   "wind_max_kmh": 20,
+   "gust_max_kmh": 40,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:plant_honda_celaya:2025-09-29:releve"
+  },
+  {
+   "node_id": "plant_honda_celaya",
+   "date": "2025-09-30",
+   "issued": "2025-09-30",
+   "wind_max_kmh": 18,
+   "gust_max_kmh": 36,
+   "precip_mm": 8,
+   "weather_code": 3,
+   "source_id": "replay:meteo:plant_honda_celaya:2025-09-30:releve"
+  },
+  {
+   "node_id": "plant_honda_celaya",
+   "date": "2025-10-01",
+   "issued": "2025-10-01",
+   "wind_max_kmh": 13,
+   "gust_max_kmh": 38,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:plant_honda_celaya:2025-10-01:releve"
+  },
+  {
+   "node_id": "plant_honda_celaya",
+   "date": "2025-10-02",
+   "issued": "2025-10-02",
+   "wind_max_kmh": 25,
+   "gust_max_kmh": 28,
+   "precip_mm": 8,
+   "weather_code": 3,
+   "source_id": "replay:meteo:plant_honda_celaya:2025-10-02:releve"
+  },
+  {
+   "node_id": "plant_honda_celaya",
+   "date": "2025-10-03",
+   "issued": "2025-10-03",
+   "wind_max_kmh": 13,
+   "gust_max_kmh": 38,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:plant_honda_celaya:2025-10-03:releve"
+  },
+  {
+   "node_id": "plant_honda_celaya",
+   "date": "2025-10-04",
+   "issued": "2025-10-04",
+   "wind_max_kmh": 27,
+   "gust_max_kmh": 36,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:plant_honda_celaya:2025-10-04:releve"
+  },
+  {
+   "node_id": "plant_honda_celaya",
+   "date": "2025-10-05",
+   "issued": "2025-10-05",
+   "wind_max_kmh": 27,
+   "gust_max_kmh": 33,
+   "precip_mm": 2,
+   "weather_code": 3,
+   "source_id": "replay:meteo:plant_honda_celaya:2025-10-05:releve"
+  },
+  {
+   "node_id": "plant_honda_celaya",
+   "date": "2025-10-06",
+   "issued": "2025-10-06",
+   "wind_max_kmh": 16,
+   "gust_max_kmh": 26,
+   "precip_mm": 2,
+   "weather_code": 3,
+   "source_id": "replay:meteo:plant_honda_celaya:2025-10-06:releve"
+  },
+  {
+   "node_id": "plant_honda_celaya",
+   "date": "2025-10-07",
+   "issued": "2025-10-07",
+   "wind_max_kmh": 21,
+   "gust_max_kmh": 27,
+   "precip_mm": 8,
+   "weather_code": 3,
+   "source_id": "replay:meteo:plant_honda_celaya:2025-10-07:releve"
+  },
+  {
+   "node_id": "plant_honda_celaya",
+   "date": "2025-10-08",
+   "issued": "2025-10-08",
+   "wind_max_kmh": 26,
+   "gust_max_kmh": 25,
+   "precip_mm": 5,
+   "weather_code": 3,
+   "source_id": "replay:meteo:plant_honda_celaya:2025-10-08:releve"
+  },
+  {
+   "node_id": "plant_honda_celaya",
+   "date": "2025-10-09",
+   "issued": "2025-10-09",
+   "wind_max_kmh": 18,
+   "gust_max_kmh": 32,
+   "precip_mm": 8,
+   "weather_code": 3,
+   "source_id": "replay:meteo:plant_honda_celaya:2025-10-09:releve"
+  },
+  {
+   "node_id": "plant_honda_celaya",
+   "date": "2025-10-10",
+   "issued": "2025-10-10",
+   "wind_max_kmh": 23,
+   "gust_max_kmh": 35,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:plant_honda_celaya:2025-10-10:releve"
+  },
+  {
+   "node_id": "plant_honda_celaya",
+   "date": "2025-10-11",
+   "issued": "2025-10-11",
+   "wind_max_kmh": 21,
+   "gust_max_kmh": 30,
+   "precip_mm": 8,
+   "weather_code": 3,
+   "source_id": "replay:meteo:plant_honda_celaya:2025-10-11:releve"
+  },
+  {
+   "node_id": "plant_honda_celaya",
+   "date": "2025-10-12",
+   "issued": "2025-10-12",
+   "wind_max_kmh": 15,
+   "gust_max_kmh": 45,
+   "precip_mm": 8,
+   "weather_code": 3,
+   "source_id": "replay:meteo:plant_honda_celaya:2025-10-12:releve"
+  },
+  {
+   "node_id": "plant_honda_celaya",
+   "date": "2025-10-13",
+   "issued": "2025-10-13",
+   "wind_max_kmh": 16,
+   "gust_max_kmh": 33,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:plant_honda_celaya:2025-10-13:releve"
+  },
+  {
+   "node_id": "plant_honda_celaya",
+   "date": "2025-10-14",
+   "issued": "2025-10-14",
+   "wind_max_kmh": 17,
+   "gust_max_kmh": 29,
+   "precip_mm": 2,
+   "weather_code": 3,
+   "source_id": "replay:meteo:plant_honda_celaya:2025-10-14:releve"
+  },
+  {
+   "node_id": "plant_honda_celaya",
+   "date": "2025-10-15",
+   "issued": "2025-10-15",
+   "wind_max_kmh": 22,
+   "gust_max_kmh": 35,
+   "precip_mm": 8,
+   "weather_code": 3,
+   "source_id": "replay:meteo:plant_honda_celaya:2025-10-15:releve"
+  },
+  {
+   "node_id": "plant_honda_celaya",
+   "date": "2025-10-16",
+   "issued": "2025-10-16",
+   "wind_max_kmh": 17,
+   "gust_max_kmh": 27,
+   "precip_mm": 8,
+   "weather_code": 3,
+   "source_id": "replay:meteo:plant_honda_celaya:2025-10-16:releve"
+  },
+  {
+   "node_id": "plant_honda_celaya",
+   "date": "2025-10-17",
+   "issued": "2025-10-17",
+   "wind_max_kmh": 18,
+   "gust_max_kmh": 45,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:plant_honda_celaya:2025-10-17:releve"
+  },
+  {
+   "node_id": "plant_honda_celaya",
+   "date": "2025-10-18",
+   "issued": "2025-10-18",
+   "wind_max_kmh": 14,
+   "gust_max_kmh": 37,
+   "precip_mm": 2,
+   "weather_code": 3,
+   "source_id": "replay:meteo:plant_honda_celaya:2025-10-18:releve"
+  },
+  {
+   "node_id": "plant_honda_celaya",
+   "date": "2025-10-19",
+   "issued": "2025-10-19",
+   "wind_max_kmh": 11,
+   "gust_max_kmh": 31,
+   "precip_mm": 2,
+   "weather_code": 3,
+   "source_id": "replay:meteo:plant_honda_celaya:2025-10-19:releve"
+  },
+  {
+   "node_id": "plant_honda_celaya",
+   "date": "2025-10-20",
+   "issued": "2025-10-20",
+   "wind_max_kmh": 26,
+   "gust_max_kmh": 44,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:plant_honda_celaya:2025-10-20:releve"
+  },
+  {
+   "node_id": "plant_honda_celaya",
+   "date": "2025-10-21",
+   "issued": "2025-10-21",
+   "wind_max_kmh": 14,
+   "gust_max_kmh": 33,
+   "precip_mm": 5,
+   "weather_code": 3,
+   "source_id": "replay:meteo:plant_honda_celaya:2025-10-21:releve"
+  },
+  {
+   "node_id": "plant_honda_celaya",
+   "date": "2025-10-22",
+   "issued": "2025-10-22",
+   "wind_max_kmh": 18,
+   "gust_max_kmh": 34,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:plant_honda_celaya:2025-10-22:releve"
+  },
+  {
+   "node_id": "plant_honda_celaya",
+   "date": "2025-10-23",
+   "issued": "2025-10-23",
+   "wind_max_kmh": 28,
+   "gust_max_kmh": 41,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:plant_honda_celaya:2025-10-23:releve"
+  },
+  {
+   "node_id": "plant_honda_celaya",
+   "date": "2025-10-24",
+   "issued": "2025-10-24",
+   "wind_max_kmh": 12,
+   "gust_max_kmh": 39,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:plant_honda_celaya:2025-10-24:releve"
+  },
+  {
+   "node_id": "plant_honda_celaya",
+   "date": "2025-10-25",
+   "issued": "2025-10-25",
+   "wind_max_kmh": 13,
+   "gust_max_kmh": 26,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:plant_honda_celaya:2025-10-25:releve"
+  },
+  {
+   "node_id": "plant_honda_celaya",
+   "date": "2025-10-26",
+   "issued": "2025-10-26",
+   "wind_max_kmh": 11,
+   "gust_max_kmh": 38,
+   "precip_mm": 2,
+   "weather_code": 3,
+   "source_id": "replay:meteo:plant_honda_celaya:2025-10-26:releve"
+  },
+  {
+   "node_id": "plant_honda_celaya",
+   "date": "2025-10-27",
+   "issued": "2025-10-27",
+   "wind_max_kmh": 13,
+   "gust_max_kmh": 36,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:plant_honda_celaya:2025-10-27:releve"
+  },
+  {
+   "node_id": "plant_honda_celaya",
+   "date": "2025-10-28",
+   "issued": "2025-10-28",
+   "wind_max_kmh": 19,
+   "gust_max_kmh": 35,
+   "precip_mm": 2,
+   "weather_code": 3,
+   "source_id": "replay:meteo:plant_honda_celaya:2025-10-28:releve"
+  },
+  {
+   "node_id": "plant_honda_celaya",
+   "date": "2025-10-29",
+   "issued": "2025-10-29",
+   "wind_max_kmh": 24,
+   "gust_max_kmh": 40,
+   "precip_mm": 0,
+   "weather_code": 3,
+   "source_id": "replay:meteo:plant_honda_celaya:2025-10-29:releve"
+  }
+ ],
+ "finance": {},
+ "finance_suppliers": [
+  {
+   "cle": "wingtech",
+   "fournisseur": "Wingtech (maison mère de Nexperia)",
+   "node": "sup_wingtech",
+   "date": "2025-09-29",
+   "pays": "China",
+   "produit": "Actionnaire de Nexperia",
+   "bourse": {
+    "en_alerte": false
+   },
+   "sanctions": [
+    {
+     "entite": "Wingtech Technology Co., Ltd.",
+     "liste": "US Entity List (BIS)",
+     "nom_sur_liste": "Wingtech Technology Co., Ltd.",
+     "date_inscription": "2024-12-02",
+     "source_id": "federalregister:2024-12-05:entity-list-additions",
+     "role": "sur lui-même"
+    }
+   ],
+   "procedures_collectives": []
+  },
+  {
+   "cle": "nexperia",
+   "fournisseur": "Nexperia",
+   "node": "sup_nexperia_eu",
+   "date": "2025-09-29",
+   "pays": "Netherlands",
+   "produit": "Puces discrètes et logiques",
+   "bourse": {
+    "en_alerte": false
+   },
+   "sanctions": [
+    {
+     "entite": "Wingtech Technology Co., Ltd.",
+     "liste": "US Entity List (BIS)",
+     "nom_sur_liste": "Wingtech Technology Co., Ltd.",
+     "date_inscription": "2024-12-02",
+     "source_id": "federalregister:2024-12-05:entity-list-additions",
+     "role": "maison mère ultime"
+    },
+    {
+     "entite": "Nexperia B.V.",
+     "liste": "règle « Affiliates » (BIS, filiales à 50 %)",
+     "nom_sur_liste": "filiale à 100 % de Wingtech",
+     "date_inscription": "2025-09-29",
+     "role": "filiale couverte",
+     "source_id": "bis:2025-09-29:affiliates-rule"
+    }
+   ],
+   "procedures_collectives": []
+  }
+ ]
+}

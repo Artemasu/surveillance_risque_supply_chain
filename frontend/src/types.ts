@@ -47,6 +47,8 @@ export interface PipelineRunRequest {
   day?: number | null;
   use_llm?: boolean | null;
   topology?: string | null;
+  /** Live : réutiliser la dernière collecte de la même chaîne si elle a moins de 30 min (retour de démonstration). */
+  reuse_recent?: boolean;
 }
 
 export interface Health {

@@ -17,6 +17,8 @@ const PageLoading = () => <div className="card p-8 text-center text-sm text-ink-
 import { AgentBadge, Segmented } from "./components/ui";
 import { session } from "./session";
 import { useStore } from "./store";
+import { useUiMode } from "./uiMode";
+import ClientApp from "./components/client/ClientApp";
 
 function Welcome() {
   const { launch, loading, apiDown, mode, scenarios, scenarioId } = useStore();
@@ -50,7 +52,7 @@ function Welcome() {
           <AgentBadge agent="finance" />
           <AgentBadge agent="weather" />
         </div>
-        <button onClick={launch} disabled={loading} className="btn mx-auto mt-6 bg-ink px-5 py-2.5 text-white hover:bg-slate-800">
+        <button onClick={() => launch()} disabled={loading} className="btn mx-auto mt-6 bg-ink px-5 py-2.5 text-white hover:bg-slate-800">
           {loading ? <Loader2 size={16} className="animate-spin" /> : <Play size={15} fill="currentColor" />}
           {loading ? "Analyse en cours…" : mode === "replay" ? "Lancer le replay" : "Lancer l'analyse live"}
         </button>
@@ -61,6 +63,12 @@ function Welcome() {
 }
 
 export default function App() {
+  const [ui] = useUiMode();
+  return ui === "client" ? <ClientApp /> : <DevApp />;
+}
+
+/** Interface complète (mode dev) : pilotage des scénarios, graphes, volets Météo / Finance, historique, base. */
+function DevApp() {
   const { run, state, error, view, setView, apiDown } = useStore();
   const profil = session.profil();
 
