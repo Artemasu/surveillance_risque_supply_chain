@@ -1,6 +1,6 @@
 // Barre supérieure de pilotage : mode, scénario + jour (replay) ou topologie (live), LLM local, lancement.
 import { motion } from "framer-motion";
-import { ChevronDown, Cpu, Download, History, Loader2, LogOut, Play, Radio, RefreshCw, Trash2 } from "lucide-react";
+import { Building2, ChevronDown, Cpu, Download, History, Loader2, LogOut, Play, Radio, RefreshCw, Trash2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { api } from "../api";
 import { session } from "../session";
@@ -12,6 +12,7 @@ import { AGENT_ICON, Segmented } from "./ui";
 import { useUiMode } from "../uiMode";
 import { ModeSwitch } from "./client/lib";
 import Replay from "./client/ReplayBar";
+import { ouvrirReglages } from "./reglages/Reglages";
 
 function Select({ value, onChange, children, label, sombre = false }: { value: string; onChange: (v: string) => void; children: React.ReactNode; label: string; sombre?: boolean }) {
   return (
@@ -102,12 +103,15 @@ export function Compte() {
         {initiales || "?"}
       </button>
       {ouvert && (
-        <div className="card absolute right-0 top-11 z-40 w-72 p-2 shadow-soft">
+        <div className="card absolute right-0 top-11 z-40 w-72 p-2 text-left text-ink shadow-soft">
           <div className="border-b border-line px-3 pb-3 pt-2">
             <p className="text-sm font-bold">{profil.nom}</p>
             <p className="truncate text-xs text-ink-mute">{profil.email}</p>
             <p className="mt-1 text-xs text-ink-soft">{profil.role === "equipe" ? "Équipe A.E.G.I.S. · toutes les chaînes" : profil.societe}</p>
           </div>
+          <button className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm hover:bg-slate-50" onClick={() => { setOuvert(false); ouvrirReglages(); }}>
+            <Building2 size={15} className="text-ink-mute" /> {profil.role === "client" ? "Ma chaîne d'approvisionnement" : "Entreprises et chaînes"}
+          </button>
           {profil.role === "client" && (
             <>
               <button className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm hover:bg-slate-50" onClick={exporter}>

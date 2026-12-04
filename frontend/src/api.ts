@@ -1,7 +1,7 @@
 // Client HTTP de l'API FastAPI (src/api/main.py). URL surchargeable par VITE_API_URL.
 import type {
   Alert, ChatResponse, ChatTurn, EventsResponse, Gabarit, GraphState, Health, Inscription, InscriptionResultat,
-  PipelineRunRequest, PipelineRunResult, Scenario, SimulationResult, Topology,
+  PipelineRunRequest, PipelineRunResult, Scenario, SimulationResult, Topology, ChaineDoc,
 } from "./types";
 import { session, type Profil } from "./session";
 
@@ -57,6 +57,11 @@ export async function telecharger(url: string, nomFichier: string): Promise<void
 }
 
 const post = <T>(path: string, body: unknown) => http<T>(path, { method: "POST", body: JSON.stringify(body) });
+const put = <T>(path: string, body: unknown) => http<T>(path, { method: "PUT", body: JSON.stringify(body) });
+const qs = (p: Record<string, string | null | undefined>) => {
+  const e = Object.entries(p).filter(([, v]) => v);
+  return e.length ? `?${e.map(([k, v]) => `${k}=${encodeURIComponent(v as string)}`).join("&")}` : "";
+};
 
 export const api = {
   health: () => http<Health>("/health"),
@@ -75,6 +80,12 @@ export const api = {
   connexion: (email: string, mot_de_passe: string) => post<{ jeton: string; profil: Profil }>("/auth/connexion", { email, mot_de_passe }),
   // Accès sans mot de passe pendant le développement (API lancée avec AEGIS_DEV=1)
   connexionDev: () => post<{ jeton: string; profil: Profil }>("/auth/dev", {}),
+  // Réglages : entreprises et édition de leur chaîne (src/api/routes_chaines.py)
+  chaine: (ref: string | null) => http<ChaineDoc>(`/chaines/document${qs({ ref })}`),
+  enregistrerChaine: (ref: string | null, doc: Pick<ChaineDoc, "meta" | "nodes" | "edges">) => put<ChaineDoc>(`/chaines/document${qs({ ref })}`, doc),
+  creerChaine: (company: string, name?: string, sector?: string) => post<ChaineDoc>("/chaines", { company, name, sector }),
+  supprimerChaine: (ref: string) => http<{ supprime: string; copie: string }>(`/chaines${qs({ ref })}`, { method: "DELETE" }),
+  lieu: (q: string) => http<{ place: string; country: string | null; lat: number; lon: number }>(`/chaines/lieu${qs({ q })}`),
   exportClient: (id: string) => http<Record<string, unknown>>(`/clients/${id}/export`),
   supprimerClient: (id: string) => http<{ supprimes: string[] }>(`/clients/${id}`, { method: "DELETE" }),
 };

@@ -23,3 +23,5 @@ Claude outputs/
 data/clients/
 data/topologies/client_*.yaml
 data/replay_scenarios/client_*_modele.json
+# anciennes versions des chaînes, gardées à chaque enregistrement depuis l'interface
+data/topologies/.versions/

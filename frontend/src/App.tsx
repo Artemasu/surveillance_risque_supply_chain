@@ -19,6 +19,7 @@ import { session } from "./session";
 import { useStore } from "./store";
 import { useUiMode } from "./uiMode";
 import ClientApp from "./components/client/ClientApp";
+import Reglages from "./components/reglages/Reglages";
 
 function Welcome() {
   const { launch, loading, apiDown, mode, scenarios, scenarioId } = useStore();
@@ -64,7 +65,13 @@ function Welcome() {
 
 export default function App() {
   const [ui] = useUiMode();
-  return ui === "client" ? <ClientApp /> : <DevApp />;
+  return (
+    <>
+      {ui === "client" ? <ClientApp /> : <DevApp />}
+      {/* réglages « Entreprises et chaînes », ouverts depuis le menu du compte, dans les deux modes */}
+      <Reglages />
+    </>
+  );
 }
 
 /** Interface complète (mode dev) : pilotage des scénarios, graphes, volets Météo / Finance, historique, base. */

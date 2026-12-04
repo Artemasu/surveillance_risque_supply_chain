@@ -286,3 +286,40 @@ export interface ChatResponse {
   context: Record<string, any>;
   note: string;
 }
+
+// Réglages : chaîne éditée depuis l'interface (src/api/routes_chaines.py)
+export interface ChaineNoeud {
+  id?: string;
+  name: string;
+  type: NodeType;
+  tier?: number;
+  criticality?: number;
+  country?: string | null;
+  place?: string | null;
+  lat?: number | null;
+  lon?: number | null;
+  stock_days?: number | null;
+  aliases?: string[];
+  keywords?: string[];
+  company?: boolean;
+  weather_watch?: boolean;
+}
+
+export interface ChaineLien {
+  source: string;
+  target: string;
+  input?: string;
+  dependency?: number;
+  lead_time_days?: number;
+  backup?: boolean;
+  capacity?: number;
+}
+
+export interface ChaineDoc {
+  ref: string | null;
+  meta: { name?: string; company?: string; sector?: string; [k: string]: unknown };
+  nodes: ChaineNoeud[];
+  edges: ChaineLien[];
+  /** Scénarios de démonstration construits sur cette chaîne. */
+  scenarios: string[];
+}
