@@ -1,0 +1,13 @@
+signal,nom,famille,date_valeur,valeur_brute,indicateur,mesure,seuil,en_alerte,rang,impact,source_id
+brent,Pétrole Brent,énergie,2026-12-04,91.63,-6.78,variation_%,25.58,False,0.193,Carburant puis transport plus chers,yfinance:brent:2026-12-04
+gaz_europe,"Gaz naturel, Europe",énergie,2026-11-30,28.37,-0.46,variation_%,8.87,False,0.2,Fournisseurs énergivores plus chers,banque:gaz_europe:2026-11-30
+gazole_EU,"Gazole à la pompe, moyenne UE",énergie,2026-11-30,1.9549,-9.22,variation_%,4.72,False,0.01,Transport routier plus cher,weekly:gazole_EU:2026-11-30
+gscpi,Pression supply chain (GSCPI),fret,2026-11-30,1.0787,1.08,niveau,0.73,True,0.967,Délais et coûts de fret en hausse,ny:gscpi:2026-11-30
+eur_usd,Euro en dollars,change,2026-12-04,1.0801,-3.26,variation_%,-6.77,False,0.919,Importations en dollars plus chères,bce:eur_usd:2026-12-04
+eur_cny,Euro en yuans,change,2026-12-04,7.2049,-3.27,variation_%,-6.65,False,0.929,Importations de Chine plus chères,bce:eur_cny:2026-12-04
+cuivre,Cuivre,métaux,2026-12-04,5.6555,-9.5,variation_%,15.05,False,0.052,Composants électriques plus chers,yfinance:cuivre:2026-12-04
+aluminium,Aluminium,métaux,2026-12-04,2879.25,-10.3,variation_%,9.22,False,0.022,Pièces et emballages plus chers,yfinance:aluminium:2026-12-04
+zinc,Zinc,métaux,2026-11-30,3735.0,-2.17,variation_%,10.12,False,0.293,Acier galvanisé et alliages plus chers,banque:zinc:2026-11-30
+nickel,Nickel,métaux,2026-11-30,15646.0,1.36,variation_%,12.04,False,0.696,Batteries et inox plus chers,banque:nickel:2026-11-30
+prix_production_EU,"Prix de production industriels, UE",prix fournisseurs,2026-10-31,126.3,2.35,variation_%,1.46,True,1.0,Les fournisseurs industriels augmentent leurs prix,eurostat:prix_production_EU:2026-10-31
+electricite_DE,"Électricité de gros, Allemagne",énergie,2026-12-06,259.252,33.3,variation_%,400.8,False,0.811,Fournisseurs électro-intensifs plus chers,energy-charts:electricite_DE:2026-12-06

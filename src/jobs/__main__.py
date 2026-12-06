@@ -31,7 +31,10 @@ def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="python -m src.jobs", description="Tâches de la base unifiée A.E.G.I.S.")
     sub = p.add_subparsers(dest="cmd", required=True)
     imp = sub.add_parser("import-notebooks", help="importer les sorties des notebooks Météo et Finance")
-    imp.add_argument("--dir", default=str(ROOT / "surveillance_risque_supply_chain-main"))
+    imp.add_argument("--dir", default=None, help="dossier contenant meteo/sorties et finance/sorties "
+                     "(défaut : surveillance_risque_supply_chain-main)")
+    imp.add_argument("--dir-finance", default=None, help="dossier contenant finance/sorties (défaut : la racine du dépôt "
+                     "si finance/sorties y existe, sinon --dir)")
     cal = sub.add_parser("calibrate-meteo", help="calibrer les hubs météo d'une topologie")
     cal.add_argument("--topology", help="relative à data/ (défaut : topologie par défaut)")
     cal.add_argument("--debut", default="2010-01-01")
@@ -48,11 +51,18 @@ def main(argv=None) -> int:
     db.ensure_schema()
     if a.cmd == "import-notebooks":
         from src.jobs import finance, meteo
-        folder = Path(a.dir)
-        if not folder.exists():
-            print(f"dossier introuvable : {folder}")
-            return 1
-        res = {"meteo": meteo.import_notebook(folder), "finance": finance.import_notebook(folder)}
+        folder = Path(a.dir or ROOT / "surveillance_risque_supply_chain-main")
+        if a.dir_finance:
+            folder_fin = Path(a.dir_finance)
+        elif a.dir is None and (ROOT / "finance" / "sorties" / "finance_brut.csv").exists():
+            folder_fin = ROOT                    # dossier de travail du volet finance, à la racine comme meteo/
+        else:
+            folder_fin = folder
+        for f in {folder, folder_fin}:
+            if not f.exists():
+                print(f"dossier introuvable : {f}")
+                return 1
+        res = {"meteo": meteo.import_notebook(folder), "finance": finance.import_notebook(folder_fin)}
     elif a.cmd == "calibrate-meteo":
         from src.jobs import meteo
         engine, ref = _engine(a.topology)

@@ -24,9 +24,14 @@ FFILL_LIMIT = {"J": 5, "S": 10, "M": 40}       # une série hebdo ou mensuelle g
 
 
 def supplier_signals() -> pd.DataFrame:
+    """Deux mesures par action cotée : baisse sur 20 séances (difficulté qui s'installe) et chute sur 5 séances
+    (choc brutal : deux séances au plancher de -10 %, comme Wingtech les 13 et 14/10/2025, que la mesure sur
+    20 séances ne voyait pas parce que l'action avait monté en septembre)."""
+    cotes = [f for f in reg.FOURNISSEURS.itertuples() if isinstance(f.ticker, str)]
     rows = [(f"bourse_{f.cle}", f"Bourse : {f.nom}", "fournisseurs", f"yfinance {f.ticker}", "J", "bas", 20, "variation",
-             0.99, "cours", f"{f.produit} : fournisseur en difficulté, faillite possible")
-            for f in reg.FOURNISSEURS.itertuples() if isinstance(f.ticker, str)]
+             0.99, "cours", f"{f.produit} : fournisseur en difficulté, faillite possible") for f in cotes]
+    rows += [(f"chute_{f.cle}", f"Chute rapide : {f.nom}", "fournisseurs", f"yfinance {f.ticker}", "J", "bas", 5, "variation",
+              0.99, "cours", f"{f.produit} : choc brutal sur le fournisseur (sanction, saisie, faillite)") for f in cotes]
     return pd.DataFrame(rows, columns=SIGNAUX.columns)
 
 
@@ -138,14 +143,21 @@ def supplier_sheet(cle: str, date_cible=None, listes: Optional[pd.DataFrame] = N
              "sources_lues": []}
     if f["ticker"]:
         try:
-            sit = situation(f"bourse_{cle}", load(f"bourse_{cle}"), jour)
+            serie = load(f"bourse_{cle}")
+            sit = situation(f"bourse_{cle}", serie, jour)
+            sit5 = situation(f"chute_{cle}", serie, jour)
             fiche["sources_lues"].append("bourse")
             if sit:
                 fiche["bourse"] = {"variation_20j_%": sit["indicateur"], "seuil": sit["seuil"], "en_alerte": sit["en_alerte"],
                                    "rang": sit["rang"], "date_valeur": sit["date_valeur"], "cours": sit["valeur_brute"],
                                    "source_id": sit["source_id"]}
+                if sit5:
+                    fiche["bourse"].update({"variation_5j_%": sit5["indicateur"], "seuil_5j": sit5["seuil"],
+                                            "chute_rapide": sit5["en_alerte"], "rang_5j": sit5["rang"]})
                 if sit["en_alerte"]:
                     fiche["alertes"].append(f"chute de l'action : {sit['indicateur']:.0f} % en 20 séances")
+                if sit5 and sit5["en_alerte"]:
+                    fiche["alertes"].append(f"chute rapide de l'action : {sit5['indicateur']:.0f} % en 5 séances")
         except SourceError:
             fiche["donnees_manquantes"].append("bourse")
     try:

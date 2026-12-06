@@ -10,6 +10,8 @@ Ce scénario n'est pas fictif, mais il n'est pas non plus une copie de la presse
   - 3 articles sans rapport sont ajoutés pour montrer le filtrage ; ils sont marqués « hors sujet » ;
   - les fiches fournisseurs reprennent les sanctions réelles (Wingtech sur l'Entity List le 02/12/2024,
     règle « Affiliates » du 29/09/2025) ;
+  - le cours de Wingtech (Shanghai, 600745.SS) est la série réelle collectée par le volet Finance
+    (finance/sorties/finance_brut.csv), depuis 2010 pour calibrer les seuils ; il s'arrête au dernier jour du scénario ;
   - la météo est un relevé calme simulé (graine fixe) : la crise n'est pas climatique ;
   - les liens de la chaîne (data/topologies/nexperia_2025.yaml) sont illustratifs.
 """
@@ -29,6 +31,10 @@ from src.graph.ontology_engine import OntologyEngine  # noqa: E402
 
 TOPOLOGY = "topologies/nexperia_2025.yaml"
 START, DAYS = date(2025, 9, 29), 31
+# Cours réels du volet Finance : dossier de travail à la racine, sinon la copie du notebook d'origine
+BRUT_FINANCE = [ROOT / "finance" / "sorties" / "finance_brut.csv",
+                ROOT / "surveillance_risque_supply_chain-main" / "finance" / "sorties" / "finance_brut.csv"]
+SIGNAUX_WINGTECH = ["bourse_wingtech", "chute_wingtech"]       # même cours, mesuré sur 20 et sur 5 séances
 
 # (date de publication, heure UTC, langue, source, adresse, titre, résumé rédigé par l'équipe)
 ARTICLES = [
@@ -122,6 +128,19 @@ STORYLINE = {
 }
 
 
+def finance_signals(fin: date) -> dict[str, list[dict]]:
+    """Cours réel de Wingtech de 2010 au dernier jour du scénario (les seuils se calibrent sur 2010-2020)."""
+    import pandas as pd
+    chemin = next((p for p in BRUT_FINANCE if p.exists()), None)
+    if chemin is None:
+        print("finance_brut.csv introuvable : scénario sans cours de bourse")
+        return {}
+    brut = pd.read_csv(chemin, parse_dates=["date"])
+    w = brut[(brut["signal"] == "bourse_wingtech") & (brut["date"] >= "2010-01-01") & (brut["date"] <= pd.Timestamp(fin))]
+    rows = [{"date": d.date().isoformat(), "valeur": round(float(v), 4)} for d, v in zip(w["date"], w["valeur"])]
+    return {s: rows for s in SIGNAUX_WINGTECH} if rows else {}
+
+
 def build() -> dict:
     rng = random.Random(20250929)
     engine = OntologyEngine.from_yaml(ROOT / "data" / TOPOLOGY)
@@ -138,10 +157,11 @@ def build() -> dict:
             "notice": "Cas réel reconstitué : les 11 signaux sont des articles publics, datés de leur publication ; "
                       "leurs textes sont des résumés rédigés par l'équipe. Les sanctions sont réelles. La météo est "
                       "simulée et les liens de la chaîne (parts, stocks) sont illustratifs. 3 articles hors sujet "
-                      "montrent le filtrage.",
+                      "montrent le filtrage. Le cours de Wingtech est réel (Yahoo Finance, 600745.SS).",
             "start_date": days[1], "days": DAYS, "topology": TOPOLOGY, "storyline": STORYLINE}
     return {"meta": meta, "media": media, "weather": build_weather(engine, days, rng, {}),
-            "finance": build_finance(engine, START, DAYS, rng, {}), "finance_suppliers": SUPPLIERS}
+            "finance": build_finance(engine, START, DAYS, rng, {}), "finance_signals": finance_signals(date.fromisoformat(days[DAYS])),
+            "finance_suppliers": SUPPLIERS}
 
 
 if __name__ == "__main__":

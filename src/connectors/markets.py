@@ -29,6 +29,7 @@ URL_OIL_HISTO = ("https://energy.ec.europa.eu/document/download/906e60ca-8b6a-44
                  "?filename=Weekly_Oil_Bulletin_Prices_History_maticni_4web.xlsx")
 URL_EUROSTAT = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/{code}"
 URL_PINK_SHEET_PAGE = "https://www.worldbank.org/en/research/commodity-markets"
+URL_ENERGY_CHARTS = "https://api.energy-charts.info/price"   # prix spot day-ahead (ENTSO-E), licence CC BY 4.0
 
 # sens : "haut" = une hausse est un risque ; "bas" = une baisse est un risque (euro qui faiblit, action qui chute)
 # horizon : nombre d'observations de la variation ; q : quantile du seuil
@@ -45,12 +46,13 @@ SIGNAUX = pd.DataFrame([
     ("nickel", "Nickel", "métaux", "Banque mondiale (Pink Sheet)", "M", "haut", 1, "variation", 0.95, "USD/tonne", "Batteries et inox plus chers"),
     ("prix_production_EU", "Prix de production industriels, UE", "prix fournisseurs", "Eurostat sts_inpp_m", "M", "haut", 3, "variation", 0.95, "indice 2021=100", "Les fournisseurs industriels augmentent leurs prix"),
     ("carbone_eua", "Carbone EU ETS", "énergie", "fichier manuel (ICAP)", "J", "haut", 20, "variation", 0.99, "EUR/t CO2", "Industriels soumis au quota carbone et importations CBAM plus chers"),
-    ("electricite_DE", "Électricité de gros, Allemagne", "énergie", "fichier manuel (Ember)", "J", "haut", 20, "variation", 0.99, "EUR/MWh", "Fournisseurs électro-intensifs plus chers"),
+    ("electricite_DE", "Électricité de gros, Allemagne", "énergie", "Energy-Charts (Fraunhofer ISE)", "J", "haut", 20, "variation", 0.99, "EUR/MWh", "Fournisseurs électro-intensifs plus chers"),
 ], columns=["signal", "nom", "famille", "source", "freq", "sens", "horizon", "mesure", "q", "unite", "impact"])
 
 TICKERS = {"brent": "BZ=F", "cuivre": "HG=F", "aluminium": "ALI=F"}
 BANQUE_MONDIALE = {"gaz_europe": "Natural gas, Europe", "zinc": "Zinc", "nickel": "Nickel"}
 DEVISES = {"eur_usd": "USD", "eur_cny": "CNY"}
+# Fichier déposé à la main : seule source du carbone, repli de l'électricité si Energy-Charts ne répond pas.
 MANUELS = {
     "carbone_eua": "https://icapcarbonaction.com/en/ets-prices (série de prix EU ETS)",
     "electricite_DE": "https://ember-energy.org/data/european-wholesale-electricity-price-data/ (Allemagne, quotidien)",
@@ -262,9 +264,52 @@ def lire_csv_manuel(chemin: Path) -> pd.DataFrame:
     return _serie(df, col_date, col_val)
 
 
+def electricite(zone: str = "DE", debut: str = "2015-01-01") -> pd.DataFrame:
+    """Prix de gros de l'électricité (day-ahead), moyenne quotidienne en €/MWh, API Energy-Charts (Fraunhofer ISE,
+    données ENTSO-E, CC BY 4.0). Une requête par année, années passées gardées en cache. Allemagne : zone DE-AT-LU
+    jusqu'au 30/09/2018, DE-LU ensuite."""
+    from datetime import date as _date
+    morceaux = []
+    for annee in range(pd.Timestamp(debut).year, _date.today().year + 1):
+        if zone != "DE":
+            zones = [(zone, f"{annee}-01-01", f"{annee}-12-31")]
+        elif annee < 2018:
+            zones = [("DE-AT-LU", f"{annee}-01-01", f"{annee}-12-31")]
+        elif annee == 2018:
+            zones = [("DE-AT-LU", "2018-01-01", "2018-09-30"), ("DE-LU", "2018-10-01", "2018-12-31")]
+        else:
+            zones = [("DE-LU", f"{annee}-01-01", f"{annee}-12-31")]
+        for bzn, d0, d1 in zones:
+            raw = fetch_bytes(URL_ENERGY_CHARTS, {"bzn": bzn, "start": d0, "end": d1}, namespace=NS, ext="json",
+                              ttl_days=None if annee < _date.today().year else 1, pause=1.0)
+            try:
+                data = json.loads(raw)
+            except ValueError as e:
+                raise SourceError(f"Energy-Charts ({bzn} {annee}) : réponse illisible") from e
+            if not isinstance(data, dict) or not data.get("unix_seconds") or not data.get("price"):
+                continue
+            h = pd.DataFrame({"t": pd.to_datetime(data["unix_seconds"], unit="s", utc=True), "p": data["price"]})
+            h["date"] = h["t"].dt.tz_convert("Europe/Berlin").dt.tz_localize(None).dt.normalize()
+            morceaux.append(h.groupby("date", as_index=False)["p"].mean().rename(columns={"p": "valeur"}))
+    if not morceaux:
+        raise SourceError("Energy-Charts : aucune donnée de prix renvoyée")
+    return _serie(pd.concat(morceaux, ignore_index=True), "date", "valeur")
+
+
 def charger_signal(signal: str, debut: str = DEBUT_DEFAUT, tickers: dict | None = None) -> pd.DataFrame:
-    """Série brute (date, valeur) d'un signal du catalogue. `tickers` : cours de fournisseurs (bourse_<clé>)."""
+    """Série brute (date, valeur) d'un signal du catalogue. `tickers` : cours de fournisseurs (bourse_<clé>).
+    chute_<clé> = même cours que bourse_<clé>, mesuré sur 5 séances au lieu de 20."""
     tickers = {**TICKERS, **(tickers or {})}
+    if signal.startswith("chute_"):
+        return charger_signal("bourse_" + signal.split("_", 1)[1], debut, tickers)
+    if signal == "electricite_DE":
+        try:
+            return electricite("DE", max(debut, "2015-01-01"))
+        except SourceError as e:
+            chemin = manual_dir() / "electricite_DE.csv"
+            if not chemin.exists():
+                raise SourceError(f"{e} ; repli : fichier manuel absent : {chemin} (source : {MANUELS[signal]})") from e
+            return lire_csv_manuel(chemin)
     if signal.startswith("bourse_"):
         cle = signal.split("_", 1)[1]
         chemin = manual_dir() / f"bourse_{cle}.csv"

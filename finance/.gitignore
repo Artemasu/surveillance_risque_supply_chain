@@ -1,0 +1,14 @@
+# Environnement et caches Python
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# Secrets (clés API)
+.env
+
+# Données téléchargées ou recalculables
+data/cache/
+data/finance.db
+data/finance.tmp
+data/mise_a_jour.log
+data/planification.log

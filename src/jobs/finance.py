@@ -130,6 +130,8 @@ def import_notebook(folder: Path) -> dict:
     out = {}
     brut = pd.read_csv(sorties / "finance_brut.csv", parse_dates=["date"])
     series = {sig: g[["date", "valeur"]].sort_values("date").reset_index(drop=True) for sig, g in brut.groupby("signal")}
+    for sig in [s for s in series if s.startswith("bourse_")]:          # chute sur 5 séances : même cours
+        series.setdefault("chute_" + sig.split("_", 1)[1], series[sig])
     out["valeurs"] = store_series(series)
     out["signaux"] = len(series)
     f = sorties / "finance_fournisseurs.csv"
@@ -146,7 +148,9 @@ def import_notebook(folder: Path) -> dict:
                            "produit": meta["produit"], "ticker": meta["ticker"], "siren": meta["siren"],
                            "date": None, "en_alerte": str(r["en_alerte"]).lower() == "true",
                            "alertes": [a for a in str(r.get("alertes") or "").split(";") if a.strip()],
-                           "bourse": None if r.get("bourse_20j_%") is None else {"variation_20j_%": float(r["bourse_20j_%"])},
+                           "bourse": None if r.get("bourse_20j_%") is None else {
+                               "variation_20j_%": float(r["bourse_20j_%"]),
+                               **({} if r.get("bourse_5j_%") is None else {"variation_5j_%": float(r["bourse_5j_%"])})},
                            "proprietaires": [] if r.get("maisons_meres") in (None, "-") else
                            [{"type": "ultime", "nom": n.strip(), "lei": None} for n in str(r["maisons_meres"]).split(",")],
                            "sanctions_count": int(r.get("sanctions") or 0), "sanctions": [],

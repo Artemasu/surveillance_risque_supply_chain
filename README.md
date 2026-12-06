@@ -33,7 +33,7 @@ python -m spacy download xx_ent_wiki_sm      # facultatif : sans lui, l'agent m�
 
 python -m src.jobs import-notebooks          # base unifiée data/aegis.duckdb depuis les sorties des notebooks Météo et Finance
 uvicorn src.api.main:app --port 8000         # terminal 1 : API, documentation sur http://localhost:8000/docs
-pytest                                       # 168 tests
+pytest                                       # 220 tests
 
 # Pour lancer l'interface fonctionnelle :
 # Terminal 1
@@ -54,7 +54,7 @@ agents rattachés aux nœuds, historique de chaque exécution). Les agents mét�
 chaque site ou signal quand ils sont calibrés, sinon les seuils fixes d'origine.
 
 ```bash
-python -m src.jobs import-notebooks                                  # sans réseau : 10 sites météo, 17 signaux, 8 fournisseurs
+python -m src.jobs import-notebooks                                  # sans réseau : 10 sites météo, 23 signaux, 8 fournisseurs
 python -m src.jobs calibrate-meteo --topology topologies/semis_reels.yaml   # réseau : ERA5 2010 -> aujourd'hui des hubs non calibrés
 python -m src.jobs forecast-meteo                                    # réseau : prévisions 16 jours des sites calibrés
 python -m src.jobs ingest-finance                                    # réseau : signaux, fiches fournisseurs, règles
@@ -63,8 +63,14 @@ python -m src.jobs status
 
 Topologies : `data/topology.yaml` relie ses ports et fournisseurs fictifs aux sites et entreprises réels (sections
 `weather_sites`, `market_signals`, `suppliers`) ; `data/topologies/semis_reels.yaml` est la chaîne réelle du cas
-d'étude (sites et entreprises réels, liens illustratifs). Carbone EU ETS et électricité allemande : déposer
-`data/manuel/carbone_eua.csv` et `data/manuel/electricite_DE.csv` (colonnes date, valeur).
+d'étude (sites et entreprises réels, liens illustratifs). Carbone EU ETS : déposer `data/manuel/carbone_eua.csv`
+(colonnes date, valeur). Électricité allemande : API Energy-Charts (Fraunhofer ISE), repli `data/manuel/electricite_DE.csv`.
+
+Le dossier de travail du volet Finance est `finance/`, à la racine : notebook, base SQLite, agent LLM et mise à jour
+quotidienne (`finance/README.md`, `finance/LLM_README.md`). `import-notebooks` lit `finance/sorties/` quand il existe,
+sinon la copie de `surveillance_risque_supply_chain-main/` (`--dir-finance` pour un autre dossier). Chaque action
+cotée est suivie sur 20 séances (`bourse_<clé>`) et sur 5 séances (`chute_<clé>`) : la chute de Wingtech des 13 et
+14/10/2025 n'est visible que sur 5 séances, et le scénario `nexperia_2025` la rejoue avec le cours réel.
 
 ### Interface web React (recommandée)
 
@@ -544,6 +550,7 @@ pytest tests/test_agents.py -k llm
 | `test_live_sources.py` | cache GDELT, repli Google News, période de repos, flux de rechange |
 | `test_sectors.py` | générateur de configuration, scénario pharmacie, changement de topologie, figures |
 | `test_final_adjustments.py` | rattachement élargi, topologie en live, barre latérale persistante, remise à zéro du copilot |
+| `test_finance_agent.py` | chute sur 5 séances (Wingtech le 14/10/2025), électricité Energy-Charts, replay Nexperia, base et agent LLM du dossier `finance/`, mise à jour quotidienne |
 
 Les tests n'appellent ni Internet ni Ollama : les réponses de GDELT, d'Open-Meteo et du LLM sont simulées.
 

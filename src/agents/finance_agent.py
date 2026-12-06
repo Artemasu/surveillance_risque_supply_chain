@@ -234,6 +234,18 @@ class FinanceAgent(BaseAgent):
             ent = [EntityRef(id=f"NODE:{nid}", name=self.node_names.get(nid, nid), role="touché")]
             day = f.get("date") or date.today().isoformat()
             b = f.get("bourse") or {}
+            if b.get("chute_rapide") and not b.get("en_alerte"):
+                events.append(NormalizedEvent(
+                    event=EventInfo(id=f"fin_chute_{f['cle']}_{b['date_valeur']}", type="difficulte_financiere",
+                                    label=f"{f['fournisseur']} : action {b['variation_5j_%']:+.0f} % en 5 séances (seuil {b['seuil_5j']:+.0f} %)"),
+                    date=b["date_valeur"], location=Location(name=f.get("pays")), entities=ent,
+                    finance=FinanceBlock(instrument=f"chute_{f['cle']}", name=f"Chute rapide : {f['fournisseur']}", date=b["date_valeur"],
+                                         close=b.get("cours"), provider="yfinance", source_id=b.get("source_id") or f"yfinance:{f['cle']}:{b['date_valeur']}",
+                                         kind="bourse", family="fournisseurs", indicator=b["variation_5j_%"], measure="variation_%",
+                                         horizon=5, threshold=b.get("seuil_5j"), rank=b.get("rang_5j"), unit="%",
+                                         impact=f"{f['produit']} : choc brutal sur le fournisseur (sanction, saisie, faillite)"),
+                    donnees_manquantes=["media", "weather"],
+                    meta=EventMeta(agent="finance", confidence=0.75, extractor="seuils_calibres", detail="chute rapide de l'action")))
             if b.get("en_alerte"):
                 events.append(NormalizedEvent(
                     event=EventInfo(id=f"fin_bourse_{f['cle']}_{b['date_valeur']}", type="difficulte_financiere",
