@@ -97,7 +97,7 @@ const DEFAULT_BASE = ["brent", "gaz_europe", "cuivre", "gscpi", "eur_usd"];
 function Base100() {
   const { data } = useAsync(() => dataApi.base100("2019-01-01"), []);
   const [picked, setPicked] = useState<string[]>(DEFAULT_BASE);
-  const all = (data?.signals ?? []).filter((s) => !s.startsWith("bourse_") && s !== "gscpi");
+  const all = (data?.signals ?? []).filter((s) => !s.startsWith("bourse_") && !s.startsWith("chute_") && s !== "gscpi");
   const shown = picked.filter((p) => all.includes(p)).slice(0, 5);
   // Couleur attachée au signal (ordre du catalogue), jamais à sa position dans la sélection
   const colorOf = (s: string) => SERIES[all.indexOf(s) % SERIES.length];
@@ -180,6 +180,7 @@ function SupplierDrawer({ cle, onClose }: { cle: string; onClose: () => void }) 
                 </ResponsiveContainer>
               </div>
               {data.bourse && <div className="tnum text-ink-soft">Variation sur 20 séances : <b>{signed(data.bourse["variation_20j_%"])} %</b>{data.bourse.seuil != null ? ` (seuil ${signed(data.bourse.seuil)} %)` : ""}</div>}
+              {data.bourse?.["variation_5j_%"] != null && <div className="tnum text-ink-soft">Variation sur 5 séances : <b>{signed(data.bourse["variation_5j_%"])} %</b>{data.bourse.seuil_5j != null ? ` (seuil ${signed(data.bourse.seuil_5j)} %)` : ""}</div>}
             </div>
           )}
           <div>
@@ -227,7 +228,7 @@ function Suppliers({ rows, onOpen }: { rows: FinSupplier[]; onOpen: (c: string) 
         {rows.map((s) => (
           <tr key={s.cle} onClick={() => onOpen(s.cle)} className="cursor-pointer border-t border-line hover:bg-slate-50">
             <td className="py-2"><div className="font-bold">{s.nom}</div><div className="text-[11px] text-ink-mute">{s.pays} · {s.produit}</div></td>
-            <td className="tnum" style={{ color: s.bourse?.en_alerte ? STATUS.critical : undefined }}>{s.bourse ? `${signed(s.bourse["variation_20j_%"])} %` : "non coté"}</td>
+            <td className="tnum" style={{ color: s.bourse?.en_alerte || s.bourse?.chute_rapide ? STATUS.critical : undefined }}>{s.bourse ? `${signed(s.bourse["variation_20j_%"])} %` : "non coté"}</td>
             <td className="text-[11.5px]">{s.proprietaires.map((p) => p.nom).join(", ") || "—"}</td>
             <td className="tnum text-center font-semibold" style={{ color: s.sanctions ? STATUS.critical : undefined }}>{s.sanctions || "—"}</td>
             <td className="text-[11.5px] text-ink-soft">{s.node_name ?? "—"}</td>

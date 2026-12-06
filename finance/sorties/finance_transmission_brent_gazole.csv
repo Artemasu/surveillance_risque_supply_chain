@@ -1,0 +1,9 @@
+pays,decalage_semaines,correlation
+BE,1,0.389
+DE,0,0.362
+ES,1,0.592
+EU,1,0.538
+FR,1,0.512
+IT,1,0.443
+NL,1,0.455
+PL,1,0.276

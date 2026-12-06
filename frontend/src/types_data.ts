@@ -118,7 +118,8 @@ export interface FinSupplier {
   pays: string;
   en_alerte: boolean;
   alertes: string[];
-  bourse: { "variation_20j_%": number; seuil?: number | null; en_alerte?: boolean; rang?: number | null; date_valeur?: string } | null;
+  bourse: { "variation_20j_%": number; seuil?: number | null; en_alerte?: boolean; rang?: number | null; date_valeur?: string;
+            "variation_5j_%"?: number | null; seuil_5j?: number | null; chute_rapide?: boolean } | null;
   proprietaires: { type: string; nom: string; lei?: string | null; source?: string }[];
   sanctions: number;
   procedures: number;

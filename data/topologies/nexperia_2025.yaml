@@ -58,7 +58,10 @@ gazetteer:
   - {name: Mexico,      aliases: ["Mexique", "México"],                     lat: 23.63, lon: -102.55, kind: pays}
 
 market_watch: []
-market_signals: []
+# Bourse de Wingtech (volet Finance) : baisse sur 20 séances et chute sur 5 séances, seuils calibrés sur 2010-2020.
+market_signals:
+  - {signal: bourse_wingtech, nodes: [sup_wingtech]}
+  - {signal: chute_wingtech,  nodes: [sup_wingtech]}
 
 suppliers:
   - {node: sup_nexperia_eu, proxy: nexperia}
