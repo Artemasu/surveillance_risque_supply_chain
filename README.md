@@ -19,6 +19,12 @@ Sommaire : [Démarrage](#démarrage-rapide) · [Architecture](#architecture) · 
 
 ## Démarrage rapide
 
+**En un double-clic (Windows)** : `lancer.bat` démarre l'API et l'interface, puis ouvre http://localhost:5173.
+`arreter.bat` les arrête. Le lanceur utilise l'environnement conda `supplychain` s'il existe, sinon le `python` du PATH,
+et installe les dépendances de l'interface au premier lancement.
+
+Installation et lancement à la main :
+
 ```bash
 python -m venv .venv
 .venv\Scripts\activate            # Windows   (Linux / macOS : source .venv/bin/activate)
