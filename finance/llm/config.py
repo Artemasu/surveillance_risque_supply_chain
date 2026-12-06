@@ -75,5 +75,7 @@ def charger_config(fournisseur: str | None = None, modele: str | None = None) ->
         raise ValueError(f"Pour « {nom} », renseignez LLM_URL et LLM_MODELE dans le fichier .env.")
     if f["variable_cle"] and not cle:
         raise ValueError(f"Clé manquante pour « {nom} » : ajoutez {f['variable_cle']}=... dans le fichier .env.")
+    # un modèle local doit d'abord se charger en mémoire : la première réponse peut dépasser 2 minutes
+    delai = int(os.environ.get("LLM_DELAI_S", 600 if nom == "ollama" else 120))
     return ConfigLLM(nom, f["protocole"], url.rstrip("/"), modele, cle,
-                     temperature=float(os.environ.get("LLM_TEMPERATURE", 0.1)))
+                     temperature=float(os.environ.get("LLM_TEMPERATURE", 0.1)), delai_s=delai)

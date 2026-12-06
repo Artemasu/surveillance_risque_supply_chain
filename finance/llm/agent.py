@@ -23,7 +23,7 @@ from .config import charger_config
 from .fournisseurs import Fournisseur, creer_fournisseur
 
 DOSSIER_PROMPTS = Path(__file__).parent / "prompts"
-OUTILS_FINANCE = ["situation_marches", "lister_alertes", "fiche_fournisseur", "lister_regles", "executer_sql", "decrire_base"]
+OUTILS_FINANCE = ["situation_marches", "lister_alertes", "lister_fournisseurs", "fiche_fournisseur", "lister_regles", "executer_sql", "decrire_base"]
 
 
 class Agent:
@@ -82,4 +82,7 @@ def prompt_finance() -> str:
 
 def creer_agent_finance(fournisseur: str | None = None, modele: str | None = None, journal: bool = False) -> Agent:
     config = charger_config(fournisseur, modele)
-    return Agent("finance", prompt_finance(), OUTILS_FINANCE, creer_fournisseur(config), journal=journal)
+    prompt = prompt_finance()
+    if config.modele.lower().startswith("qwen3"):
+        prompt += "\n/no_think"      # Qwen3 sans raisonnement affiché : réponses bien plus rapides sur un ordinateur portable
+    return Agent("finance", prompt, OUTILS_FINANCE, creer_fournisseur(config), journal=journal)

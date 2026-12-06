@@ -167,6 +167,29 @@ def lister_alertes(signal=None, famille=None, debut=None, fin=None):
     return resultat
 
 
+@outil("lister_fournisseurs",
+       "Vue d'ensemble de tous les fournisseurs suivis en un seul appel : en alerte ou non, raisons de l'alerte, "
+       "variation de l'action sur 20 et 5 séances, sanctions, procédures collectives. À utiliser pour toute question "
+       "sur plusieurs fournisseurs (lesquels sont en alerte, lequel baisse le plus...).",
+       {"en_alerte_seulement": {"type": "boolean", "description": "true pour ne garder que les fournisseurs en alerte"}})
+def lister_fournisseurs(en_alerte_seulement=False):
+    filtre = " WHERE en_alerte = 1" if en_alerte_seulement in (True, "true", "True", 1, "1") else ""
+    resultat = _lire("SELECT cle, fournisseur, pays, produit, en_alerte, alertes, bourse_20j_pct, bourse_5j_pct, "
+                     "maisons_meres, sanctions, procedures_collectives, donnees_manquantes FROM fournisseurs"
+                     + filtre + " ORDER BY en_alerte DESC, cle")
+    resultat["nb_en_alerte"] = sum(1 for ligne in resultat["lignes"] if ligne[4])
+
+    def variation(v):
+        return "non coté" if v is None else f"{v:+.1f} %"
+    # une phrase toute faite par fournisseur : un petit modèle la recopie sans mélanger les colonnes
+    resultat["resume"] = [
+        f"{l[1]} ({l[2]}, {l[3]}) : {'EN ALERTE — ' + l[5] if l[4] else 'normal'} ; "
+        f"action sur 20 séances {variation(l[6])}, sur 5 séances {variation(l[7])}"
+        + (f" ; maison mère {l[8]}" if l[8] and l[8] != "-" else "")
+        for l in resultat["lignes"]]
+    return resultat
+
+
 @outil("fiche_fournisseur",
        "Fiche d'un fournisseur suivi : pays, produit, maisons mères, sanctions (sur lui ou sa maison mère), "
        "procédures collectives, raisons de l'alerte, dernière variation de l'action sur 20 et 5 séances, ses "

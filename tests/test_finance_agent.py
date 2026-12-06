@@ -143,6 +143,8 @@ def test_finance_llm_tools(finance_mod):
     assert fiche["fournisseur"]["cle"] == "nexperia" and fiche["fournisseur"]["en_alerte"] == 1
     assert any("Entity List" in r[4] for r in fiche["regles_qui_le_citent"]["lignes"]), "règle visant la maison mère"
     assert "erreur" in outils.executer("fiche_fournisseur", {"fournisseur": "Apple"})
+    en_alerte = outils.executer("lister_fournisseurs", {"en_alerte_seulement": True})
+    assert en_alerte["nb_en_alerte"] == en_alerte["nb_lignes"] >= 1 and {l[0] for l in en_alerte["lignes"]} >= {"nexperia"}
 
 
 @avec_sorties

@@ -12,3 +12,7 @@ data/finance.db
 data/finance.tmp
 data/mise_a_jour.log
 data/planification.log
+
+# Fichiers du Finder (macOS)
+.DS_Store
+.env.*

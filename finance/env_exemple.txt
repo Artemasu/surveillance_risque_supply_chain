@@ -6,6 +6,9 @@ LLM_FOURNISSEUR=ollama
 # Modèle (facultatif : sinon celui par défaut du fournisseur, voir llm/config.py)
 # LLM_MODELE=qwen3:8b
 
+# Délai maximal d'une réponse en secondes (défaut : 600 pour Ollama, 120 sinon)
+# LLM_DELAI_S=600
+
 # Clé API du fournisseur choisi (inutile pour Ollama)
 # MISTRAL_API_KEY=
 # ANTHROPIC_API_KEY=
