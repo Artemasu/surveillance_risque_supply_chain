@@ -237,15 +237,24 @@ class OntologyEngine:
         return [n for n in self.nodes.values() if n.weather_watch and n.lat is not None]
 
     def weather_site_config(self) -> dict[str, dict]:
-        """Par hub surveillé : indicateurs pertinents et fleuve (YAML `weather_sites`, sinon valeurs par défaut)."""
+        """Par hub surveillé : indicateurs pertinents, fleuve et climat.
+
+        Indicateurs : ceux du YAML `weather_sites` (choix métier, prioritaire), sinon les valeurs par défaut du
+        type de nœud ajustées au climat. Climat : `weather_sites[].climat`, sinon la carte de Köppen-Geiger si elle
+        est disponible (src/connectors/koppen.py), sinon inconnu."""
         from src.analytics.weather_indicators import default_indicators
+        from src.connectors.koppen import classe_climatique
         out = {}
         for n in self.weather_hubs():
             cfg = self.weather_sites.get(n.id, {})
             fluvial = bool(cfg.get("fluvial", False))
+            climat = cfg.get("climat")
+            if not climat and n.lat is not None and n.lon is not None:
+                climat = (classe_climatique(n.lat, n.lon) or {}).get("classe")
             out[n.id] = {"node": n.id, "site": cfg.get("site") or n.id, "name": n.name, "lat": n.lat, "lon": n.lon, "type": n.type, "country": n.country,
-                         "fluvial": fluvial, "role": cfg.get("role") or n.type,
-                         "indicators": cfg.get("indicators") or default_indicators(n.type, fluvial)}
+                         "fluvial": fluvial, "role": cfg.get("role") or n.type, "climat": climat,
+                         "indicators": cfg.get("indicators") or default_indicators(n.type, fluvial, climat),
+                         "indicators_source": "topologie" if cfg.get("indicators") else "défaut type + climat"}
         return out
 
     def nodes_for_inputs(self, inputs: Iterable[str]) -> list[str]:

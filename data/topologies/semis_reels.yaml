@@ -97,19 +97,22 @@ gazetteer:
 market_watch: []
 
 # Sites calibrés par le notebook météo, avec leurs indicateurs pertinents (choix métier du notebook)
+# weather_sites : un site météo par point surveillé. Le notebook météo lit cette liste (src/analytics/sites_meteo.py).
+#   label, pays : nom affiché ; le 1er nœud d'un site donne ses coordonnées (port de Kaohsiung, port de Hambourg).
+#   climat : classe de Köppen-Geiger (carte Beck et al. 2023, 1 km) ; sans `indicators`, elle ajuste les indicateurs par défaut.
 weather_sites:
-  - {node: rm_quartz_sp,      site: spruce_pine, indicators: [pluie_3j, rafales, neige, crue], fluvial: true, role: "Mines de quartz haute pureté"}
-  - {node: sup_fab_austin,    site: austin,      indicators: [gel, chaleur, pluie_3j, crue], fluvial: true, role: "Usines de semi-conducteurs"}
-  - {node: port_savannah,     site: savannah,    indicators: [rafales, pluie_3j], role: "Port à conteneurs"}
-  - {node: hub_kaub,          site: kaub_rhin,   indicators: [basses_eaux, crue], fluvial: true, role: "Goulet de la navigation sur le Rhin"}
-  - {node: port_rotterdam_r,  site: rotterdam,   indicators: [rafales, neige], role: "Premier port européen"}
-  - {node: port_hamburg_r,    site: hambourg,    indicators: [rafales, neige, crue, basses_eaux], fluvial: true, role: "Port"}
-  - {node: sup_nexperia,      site: hambourg,    indicators: [rafales, neige, crue, basses_eaux], fluvial: true, role: "Usine de semi-conducteurs"}
-  - {node: sup_ayutthaya,     site: ayutthaya,   indicators: [pluie_90j, crue], fluvial: true, role: "Zones industrielles (électronique, auto)"}
-  - {node: sup_fab_kaohsiung, site: kaohsiung,   indicators: [rafales, pluie_3j], role: "Fonderies"}
-  - {node: port_kaohsiung_r,  site: kaohsiung,   indicators: [rafales, pluie_3j], role: "Port"}
-  - {node: port_shanghai_r,   site: shanghai,    indicators: [rafales, pluie_3j], role: "Port de Yangshan"}
-  - {node: sup_dongguan,      site: dongguan,    indicators: [pluie_3j, rafales], role: "Usines d'électronique"}
+  - {node: rm_quartz_sp,      site: spruce_pine, indicators: [pluie_3j, rafales, neige, crue], fluvial: true, role: "Mines de quartz haute pureté", label: "Spruce Pine", pays: "États-Unis", climat: Cfa}
+  - {node: sup_fab_austin,    site: austin,      indicators: [gel, chaleur, pluie_3j, crue], fluvial: true, role: "Usines de semi-conducteurs", label: "Austin", pays: "États-Unis", climat: Cfa}
+  - {node: port_savannah,     site: savannah,    indicators: [rafales, pluie_3j], role: "Port à conteneurs", label: "Savannah", pays: "États-Unis", climat: Cfa}
+  - {node: hub_kaub,          site: kaub_rhin,   indicators: [basses_eaux, crue], fluvial: true, role: "Goulet de la navigation sur le Rhin", label: "Kaub (Rhin)", pays: "Allemagne", climat: Cfb}
+  - {node: port_rotterdam_r,  site: rotterdam,   indicators: [rafales, neige], role: "Premier port européen", label: "Rotterdam", pays: "Pays-Bas", climat: Cfb}
+  - {node: port_hamburg_r,    site: hambourg,    indicators: [rafales, neige, crue, basses_eaux], fluvial: true, role: "Port", label: "Hambourg", pays: "Allemagne", climat: Cfb}
+  - {node: sup_nexperia,      site: hambourg,    indicators: [rafales, neige, crue, basses_eaux], fluvial: true, role: "Usine de semi-conducteurs", label: "Hambourg", pays: "Allemagne", climat: Cfb}
+  - {node: sup_ayutthaya,     site: ayutthaya,   indicators: [pluie_90j, crue], fluvial: true, role: "Zones industrielles (électronique, auto)", label: "Ayutthaya", pays: "Thaïlande", climat: Aw}
+  - {node: port_kaohsiung_r,  site: kaohsiung,   indicators: [rafales, pluie_3j], role: "Port", label: "Kaohsiung", pays: "Taïwan", climat: Aw}
+  - {node: sup_fab_kaohsiung, site: kaohsiung,   indicators: [rafales, pluie_3j], role: "Fonderies", label: "Kaohsiung", pays: "Taïwan", climat: Aw}
+  - {node: port_shanghai_r,   site: shanghai,    indicators: [rafales, pluie_3j], role: "Port de Yangshan", label: "Shanghai", pays: "Chine", climat: Cfa}
+  - {node: sup_dongguan,      site: dongguan,    indicators: [pluie_3j, rafales], role: "Usines d'électronique", label: "Dongguan", pays: "Chine", climat: Cwa}
 
 market_signals:
   - {signal: gaz_europe, nodes: [rm_zinc_nyrstar]}          # cas validé : gaz -> arrêt de la fonderie de Budel (2022)

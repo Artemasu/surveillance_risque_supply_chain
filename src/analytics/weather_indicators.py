@@ -43,8 +43,39 @@ RIVER_INDICATORS = ["crue", "basses_eaux"]
 GRID_P = np.unique(np.concatenate([np.linspace(0, 0.02, 41), np.linspace(0.02, 0.98, 97), np.linspace(0.98, 1, 81)]))
 
 
-def default_indicators(node_type: str, fluvial: bool = False) -> list[str]:
-    return list(DEFAULTS_BY_TYPE.get(node_type, ["pluie_3j", "rafales"])) + (RIVER_INDICATORS if fluvial else [])
+def default_indicators(node_type: str, fluvial: bool = False, climat: Optional[str] = None) -> list[str]:
+    """Indicateurs par défaut d'un site : selon le type de nœud, ajustés au climat (classe de Köppen-Geiger).
+
+    Utilisés quand la topologie ne fixe pas `indicators` pour le site (choix manuel, toujours prioritaire)."""
+    base = list(DEFAULTS_BY_TYPE.get(node_type, ["pluie_3j", "rafales"])) + (RIVER_INDICATORS if fluvial else [])
+    return adapter_au_climat(base, node_type, climat)
+
+
+# Règles climatiques. Le seuil de chaque indicateur est déjà propre au site (quantile 99 % de SA série) : le climat
+# ne sert donc pas à fixer des seuils, seulement à retirer un aléa impossible et à ajouter un aléa typique.
+#   A  (tropical)              : ni neige ni gel ; les sites industriels ajoutent la pluie sur 90 jours
+#                                (inondations lentes de mousson, ex. Ayutthaya 2011)
+#   BWh, BSh (aride chaud)     : pas de neige
+#   D, E (continental, polaire) : neige et gel pour tous les types de site
+#   C, autres B, inconnu       : valeurs par type inchangées (une neige rare paralyse justement un climat doux)
+SITES_INDUSTRIELS = {"usine", "fournisseur", "matiere_premiere"}
+
+
+def adapter_au_climat(indicators: Iterable[str], node_type: str, climat: Optional[str]) -> list[str]:
+    out = list(dict.fromkeys(indicators))
+    k = (climat or "").strip()
+    if not k:
+        return out
+    retirer, ajouter = set(), []
+    if k[0] == "A":
+        retirer |= {"neige", "gel"}
+        if node_type in SITES_INDUSTRIELS:
+            ajouter.append("pluie_90j")
+    elif k[:3] in {"BWh", "BSh"}:
+        retirer.add("neige")
+    elif k[0] in "DE":
+        ajouter += ["neige", "gel"]
+    return [i for i in out if i not in retirer] + [i for i in ajouter if i not in out]
 
 
 def add_indicators(df: pd.DataFrame) -> pd.DataFrame:

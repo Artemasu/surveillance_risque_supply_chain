@@ -138,10 +138,10 @@ def calibrate_topology(engine, topology: str, debut: str = DEBUT, force: bool = 
                 river = om.trouver_fleuve(w["lat"], w["lon"])
                 if river.get("plausible"):
                     hist = hist.merge(om.debit(river["lat_debit"], river["lon_debit"], debut, fin), on="date", how="left")
-            climat = classe_climatique(w["lat"], w["lon"])
+            climat = w.get("climat") or (classe_climatique(w["lat"], w["lon"]) or {}).get("classe")
             site = {"site": site_id, "name": w["name"], "country": w["country"], "lat": w["lat"], "lon": w["lon"],
                     "role": w["role"], "fluvial": w["fluvial"], "indicators": w["indicators"], "node_id": nid,
-                    "climat": (climat or {}).get("classe")}
+                    "climat": climat}
             cal = store_site(site, hist, origin="calibration", topology=topology, river=river)
             info.update(statut="✓", indicateurs=", ".join(f"{k} {c.seuil:g}" for k, c in cal.indicators.items()))
         except SourceError as e:
