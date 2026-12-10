@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { Banknote, CloudSun, Database, History, LayoutDashboard, Loader2, Network, Play, PlugZap } from "lucide-react";
+import { Banknote, Briefcase, CloudSun, Database, History, LayoutDashboard, Loader2, Network, Play, PlugZap } from "lucide-react";
 import { API_URL } from "./api";
 import ChainView from "./components/ChainView";
 import Companion from "./components/Companion";
@@ -13,6 +13,7 @@ const WeatherPage = lazy(() => import("./components/WeatherPage"));
 const FinancePage = lazy(() => import("./components/FinancePage"));
 const HistoryPage = lazy(() => import("./components/HistoryPage"));
 const DatabasePage = lazy(() => import("./components/DatabasePage"));
+const ClientsPage = lazy(() => import("./components/admin/ClientsPage"));
 const PageLoading = () => <div className="card p-8 text-center text-sm text-ink-mute">Chargement…</div>;
 import { AgentBadge, Segmented } from "./components/ui";
 import { session } from "./session";
@@ -106,13 +107,15 @@ function DevApp() {
                   { value: "history", label: "Historique", icon: History },
                   // explorateur de toute la base : réservé aux comptes équipe
                   ...(profil?.role === "equipe" ? [{ value: "database" as const, label: "Base & Graphe", icon: Database }] : []),
+                  // back-office commercial : réservé aux comptes équipe
+                  ...(profil?.role === "equipe" ? [{ value: "clients" as const, label: "Clients", icon: Briefcase }] : []),
                 ]}
               />
             </div>
             <AnimatePresence mode="wait">
               <motion.div key={view} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.22 }}>
                 <Suspense fallback={<PageLoading />}>
-                  {view === "weather" ? <WeatherPage /> : view === "finance" ? <FinancePage /> : view === "history" ? <HistoryPage /> : view === "database" ? <DatabasePage />
+                  {view === "weather" ? <WeatherPage /> : view === "finance" ? <FinancePage /> : view === "history" ? <HistoryPage /> : view === "database" ? <DatabasePage /> : view === "clients" ? <ClientsPage />
                     : !run || !state ? <Welcome /> : view === "dashboard" ? <Dashboard /> : <ChainView />}
                 </Suspense>
               </motion.div>

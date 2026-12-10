@@ -10,6 +10,7 @@ from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
+from src.api.routes_admin import router as admin_router
 from src.api.routes_auth import ProtectionMiddleware, router as auth_router
 from src.api.routes_chaines import router as chaines_router
 from src.api.routes_clients import router as clients_router
@@ -140,6 +141,7 @@ def create_app(service: Optional[SupplyChainService] = None) -> FastAPI:
     app.include_router(clients_router)       # inscription des clients et droits RGPD
     app.include_router(chaines_router)       # réglages : entreprises et édition de leur chaîne
     app.include_router(auth_router)          # connexion
+    app.include_router(admin_router)         # back-office commercial (comptes équipe)
     return app
 
 

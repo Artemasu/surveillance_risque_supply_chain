@@ -273,7 +273,8 @@ class Registre:
         nom = f"{PREFIXE}{client_id}"
         return {"fiche": self.dossier_fiches / f"{client_id}.json",
                 "topologie": self.data_dir / "topologies" / f"{nom}.yaml",
-                "scenario": self.data_dir / "replay_scenarios" / f"{nom}_modele.json"}
+                "scenario": self.data_dir / "replay_scenarios" / f"{nom}_modele.json",
+                "suivi": self.dossier_fiches / "suivi" / f"{client_id}.json"}      # suivi commercial (src/crm.py)
 
     def inscrire(self, ins: Inscription, geocoder: Callable[[str, str], dict]) -> InscriptionResultat:
         if email_utilise(ins.contact.email, self.data_dir):
@@ -325,10 +326,11 @@ class Registre:
         fiche = json.loads(c["fiche"].read_text(encoding="utf-8"))
         fiche.pop("authentification", None)                  # l'empreinte du mot de passe n'est jamais exportée
         return {"fiche": fiche,
-                "topologie": c["topologie"].read_text(encoding="utf-8") if c["topologie"].exists() else None}
+                "topologie": c["topologie"].read_text(encoding="utf-8") if c["topologie"].exists() else None,
+                "suivi_commercial": json.loads(c["suivi"].read_text(encoding="utf-8")) if c["suivi"].exists() else None}
 
     def supprimer(self, client_id: str) -> list[str]:
-        """Droit à l'effacement : fiche, topologie et scénario."""
+        """Droit à l'effacement : fiche, topologie, scénario et suivi commercial."""
         supprimes = []
         for chemin in self._chemins(client_id).values():
             if chemin.exists():

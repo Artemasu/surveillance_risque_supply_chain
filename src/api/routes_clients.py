@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from fastapi import APIRouter, HTTPException, Request
 
+from src.crm import Clientele
 from src.onboarding import (DUREE_CONSERVATION_JOURS, NOTICE_VERSION, Inscription, InscriptionResultat, Registre,
                             gabarits)
 
@@ -39,9 +40,14 @@ def parametres() -> dict:
 def inscription(ins: Inscription, request: Request) -> InscriptionResultat:
     """Crée l'espace d'un client : fiche de contact, topologie de sa chaîne et scénario modèle."""
     try:
-        return _registre(request).inscrire(ins, _geocoder)
+        resultat = _registre(request).inscrire(ins, _geocoder)
     except ValueError as e:                        # lieu introuvable ou chaîne incohérente (cycle, parts)
         raise HTTPException(status_code=422, detail=str(e))
+    try:                                           # prospect déjà suivi par l'équipe : son suivi passe sur l'espace
+        Clientele(request.app.state.service.data_dir).rattacher_inscription(resultat.client_id, ins.contact.email)
+    except (OSError, ValueError, KeyError):
+        pass
+    return resultat
 
 
 def _autoriser(request: Request, client_id: str) -> None:

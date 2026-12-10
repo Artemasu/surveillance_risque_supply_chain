@@ -99,7 +99,7 @@ def scenario_autorise(session: Optional[dict], scenario_id: Optional[str]) -> bo
 
 # Routes qui montrent la dernière analyse : un client n'y accède que si elle porte sur une chaîne qu'il peut voir.
 ROUTES_ETAT = ("/graph", "/alerts", "/events", "/chat")
-ROUTES_EQUIPE = ("/database", "/jobs")          # explorateur de toute la base, collectes : comptes équipe
+ROUTES_EQUIPE = ("/database", "/jobs", "/admin")   # explorateur de la base, collectes, back-office : comptes équipe
 
 
 # --------------------------------------------------------------------------- mots de passe
@@ -205,6 +205,15 @@ def connecter(email: str, mdp: str, data_dir: Optional[Path] = None) -> tuple[st
         essais.append(maintenant)
         raise PermissionError("adresse e-mail ou mot de passe incorrect")
     essais.clear()
+    if compte["role"] == "client":
+        from src.crm import ACCES_FERME, Clientele      # import local : src.crm ne dépend pas de ce module
+        clientele = Clientele(Path(data_dir or settings.data_dir))
+        if clientele.statut(compte["client_id"]) in ACCES_FERME:
+            raise PermissionError("cet espace est suspendu : contactez l'équipe A.E.G.I.S.")
+        try:
+            clientele.noter_connexion(compte["client_id"])   # date de dernière connexion, pour le suivi commercial
+        except (OSError, KeyError, ValueError):
+            pass
     profil = {k: compte[k] for k in ("role", "email", "nom", "topology_ref", "client_id", "societe")}
     return creer_jeton(profil, data_dir), profil
 

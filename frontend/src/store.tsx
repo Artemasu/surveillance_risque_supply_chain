@@ -15,7 +15,7 @@ export const aujourdhui = () => isoJour(new Date());
 export const decalerJour = (iso: string, n: number) => isoJour(new Date(new Date(`${iso}T12:00:00`).getTime() + n * 86400000));
 export const joursEntre = (a: string, b: string) =>
   Math.round((new Date(`${b}T12:00:00`).getTime() - new Date(`${a}T12:00:00`).getTime()) / 86400000) + 1;
-export type View = "dashboard" | "chain" | "weather" | "finance" | "history" | "database";
+export type View = "dashboard" | "chain" | "weather" | "finance" | "history" | "database" | "clients";
 
 export interface ChatMessage extends ChatTurn {
   mode?: string;

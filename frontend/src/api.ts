@@ -4,6 +4,7 @@ import type {
   PipelineRunRequest, PipelineRunResult, Scenario, SimulationResult, Topology, ChaineDoc,
 } from "./types";
 import { session, type Profil } from "./session";
+import type { ClientCrm, ClientDetail, Identite, Suivi, TypeEchange } from "./crm";
 
 export const API_URL: string = (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/$/, "") ?? "http://localhost:8000";
 
@@ -88,4 +89,11 @@ export const api = {
   lieu: (q: string) => http<{ place: string; country: string | null; lat: number; lon: number }>(`/chaines/lieu${qs({ q })}`),
   exportClient: (id: string) => http<Record<string, unknown>>(`/clients/${id}/export`),
   supprimerClient: (id: string) => http<{ supprimes: string[] }>(`/clients/${id}`, { method: "DELETE" }),
+  // Back-office commercial, comptes équipe (src/api/routes_admin.py)
+  crmClients: () => http<ClientCrm[]>("/admin/clients"),
+  crmClient: (id: string) => http<ClientDetail>(`/admin/clients/${id}`),
+  crmCreer: (identite: Identite, suivi?: Partial<Suivi>) => post<ClientDetail>("/admin/clients", { ...identite, suivi: suivi ?? null }),
+  crmEnregistrer: (id: string, suivi: Suivi, identite?: Identite) => put<ClientDetail>(`/admin/clients/${id}`, { ...suivi, identite: identite ?? null }),
+  crmEchange: (id: string, type: Exclude<TypeEchange, "systeme">, texte: string) => post<ClientDetail>(`/admin/clients/${id}/journal`, { type, texte }),
+  crmSupprimerProspect: (id: string) => http<{ supprime: string }>(`/admin/clients/${id}`, { method: "DELETE" }),
 };

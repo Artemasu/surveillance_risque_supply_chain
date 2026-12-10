@@ -1,6 +1,6 @@
 // Barre supérieure de pilotage : mode, scénario + jour (replay) ou topologie (live), LLM local, lancement.
 import { motion } from "framer-motion";
-import { Building2, ChevronDown, Cpu, Download, History, Loader2, LogOut, Play, Radio, RefreshCw, Trash2 } from "lucide-react";
+import { Briefcase, Building2, ChevronDown, Cpu, Download, History, Loader2, LogOut, Play, Radio, RefreshCw, Trash2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { api } from "../api";
 import { session } from "../session";
@@ -9,7 +9,7 @@ import { AGENTS, AGENT_STYLE } from "../theme";
 
 const ARCHIVE = "__archive__";
 import { AGENT_ICON, Segmented } from "./ui";
-import { useUiMode } from "../uiMode";
+import { setUiMode, useUiMode } from "../uiMode";
 import { ModeSwitch } from "./client/lib";
 import Replay from "./client/ReplayBar";
 import { ouvrirReglages } from "./reglages/Reglages";
@@ -63,6 +63,7 @@ function SourceDots() {
 /** Menu du compte : identité, droits RGPD (export, suppression) pour un client, déconnexion. */
 export function Compte() {
   const profil = session.profil();
+  const { setView } = useStore();
   const [ouvert, setOuvert] = useState(false);
   const [confirmer, setConfirmer] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
@@ -112,6 +113,11 @@ export function Compte() {
           <button className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm hover:bg-slate-50" onClick={() => { setOuvert(false); ouvrirReglages(); }}>
             <Building2 size={15} className="text-ink-mute" /> {profil.role === "client" ? "Ma chaîne d'approvisionnement" : "Entreprises et chaînes"}
           </button>
+          {profil.role === "equipe" && (
+            <button className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm hover:bg-slate-50" onClick={() => { setOuvert(false); setUiMode("dev"); setView("clients"); }}>
+              <Briefcase size={15} className="text-ink-mute" /> Gestion des clients
+            </button>
+          )}
           {profil.role === "client" && (
             <>
               <button className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm hover:bg-slate-50" onClick={exporter}>
