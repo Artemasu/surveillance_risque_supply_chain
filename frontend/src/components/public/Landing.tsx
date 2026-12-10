@@ -292,7 +292,7 @@ export default function Landing() {
         <FilSupplyChain>
         {/* Grands mots-clés */}
         <section id="mots" style={{ background: fondu("creme", "nuit") }}>
-          <div className="relative mx-auto max-w-6xl px-4 pt-80 pb-44 sm:px-6 lg:pb-64">
+          <div className="relative mx-auto max-w-6xl px-4 pt-64 pb-36 sm:px-6 lg:pb-52">
             {/* une affirmation courte, puis son explication plus petite et plus légère : deux niveaux au lieu d'un bloc */}
             <div data-fil="phrase" className="max-w-3xl">
               <p className="text-3xl font-semibold leading-tight tracking-tight text-[#0F172A] sm:text-4xl" style={DISPLAY}>
@@ -316,7 +316,7 @@ export default function Landing() {
 
         {/* Étapes */}
         <section id="fonctionnement" className="scroll-mt-20" style={{ background: fondu("blanc", "creme", "canardFonce") }}>
-          <div className="relative mx-auto max-w-6xl px-4 pt-80 pb-80 sm:px-6">
+          <div className="relative mx-auto max-w-6xl px-4 pt-64 pb-64 sm:px-6">
             <Titre sur="Fonctionnement">De votre chaîne <It color={C.canard}>à l'alerte</It>,<br className="hidden sm:block" /> en quatre étapes.</Titre>
             <ol data-fil="etapes" className="mt-16 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
               {ETAPES.map((e, i) => (
@@ -338,7 +338,7 @@ export default function Landing() {
         {defilante ? <DemoDefilante jours={DEMO} fond={C.canardFonce} /> : (
         <section id="demonstration" className="relative scroll-mt-20 overflow-hidden text-white" style={{ background: C.canardFonce }}>
           <div className="pointer-events-none absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full opacity-30 blur-3xl" style={{ background: C.canard }} />
-          <div className="relative mx-auto max-w-6xl px-4 py-44 sm:px-6 lg:py-64">
+          <div className="relative mx-auto max-w-6xl px-4 py-36 sm:px-6 lg:py-52">
             <div className="grid gap-8 lg:grid-cols-2 lg:items-end">
               <Titre sur="Démonstration" clair>Une crise <It color={C.moutarde}>en cascade</It>, jour après jour.</Titre>
               <p className="text-lg leading-relaxed text-white/75">
@@ -373,7 +373,7 @@ export default function Landing() {
         <FilSupplyChain parcours="bas">
         {/* Profils */}
         <section style={{ background: fondu("creme", "canardFonce") }}>
-          <div className="relative mx-auto grid max-w-6xl gap-14 px-4 pt-80 pb-44 sm:px-6 lg:pb-64 lg:grid-cols-[0.9fr_1.1fr]">
+          <div className="relative mx-auto grid max-w-6xl gap-14 px-4 pt-64 pb-36 sm:px-6 lg:pb-52 lg:grid-cols-[0.9fr_1.1fr]">
             <Titre sur="Pour qui">Une lecture <It color={C.oliveFonce}>pour chaque</It> métier.</Titre>
             {/* séparateurs raccourcis : ils commencent après les pastilles, pour ne pas croiser le fil qui les relie */}
             <div data-fil="profils">
@@ -398,7 +398,7 @@ export default function Landing() {
         <section id="fonctionnalites" ref={sectionFonctions} data-fil={figee ? "fonctions-figee" : undefined}
           className={`scroll-mt-20 ${figee ? "h-[calc(260vh-4rem+16rem)] pb-64" : ""}`} style={{ background: fondu("blanc", "creme") }}>
           <div className={figee ? "sticky top-16 flex h-[calc(100vh-4rem)] items-center" : ""}>
-          <div className={`relative mx-auto w-full max-w-6xl px-4 sm:px-6 ${figee ? (compact ? "py-3 [&_h2]:text-[2.4rem] [&_h2]:leading-[1.05]" : "py-6") : "pt-80 pb-44 lg:pb-64"}`}>
+          <div className={`relative mx-auto w-full max-w-6xl px-4 sm:px-6 ${figee ? (compact ? "py-3 [&_h2]:text-[2.4rem] [&_h2]:leading-[1.05]" : "py-6") : "pt-64 pb-36 lg:pb-52"}`}>
             <Titre sur="Fonctionnalités">Tout ce qu'il faut <It color={C.canard}>pour voir venir.</It></Titre>
             {figee && <LigneFigee grille={grilleFonctions} />}
             <div ref={grilleFonctions} data-fil="fonctions" className={`${figee ? (compact ? "mt-6" : "mt-10") : "mt-14"} grid gap-5 sm:grid-cols-2 lg:grid-cols-3`}>
@@ -419,7 +419,7 @@ export default function Landing() {
         {/* Confidentialité : retour dans la nuit, qui se prolonge jusqu'à l'appel à l'action. Cartes identiques et sobres :
             un filet clair, une ombre douce, une apparition simple (pas d'effet néon ni de rebond). */}
         <section id="confidentialite" className="scroll-mt-20 text-white" style={{ background: fondu("nuit", "blanc") }}>
-          <div className="relative mx-auto max-w-6xl px-4 pt-80 pb-44 sm:px-6 lg:pb-64">
+          <div className="relative mx-auto max-w-6xl px-4 pt-64 pb-36 sm:px-6 lg:pb-52">
             <Titre sur="Confidentialité" clair>Votre chaîne reste <It color="#5FC4CF">la vôtre.</It></Titre>
             <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {CONFIANCE.map((c, i) => (
@@ -437,7 +437,7 @@ export default function Landing() {
         {/* Appel à l'action : retour dans la nuit du globe ; le fil d'approvisionnement vient s'y brancher */}
         {/* section non positionnée (fond en dégradés CSS) : le fil, dessiné dessous, reste visible par-dessus son fond */}
         <section className="text-white" style={{ background: `radial-gradient(ellipse at 75% 50%, rgba(1,127,141,0.32), transparent 55%), radial-gradient(ellipse at 0% 0%, rgba(162,177,83,0.10), transparent 40%), ${C.nuit}` }}>
-          <div className="relative mx-auto grid max-w-6xl items-center gap-6 px-4 pb-6 pt-44 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:pb-4 lg:pt-64">
+          <div className="relative mx-auto grid max-w-6xl items-center gap-6 px-4 pb-6 pt-36 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:pb-4 lg:pt-52">
             <motion.div {...apparition}>
               <h2 className="text-5xl font-bold leading-[0.95] tracking-tight sm:text-7xl" style={DISPLAY}>
                 Une chaîne <span className="block"><It color={C.moutarde}>à surveiller ?</It></span>
