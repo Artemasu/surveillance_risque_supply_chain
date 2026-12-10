@@ -248,43 +248,29 @@ export default function Landing() {
           <div className="relative mx-auto flex min-h-[min(92vh,860px)] max-w-6xl flex-col justify-center px-4 pb-20 pt-12 sm:px-6">
             <motion.div initial={{ opacity: 0, y: 16 }} animate={texteVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
               transition={{ duration: 0.9, delay: intro ? 0.5 : 0, ease: [0.22, 1, 0.36, 1] }} className="max-w-2xl">
-              <p className="inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-white/75 backdrop-blur">
-                <span className="flex gap-1.5">{[C.moutarde, C.olive, "#5FC4CF"].map((c) => <span key={c} className="h-1.5 w-1.5 rounded-full" style={{ background: c }} />)}</span>
-                Médias · Météo · Marchés
-              </p>
-              <h1 className="mt-7 text-[3.25rem] font-bold leading-[0.95] tracking-[-0.03em] sm:text-7xl lg:text-[4.6rem]" style={DISPLAY}>
+              <h1 className="text-[3.25rem] font-bold leading-[0.95] tracking-[-0.03em] sm:text-7xl lg:text-[4.6rem]" style={DISPLAY}>
                 {/* deux phrases, deux niveaux : le constat en retrait, la promesse en pleine lumière ;
                     un seul mot d'accent (turquoise, la moutarde reste réservée au bouton d'action) */}
                 <span className="block text-[0.56em] leading-[1.1] tracking-[-0.02em] text-white/75">Vos fournisseurs sont{"\u00A0"}ailleurs.</span>
                 <span className="mt-4 block">Leurs risques, <It color="#5FC4CF">sous vos{"\u00A0"}yeux.</It></span>
               </h1>
-              <p className="mt-7 max-w-lg text-lg font-semibold leading-relaxed text-white sm:text-xl">
-                {insec("Anticipez les ruptures d'approvisionnement.")}
-                <span className="mt-2 block text-base font-normal text-white/75 sm:text-lg">
-                  {insec("A.E.G.I.S. surveille l'actualité, la météo et les marchés autour de chacun de vos fournisseurs, et vous alerte avant que la rupture n'atteigne vos produits.")}
-                </span>
+              {/* une seule phrase sous le titre, deux actions : la page respire (le détail vient plus bas) */}
+              <p className="mt-8 max-w-md text-lg leading-relaxed text-white/75 sm:text-xl">
+                {insec("A.E.G.I.S. surveille l'actualité, la météo et les marchés autour de vos fournisseurs, et vous alerte avant la rupture.")}
               </p>
-              <div className="mt-9 flex flex-wrap items-center gap-3">
+              <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
                 <button className="group inline-flex min-h-[48px] items-center gap-2 rounded-full px-6 py-3.5 text-base font-bold text-[#0F172A] shadow-[0_8px_30px_rgba(236,185,32,0.25)] transition hover:-translate-y-0.5" style={{ background: C.moutarde }} onClick={() => aller("#/inscription")}>
                   Créer mon espace <ArrowRight size={18} className="transition group-hover:translate-x-0.5" />
                 </button>
-                <a href="#demonstration" className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-white/35 px-6 py-3.5 text-base font-semibold text-white transition hover:bg-white/10">
-                  Voir la démonstration <ArrowDown size={18} />
+                {/* action secondaire en simple lien : un seul bouton plein par écran */}
+                <a href="#demonstration" className="inline-flex min-h-[48px] items-center gap-1.5 rounded-full px-1 text-base font-semibold text-white/85 underline-offset-4 transition hover:text-white hover:underline">
+                  Voir la démonstration <ArrowDown size={17} />
                 </a>
-              </div>
-              <p className="mt-4 text-sm text-white/75">{insec("Une dizaine de minutes pour décrire votre chaîne, sans intégration informatique.")}</p>
-              <div className="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/75">
-                <span className="flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-white" /> Sites et usines</span>
-                <span className="flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-[#FB923C]" /> Fournisseur touché</span>
-                <span className="flex items-center gap-2">
-                  {[C.moutarde, C.olive, "#5FC4CF"].map((c) => <span key={c} className="h-2 w-2 rounded-full" style={{ background: c }} />)}
-                  Signaux en route
-                </span>
               </div>
             </motion.div>
           </div>
-          <a href="#mots" className="absolute bottom-7 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-white/75 hover:text-white sm:flex" aria-label="Descendre">
-            Découvrir <ArrowDown size={16} />
+          <a href="#mots" className="absolute bottom-7 left-1/2 hidden -translate-x-1/2 rounded-full p-2 text-white/60 hover:text-white sm:flex" aria-label="Descendre vers la suite">
+            <ArrowDown size={18} />
           </a>
         </section>
 
